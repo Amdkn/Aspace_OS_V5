@@ -26,6 +26,12 @@
     "jules": {
       "command": "C:/Users/amado/AppData/Roaming/npm/jules.cmd",
       "args": []
+    },
+    "aspace-sovereign-dc": {
+      "command": "python",
+      "args": [
+        "01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc/sovereign_dc_bridge.py"
+      ]
     }
   }
 }
