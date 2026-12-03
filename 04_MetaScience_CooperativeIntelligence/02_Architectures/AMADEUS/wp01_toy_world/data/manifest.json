@@ -1,0 +1,73 @@
+{
+  "families": [
+    "service_unavailable",
+    "contradiction",
+    "orphan_task",
+    "cyclic_dependency",
+    "concurrency",
+    "interruption",
+    "false_success",
+    "budget_limit"
+  ],
+  "generator": "toy_world v0.1",
+  "split_rule": "seed ranges train 0-69, validation 70-84, test 85-99",
+  "splits": {
+    "test": {
+      "episodes": 96,
+      "file": "test.jsonl",
+      "outcomes": {
+        "COMMITTED": 48,
+        "FAILED": 48
+      },
+      "seeds": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "sha256": "a40bed4a27448ddaecf75b5f71bc8eecf1c6a360c29e6c2e6bb758af4e2ce543"
+    },
+    "train": {
+      "episodes": 192,
+      "file": "train.jsonl",
+      "outcomes": {
+        "COMMITTED": 96,
+        "FAILED": 96
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sha256": "f8d8f2d8d64d7fcefc2df78e9e23250c9de7f20f218f42b2b37a4ad4ddaa767d"
+    },
+    "validation": {
+      "episodes": 96,
+      "file": "validation.jsonl",
+      "outcomes": {
+        "COMMITTED": 48,
+        "FAILED": 48
+      },
+      "seeds": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "sha256": "05656350e1a21b4359628659a50c7817c3eaabb103f001888c2b2a7aeb759215"
+    }
+  }
+}
