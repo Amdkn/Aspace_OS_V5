@@ -25,3 +25,22 @@
   Browser worker registration is not proof of normal Chrome Native Messaging.
   Remote independent client, normal Chrome, crash/restart replay, and
   RigInfinity integration still require their respective gates.
+
+## 2026-12-02 ? restart and browser recovery evidence
+
+- Controlled restart of the newly restored AMF supervisor: previous PID ended,
+  new supervisor ONLINE, new loopback port. The installed launcher timeout
+  was increased from 20 to 60 seconds; original launcher backed up.
+- The previous filesystem receipt (operation 0e94b5f246d44e2fb92704d4289e9845-write)
+  was fetched after restart through the V5 stdio bridge. Replay returned SUCCEEDED
+  without recreating the removed canary file. This proves controlled restart,
+  not every possible crash interleaving.
+- Native Messaging manifest was missing despite the old registry entry. The
+  canonical installer compiled the real .NET binary, restored the manifest and
+  extension files, and a framed hello against the live worker passed.
+  Chrome profile settings did not contain the extension at inspection time.
+  Native host PASS is not normal Chrome end-to-end acceptance.
+- Run restore_windows.ps1 from this folder to restore or validate the pinned
+  runtime, preserving the existing hosted startup entry. Use -InstallChrome
+  to also rebuild the native host and extension installation. Does not kill
+  existing processes, and refuses a different source checkout.

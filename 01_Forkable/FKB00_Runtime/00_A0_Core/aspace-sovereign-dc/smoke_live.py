@@ -8,8 +8,9 @@ from mcp.client.stdio import stdio_client
 
 
 async def main():
-    bridge = pathlib.Path(__file__).with_name("sovereign_dc_bridge.py")
-    params = StdioServerParameters(command=sys.executable, args=[str(bridge)])
+    root = pathlib.Path(__file__).resolve().parents[4]
+    config = json.loads((root / ".mcp.json").read_text())["mcpServers"]["aspace-sovereign-dc"]
+    params = StdioServerParameters(command=config["command"], args=config["args"], cwd=str(root))
     async with stdio_client(params) as (r, w):
         async with ClientSession(r, w) as session:
             await session.initialize()
