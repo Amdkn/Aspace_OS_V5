@@ -31,21 +31,23 @@ def gateway_url(manifest: Path | None = None) -> str:
 async def forward(name: str, arguments: dict) -> dict:
     if name not in TOOLS:
         raise ValueError("Unknown AMF tool")
+    import httpx
     from mcp import ClientSession
-    from mcp.client.streamable_http import streamablehttp_client
-    # Loopback calls must not traverse a configured proxy.
-    for key in ("NO_PROXY", "no_proxy"):
-        current = os.environ.get(key, "")
-        os.environ[key] = ",".join(dict.fromkeys(filter(None, (*current.split(","), "127.0.0.1", "localhost"))))
-    async with streamablehttp_client(gateway_url()) as (reader, writer, _):
-        async with ClientSession(reader, writer) as session:
-            await session.initialize()
-            result = await session.call_tool(name, arguments)
-            if result.isError:
-                raise RuntimeError("AMF returned an MCP error; inspect receipt before retry")
-            if len(result.content) != 1 or result.content[0].type != "text":
-                raise RuntimeError("Unexpected AMF response")
-            return json.loads(result.content[0].text)
+    from mcp.client.streamable_http import streamable_http_client
+    # Validate the manifest before constructing the local-only HTTP client.
+    # HTTPX otherwise parses even malformed inherited proxies at startup.
+    url = gateway_url()
+    async with httpx.AsyncClient(trust_env=False, follow_redirects=False,
+                                 timeout=httpx.Timeout(30.0, read=300.0)) as http:
+        async with streamable_http_client(url, http_client=http) as (reader, writer, _):
+            async with ClientSession(reader, writer) as session:
+                await session.initialize()
+                result = await session.call_tool(name, arguments)
+                if result.isError:
+                    raise RuntimeError("AMF returned an MCP error; inspect receipt before retry")
+                if len(result.content) != 1 or result.content[0].type != "text":
+                    raise RuntimeError("Unexpected AMF response")
+                return json.loads(result.content[0].text)
 
 
 def serve() -> None:
