@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
       - name: Unit contract
         working-directory: 01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc
-        run: python -m unittest -v test_sovereign_dc_bridge.py
+        run: python -m unittest -v test_sovereign_dc_bridge.py test_wsl_rig_service.py
       - name: Verify configured MCP entry
         run: |
           python - <<'PY'
