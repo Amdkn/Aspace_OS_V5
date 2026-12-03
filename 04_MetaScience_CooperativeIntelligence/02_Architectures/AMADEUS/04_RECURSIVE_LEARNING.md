@@ -1,0 +1,17 @@
+# AMD-S04 — Recursive learning / RSI
+
+## Hypothèse H3
+L'apprentissage sur trajectoires vérifiées et la sélection indépendante de variantes améliorent la capacité de production, sans régression des contraintes ni hausse disproportionnée du coût. Distinguer adaptation de mémoire, entraînement des poids, évolution du code et recherche architecturale.
+
+## Quatre horloges / trois horizons existants
+T0 : adaptation de l'état latent et mémoire de travail, sans mutation durable. T1 : mémoire rapide et apprentissage de stratégies en cours de mission (H1, prime-agent/RLM). T2 : consolidation intersessions (H2, wikiskill/AQuA), entraînement supervisé des petites têtes et blocs, éventuellement LoRA sur architectures compatibles; variantes isolées. T3 : recherche architecturale, curriculum et évolution des poids/code (H3, dream-rsi/rrsi); aucun auto-déploiement nocturne non validé. Les quatre horloges ne remplacent pas le contrat existant 05_Recursive_RSI.
+
+## Données et objectifs
+Episode versionné : observation, objectif, contraintes, action autorisée, coût, état suivant réel, prédiction, erreur, reçu, jugement, provenance, révision du modèle et seed. Les traces produites par un modèle propriétaire ne sont pas automatiquement utilisables pour entraîner un concurrent : vérifier droits et conditions; préférer oracle synthétique, données propres et licences compatibles. Séparer train/validation/test par familles de missions, versions de dépôts et seeds; déduplication avant split; holdout inaccessible au candidat. Expurger identifiants privés, secrets et PII avant export autorisé. Registre local des datasets, empreintes, sources, licences, consentement et lineage.
+Curriculum : imitation d'un solveur déterministe sur Toy World, prédiction latente, apprentissage supervisé des actions et paramètres, politique par renforcement dans sandbox, puis transfert sur missions logicielles autorisées. Récompense R = valeur vérifiée - coût calcul - supervision humaine évitable - faux succès/régressions/abandons injustifiés. Contraintes d'autorité non négociables via masques et runtime; ne pas récompenser l'évitement de demandes humaines nécessaires ni l'usage maximal de ressources. Évaluer les interventions nécessaires séparément.
+
+## Sélection et publication
+Champion immuable + challengers isolés + registre de versions/poids SHA-256. Évaluation appariée et répétée sur holdout, tests de sécurité, non-régression, consommation, latence; promotion atomique par juge externe indépendant; rollback au champion. TTT/online weight updates : expérimentation séparée, petits sous-réseaux adaptatifs, état réinitialisable, dérive/oubli et poison testing; aucune mutation persistante du modèle en production sans gate. Ne pas modifier les permissions, le juge ni les objectifs pour améliorer le score.
+
+## Compute
+Local CPU : génération du Toy World, petits modèles et évaluation, exécution séquentielle adaptée aux ressources partagées; mesurer peak RSS et temps, interrompre proprement sur pression mémoire. GPU externe : Kaggle, Colab, Hugging Face/Lightning selon quotas, droits et disponibilité réels; coût zéro initial comme contrainte, pas promesse. Pas de secrets dans notebook ou dépôt public; aucun envoi de données réelles sans autorisation. Exporter checkpoint, manifeste, logs, métriques et script de reproduction vers registre local, sans dépendance au fournisseur. Ne pas déplacer ou arrêter les services Umbrel.

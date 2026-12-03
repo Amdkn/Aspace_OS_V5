@@ -1,0 +1,134 @@
+{
+  "program": "AMADEUS",
+  "version": "0.1",
+  "status": "RESEARCH_SPEC",
+  "base_commit": "114592b1290efd6174a9f39f58e01abda281c687",
+  "authority": "A0",
+  "judge": "Rick/System One",
+  "scope": "LD08/V5",
+  "work_packages": [
+    {
+      "id": "AMD-WP00",
+      "title": "Vérité d'inférence existante",
+      "gate": "G0",
+      "depends_on": [],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP01",
+      "title": "Toy World et oracle",
+      "gate": "G1",
+      "depends_on": [],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP02",
+      "title": "AMADEUS Nano",
+      "gate": "G2",
+      "depends_on": [
+        "AMD-WP01"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP03",
+      "title": "MPU et runtime durable",
+      "gate": "G3",
+      "depends_on": [
+        "AMD-WP00",
+        "AMD-WP01",
+        "AMD-WP02"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP04",
+      "title": "World Model et prédiction",
+      "gate": "G4",
+      "depends_on": [
+        "AMD-WP01",
+        "AMD-WP02"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP05",
+      "title": "MoD/MoE/MoA et orchestration apprise",
+      "gate": "G5",
+      "depends_on": [
+        "AMD-WP03",
+        "AMD-WP04"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP06",
+      "title": "Omni multilingue",
+      "gate": "G6",
+      "depends_on": [
+        "AMD-WP02",
+        "AMD-WP05"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP07",
+      "title": "Recursive RSI",
+      "gate": "G7",
+      "depends_on": [
+        "AMD-WP03",
+        "AMD-WP04",
+        "AMD-WP05"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP08",
+      "title": "Dark Factory benchmark réel",
+      "gate": "G8",
+      "depends_on": [
+        "AMD-WP03",
+        "AMD-WP05",
+        "AMD-WP06",
+        "AMD-WP07"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    },
+    {
+      "id": "AMD-WP09",
+      "title": "Paquet reproductible et transfert",
+      "gate": "G9",
+      "depends_on": [
+        "AMD-WP08"
+      ],
+      "status": "OPEN",
+      "evidence": [],
+      "owner": null
+    }
+  ],
+  "guardrails": [
+    "no_fake_inference",
+    "no_auto_promotion",
+    "no_unauthorized_effect",
+    "no_private_data_export",
+    "no_paid_compute_without_approval"
+  ]
+}
