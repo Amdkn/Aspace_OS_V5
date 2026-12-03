@@ -53,3 +53,24 @@ and redirects disabled, rather than changing global proxy settings.
 Real Windows smoke with malformed proxy variables passed; real RigInfinity
 systemd service health and prior receipt through RAP passed. This changes
 only the local MCP transport, not host policy or remote authentication.
+
+## WSL local service deployment ? 2026-12-02 ET
+
+The actual UmbrelOS systemd service `aspace-riginfinity-dc.service` is
+installed and enabled, with a dedicated executable under the WSL local bin
+directory, and the existing RigInfinity state directory. It uses the merged
+native daemon and this loopback-only bridge, no public listener. The unit
+limits restart storms (3 attempts in 300 s), sets UMask 0077 and never
+changes AMF host policy. A second invocation through the persistent service
+returned ONLINE and the prior durable receipt SUCCEEDED. Cold Windows/WSL
+reboot has not been tested, and WSL startup is not Windows startup.
+
+Run the installer from WSL, with explicit paths to a tested binary and
+Windows Python/bridge. `--check` validates the existing unit, binary digest,
+active/enabled state, and discovery PID without modifying it. Existing units
+and daemon sockets are never automatically replaced. Stop/disable with
+`systemctl disable --now aspace-riginfinity-dc.service`; retain state.
+
+Agent session automatic toolset selection, normal Chrome extension activation,
+and an independent external remote client are still separate gates. No new SSH
+credentials, firewall changes or public tunnel were created.
