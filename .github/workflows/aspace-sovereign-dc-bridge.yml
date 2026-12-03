@@ -1,0 +1,39 @@
+name: Sovereign DC bridge contract
+on:
+  pull_request:
+    paths:
+      - '01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc/**'
+      - '.mcp.json'
+      - '.github/workflows/aspace-sovereign-dc-bridge.yml'
+  push:
+    branches: [master]
+    paths:
+      - '01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc/**'
+      - '.mcp.json'
+      - '.github/workflows/aspace-sovereign-dc-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  endpoint-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Unit contract
+        working-directory: 01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc
+        run: python -m unittest -v test_sovereign_dc_bridge.py
+      - name: Verify configured MCP entry
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config = json.loads(Path('.mcp.json').read_text())
+          server = config['mcpServers']['aspace-sovereign-dc']
+          assert server['command'] == 'python'
+          assert len(server['args']) == 1
+          assert Path(server['args'][0]).is_file()
+          PY
