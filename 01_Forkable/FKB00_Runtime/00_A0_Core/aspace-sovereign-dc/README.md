@@ -44,3 +44,12 @@
   runtime, preserving the existing hosted startup entry. Use -InstallChrome
   to also rebuild the native host and extension installation. Does not kill
   existing processes, and refuses a different source checkout.
+
+## 2026-12-02 ET ? service environment regression
+Interactive MCP smoke passed but the WSL systemd environment reproduced
+HTTPX Invalid port on inherited malformed proxy settings. The validated
+loopback endpoint now uses an explicit HTTPX client with trust_env=False
+and redirects disabled, rather than changing global proxy settings.
+Real Windows smoke with malformed proxy variables passed; real RigInfinity
+systemd service health and prior receipt through RAP passed. This changes
+only the local MCP transport, not host policy or remote authentication.
