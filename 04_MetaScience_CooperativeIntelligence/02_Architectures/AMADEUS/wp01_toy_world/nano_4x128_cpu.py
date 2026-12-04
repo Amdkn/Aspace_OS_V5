@@ -1,4 +1,7 @@
-"""AMADEUS Nano CPU candidate: four 128-wide residual context blocks, random init.
+"""AMADEUS Nano CPU candidates: residual context blocks, random initialization.
+
+Default profile 4x128 preserves the pre-test freeze. The planned
+8x256 profile changes width and depth only. The CLI does not read test.
 
 Fit on expert training trajectories only. The default report is held-out
 validation in the shared Toy World. This module does not evaluate the test split.
@@ -21,6 +24,7 @@ ACTIONS = ("repair", "test", "verify", "reassign", "reassign")
 SERVICES = ("svc_a", "svc_b")
 TASKS = 9
 FEATURES = 20
+PROFILES = {"4x128": (4, 128), "8x256": (8, 256)}
 
 
 def encode(obs):
@@ -73,16 +77,21 @@ def action_at(index, obs):
 
 class Nano:
     """Shared residual token encoder with mean context; no attention claim."""
-    def __init__(self, rng):
+    # Default shape also supports the frozen 4x128 loader (no constructor).
+    profile, depth, width = "4x128", 4, 128
+
+    def __init__(self, rng, profile="4x128"):
+        depth, width = PROFILES[profile]
+        self.profile, self.depth, self.width = profile, depth, width
         def matrix(a, b):
             return (rng.standard_normal((a, b)) * (2 / (a + b))**0.5).astype(np.float32)
-        self.p = {"embed": matrix(FEATURES, 128), "embed_b": np.zeros(128, np.float32)}
-        for i in range(4):
-            self.p[f"token{i}"] = matrix(128, 128)
-            self.p[f"context{i}"] = matrix(128, 128)
-            self.p[f"bias{i}"] = np.zeros(128, np.float32)
-        self.p.update(op=matrix(128, len(ACTIONS)), op_b=np.zeros(len(ACTIONS), np.float32),
-                      wait=matrix(128, 1), wait_b=np.zeros(1, np.float32))
+        self.p = {"embed": matrix(FEATURES, self.width), "embed_b": np.zeros(self.width, np.float32)}
+        for i in range(self.depth):
+            self.p[f"token{i}"] = matrix(self.width, self.width)
+            self.p[f"context{i}"] = matrix(self.width, self.width)
+            self.p[f"bias{i}"] = np.zeros(self.width, np.float32)
+        self.p.update(op=matrix(self.width, len(ACTIONS)), op_b=np.zeros(len(ACTIONS), np.float32),
+                      wait=matrix(self.width, 1), wait_b=np.zeros(1, np.float32))
 
     def forward(self, x, valid):
         p = self.p
@@ -91,7 +100,7 @@ class Nano:
         z0 = np.tanh(x @ p["embed"] + p["embed_b"])
         z = z0 * m
         states = []
-        for i in range(4):
+        for i in range(self.depth):
             mean = z.sum(axis=1) / sizes
             delta = np.tanh(z @ p[f"token{i}"] +
                             (mean @ p[f"context{i}"])[:, None, :] + p[f"bias{i}"])
@@ -114,20 +123,20 @@ class Nano:
         probs /= len(labels)
         op = probs[:, :-1].reshape(len(labels), TASKS, len(ACTIONS))
         w = probs[:, -1:]
-        g = {"op": z.reshape(-1, 128).T @ op.reshape(-1, len(ACTIONS)),
+        g = {"op": z.reshape(-1, self.width).T @ op.reshape(-1, len(ACTIONS)),
              "op_b": op.sum(axis=(0, 1)), "wait": mean.T @ w, "wait_b": w.sum(axis=0)}
         dz = op @ p["op"].T + (w @ p["wait"].T / sizes)[:, None, :] * m
-        for i in reversed(range(4)):
+        for i in reversed(range(self.depth)):
             previous, mean, delta = states[i]
             dz *= m
             dh = 0.5 * dz * (1 - delta * delta)
-            g[f"token{i}"] = previous.reshape(-1, 128).T @ dh.reshape(-1, 128)
+            g[f"token{i}"] = previous.reshape(-1, self.width).T @ dh.reshape(-1, self.width)
             g[f"context{i}"] = mean.T @ dh.sum(axis=1)
             g[f"bias{i}"] = dh.sum(axis=(0, 1))
             dz = (dz + dh @ p[f"token{i}"].T
                   + (dh.sum(axis=1) @ p[f"context{i}"].T / sizes)[:, None, :] * m)
         dz *= m * (1 - z0 * z0)
-        g["embed"] = x.reshape(-1, FEATURES).T @ dz.reshape(-1, 128)
+        g["embed"] = x.reshape(-1, FEATURES).T @ dz.reshape(-1, self.width)
         g["embed_b"] = dz.sum(axis=(0, 1))
         return float(loss), g
 
@@ -152,7 +161,7 @@ def validate(model, split="validation"):
         if action["name"] not in ALL_ACTIONS:
             raise AssertionError("masked vocabulary produced unauthorized action")
         return action
-    policy.name = "amadeus_nano_4x128"
+    policy.name = "amadeus_nano_" + getattr(model, "profile", "4x128")
     rows, hashes, failures = [], [], []
     for family, seed in domain(split):
         record = episode(family, seed, split, policy)
@@ -175,9 +184,9 @@ def validate(model, split="validation"):
     return result
 
 
-def fit(seed, epochs, *, return_model=False):
+def fit(seed, epochs, *, return_model=False, profile="4x128"):
     rng = np.random.default_rng(seed)
-    model = Nano(rng)
+    model = Nano(rng, profile)
     x, valid, target = training_examples()
     first = {k: np.zeros_like(v) for k, v in model.p.items()}
     second = {k: np.zeros_like(v) for k, v in model.p.items()}
@@ -213,10 +222,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--epochs", type=int, default=12, choices=range(1, 41), metavar="1..40")
     cli.add_argument("--seeds", type=int, nargs="+", default=[17, 23, 41])
+    cli.add_argument("--profile", choices=PROFILES, default="4x128")
     args = cli.parse_args()
     began = time.monotonic()
-    runs = [fit(s, args.epochs) for s in args.seeds]
-    print(json.dumps({"model": "amadeus_nano_4x128", "generator": VERSION,
+    runs = [fit(s, args.epochs, profile=args.profile) for s in args.seeds]
+    print(json.dumps({"model": "amadeus_nano_" + args.profile, "generator": VERSION,
                       "numpy": np.__version__, "test_run": False,
                       "device": "cpu", "wall_seconds": round(time.monotonic()-began, 3),
                       "runs": runs}, indent=2, sort_keys=True))
