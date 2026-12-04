@@ -77,7 +77,7 @@ class N8nFiveFamiliesEngine:
         self.event_source = event_source
         self.vessel = vessel
         self.action = action
-        self.gws_installed = shutil.which("gws") is not None
+        self.gws_path = shutil.which("gws")
 
     # 1. TRIGGER NODES
     def node_1_trigger(self) -> dict:
@@ -106,24 +106,35 @@ class N8nFiveFamiliesEngine:
         }
 
     # 3. APP NODES (Google Workspace CLI + Supabase + Slack/Discord)
+    def _gws_cli_status(self) -> tuple[str, int | None]:
+        """Probe the executable, never infer Workspace freshness or auth."""
+        if self.gws_path is None:
+            return "GWS_CLI_MISSING", None
+        if self.action != "live-probe":
+            return "GWS_CLI_PRESENT_NOT_PROBED", None
+        try:
+            proc = subprocess.run(
+                [self.gws_path, "--version"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            )
+        except subprocess.TimeoutExpired:
+            return "GWS_CLI_VERSION_TIMEOUT", None
+        except OSError:
+            return "GWS_CLI_VERSION_UNAVAILABLE", None
+        if proc.returncode != 0:
+            return "GWS_CLI_VERSION_FAILED", proc.returncode
+        return "GWS_CLI_VERSION_OK", 0
+
     def node_3_app_gws_dispatch(self, resolved_vessels: list[str]) -> list[dict]:
+        known = [(key, LIFE_OS_GWS_MAP[key]) for key in resolved_vessels
+                 if key in LIFE_OS_GWS_MAP]
+        if not known:
+            return []
+        status, exit_code = self._gws_cli_status()
         results = []
-        for v_key in resolved_vessels:
-            spec = LIFE_OS_GWS_MAP.get(v_key)
-            if not spec:
-                continue
-            status = "READY_GWS_CLI" if self.gws_installed else "SIMULATED_DRY_RUN_GWS"
-            if self.gws_installed and self.action == "live-probe":
-                try:
-                    proc = subprocess.run(
-                        ["gws", "--version"],
-                        capture_output=True,
-                        text=True,
-                        timeout=5,
-                    )
-                    status = f"GWS_ACTIVE ({proc.stdout.strip() or 'ok'})"
-                except Exception as exc:
-                    status = f"GWS_FALLBACK ({exc})"
+        for v_key, spec in known:
             results.append(
                 {
                     "family": "3_App_Node",
@@ -133,6 +144,9 @@ class N8nFiveFamiliesEngine:
                     "cli_command": " ".join(spec["cli_cmd"]),
                     "purpose": spec["purpose"],
                     "status": status,
+                    "cli_version_exit_code": exit_code,
+                    "workspace_auth_tested": False,
+                    "workspace_sync_performed": False,
                 }
             )
         return results
