@@ -9,9 +9,11 @@ D-N055/Tech capabilities, the canonical R10 verifier, and independent judgment.
 import hashlib
 import json
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 import unittest
 
 KEY = "V5-CROSSOS-CANARY-01:synthetic:v1"
@@ -123,6 +125,46 @@ class Contract(unittest.TestCase):
         with self.open() as db:
             self.assertEqual(run(db), "VERIFIED_NO_WRITE")
             self.assertEqual(db.total_changes, 0)
+            self.assertEqual(self.count(db), 1)
+
+    def test_parallel_duplicate(self):
+        # Force both independent connections to observe an empty claim before
+        # either can reserve it, rather than relying on a scheduling accident.
+        gate = Barrier(2)
+
+        class ReadBarrierConnection(sqlite3.Connection):
+            def execute(self, sql, params=()):
+                cursor = super().execute(sql, params)
+                if sql == "SELECT ack FROM claims WHERE id=?":
+                    if cursor.fetchone() is not None:
+                        raise AssertionError("race did not start on an empty claim")
+                    gate.wait(timeout=5)
+                return cursor
+
+        def contender():
+            with closing(sqlite3.connect(self.path, factory=ReadBarrierConnection)) as db:
+                return run(db)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first, second = pool.submit(contender), pool.submit(contender)
+            self.assertCountEqual(
+                (first.result(timeout=10), second.result(timeout=10)),
+                ("VERIFIED", "IN_FLIGHT_OR_UNCERTAIN"),
+            )
+        with self.open() as db:
+            self.assertEqual(self.count(db), 1)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 1)
+            self.assertEqual(run(db), "VERIFIED_NO_WRITE")
+            self.assertEqual(db.total_changes, 0)
+
+    def test_receipt_cannot_mask_changed_artifact(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+            with db:
+                db.execute("UPDATE artifacts SET body=? WHERE id=?", (wire({}), KEY))
+            before = db.total_changes
+            self.assertEqual(run(db), "REJECTED_INCOHERENT_ARTIFACT")
+            self.assertEqual(db.total_changes, before)
             self.assertEqual(self.count(db), 1)
 
     def test_interrupted_before_ack(self):
