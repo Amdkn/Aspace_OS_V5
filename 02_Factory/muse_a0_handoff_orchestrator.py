@@ -12,11 +12,13 @@ Gère la synchronisation bidirectionnelle :
 import argparse
 from contextlib import contextmanager
 import datetime as dt
+import errno
 import json
 import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,8 +33,23 @@ def _journal_lock(stream):
     if os.name == "nt":
         import msvcrt
 
-        stream.seek(0)
-        msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
+        # Blocking LK_LOCK retries in one-second steps and can exhaust its
+        # attempts when many resumes arrive together. Bound our own retry.
+        deadline = time.monotonic() + 5
+        delay = 0.005
+        while True:
+            try:
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError as exc:
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Shared Brain journal lock timed out; no write") from exc
+                time.sleep(min(delay, remaining))
+                delay = min(delay * 2, 0.05)
         try:
             yield
         finally:

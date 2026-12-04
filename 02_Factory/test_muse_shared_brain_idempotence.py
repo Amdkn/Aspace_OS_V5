@@ -53,7 +53,7 @@ class MuseMemoryTests(unittest.TestCase):
             sync_shared_brain_mandate(self.journal)
         self.assertEqual(self.journal.read_bytes(), old)
 
-    @unittest.skipUnless(os.name == "posix", "contention replay verified on POSIX flock")
+    @unittest.skipUnless(os.name in ("nt", "posix"), "requires a supported OS lock")
     def test_concurrent_writers_single_records(self):
         self.journal.touch()
         barrier = threading.Barrier(16)
