@@ -18,3 +18,6 @@ Entrées suivantes : texte multilingue, vision UI, audio, synchronisation tempor
 
 ## Critères
 Mesurer nombre de paramètres réels, mémoire maximale, latence p50/p95, énergie si instrumentée, coût et qualité par mission. Comparer fixe/adaptatif, avec/sans prédiction, MoE/MoA sous budget égal. Le prototype ne prouve pas une intelligence générale ni une multimodalité native complète. Livrables : modèle et config reproductibles, scripts entraînement/évaluation, model card, manifeste poids SHA-256 et licences, résultats ablation sur holdout.
+
+## Extension AMD-S06 — décisions calibrées
+Voir [Calibrated System One](06_CALIBRATED_SYSTEM_ONE.md). Les tailles Transformer ci-dessus sont des estimations initiales; les modèles NumPy réalisés comptent 135046 et 1057542 paramètres. Calibration, abstention et scores de décision distincts de la permission runtime et de JEPA.
