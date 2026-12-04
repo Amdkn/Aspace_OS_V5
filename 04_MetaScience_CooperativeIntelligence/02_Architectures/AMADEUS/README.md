@@ -14,6 +14,7 @@ Sortir du paradigme conversationnel : construire une architecture neuronale dont
 | AMD-S03 | Prédiction et Wargame | [World model](03_PREDICTIVE_WARGAME.md) | S01, S02 |
 | AMD-S04 | Entraînement et RSI | [Learning](04_RECURSIVE_LEARNING.md) | S01–S03 |
 | AMD-S05 | Benchmarks, gates et feuille de route | [Validation](05_BENCHMARK_AND_ROADMAP.md) | S01–S04 |
+| AMD-S06 | Jugement typé et calibration (Jev/Jeff) | [System One](06_CALIBRATED_SYSTEM_ONE.md) | S01, S02, S04, S05 |
 | AMD-REG | Registre exécutable des lots | [JSON](workgraph.json) | S01–S05 |
 
 ## Frontières
@@ -28,3 +29,6 @@ V5 reste le méta-projet, LD08 le programme de R&D; LD01 Marketplace pourra expl
 
 ## Non négociables
 Un objectif persiste au-delà d'une session; un résultat n'est validé que par preuve externe; aucun fallback simulé n'est une inférence; aucun agent n'est réputé actif parce qu'un manifeste existe. Une hypothèse n'est jamais promue sans comparaison reproductible. Les spécifications ne déclarent pas F1 ou F8 clôturées. Le premier modèle expérimental est entraîné sur des trajectoires de missions, pas sur des dialogues. La généralisation multimodale et multilingue demeure dans le scope intégral; son activation est progressive et conditionnée aux preuves.
+
+## Extension 2026-12-04
+Jev (jugement typé) est distinct de JEPA (prédiction), Fugu (orchestration) et Rick (autorité). Voir AMD-S06. L'état initial RESEARCH_SPEC ci-dessus est historique; les reçus Nano sont référencés dans S06 sans promotion automatique.

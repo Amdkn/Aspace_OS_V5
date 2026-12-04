@@ -54,3 +54,5 @@ okf_version: "0.2"
 - [ricks-verse.md](concepts/ricks-verse.md) — Le Rick's Verse : Rick (S1) intègre ses 3 Doctors (13e Kernel, 11e Life, 12e Buzz), chacun avec ses Compagnons dans son Tardis ; Fondation 13 → 1, chaîne d'artefacts Mission → PRD/ADR → TDD → R10, registres LD08 Georgiou.
 - [fondation-13-1.md](concepts/fondation-13-1.md) — Fondation 13 → 1 (D-N055) : unifier les 13 sessions en 1 agent — un lead avec un juge interne ; inventaire F1-0 (2 252 entrées, registre 776 lignes, ledger 212 reçus), mapping des 13 fonctions, réponse à « qui juge le juge », rollback prouvé.
 - [AMADEUS — Mission Foundation Model](concepts/amadeus-mission-foundation.md) — programme LD08, cinq specs, dix lots, architecture neuronale originale Dark Factory; RESEARCH_SPEC.
+
+- [AMADEUS AMD-S06 — Calibrated System One](../../04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/06_CALIBRATED_SYSTEM_ONE.md) — Jev/Jeff, calibration, abstention et routage; extension des WP02/WP05.
