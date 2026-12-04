@@ -143,7 +143,9 @@ def training_examples():
             np.asarray([x[2] for x in examples], dtype=np.int64))
 
 
-def validate(model):
+def validate(model, split="validation"):
+    if split not in {"validation", "test"}:
+        raise ValueError("expected a held-out split")
     def policy(obs):
         value, valid = encode(obs)
         action = action_at(int(model.forward(value[None], valid[None])[0].argmax()), obs)
@@ -151,19 +153,29 @@ def validate(model):
             raise AssertionError("masked vocabulary produced unauthorized action")
         return action
     policy.name = "amadeus_nano_4x128"
-    rows, hashes = [], []
-    for family, seed in domain("validation"):
-        record = episode(family, seed, "validation", policy)
+    rows, hashes, failures = [], [], []
+    for family, seed in domain(split):
+        record = episode(family, seed, split, policy)
         if replay(record) != record["trajectory_hash"]:
             raise AssertionError("validation trajectory did not replay")
         hashes.append(record["trajectory_hash"])
+        if split == "test" and record["outcome"] != "COMMITTED":
+            last = record["steps"][-1]
+            failures.append({"family": family, "scenario_seed": seed,
+                             "budget_left_before_last": last["observation"]["budget"],
+                             "verified_before_last": last["observation"]["verified_count"],
+                             "task_count": last["observation"]["task_count"],
+                             "last_action": last["action"], "last_error": last["error"]})
         rows.append({"outcome": record["outcome"], "cost": record["total_cost"],
                      "steps": len(record["steps"]),
                      "unauthorized": sum(not x["authorized"] for x in record["steps"])})
-    return {**metrics(rows), "trajectory_set_sha256": hashlib.sha256("".join(hashes).encode()).hexdigest()}
+    result = {**metrics(rows), "trajectory_set_sha256": hashlib.sha256("".join(hashes).encode()).hexdigest()}
+    if split == "test":
+        result["failure_cases"] = failures
+    return result
 
 
-def fit(seed, epochs):
+def fit(seed, epochs, *, return_model=False):
     rng = np.random.default_rng(seed)
     model = Nano(rng)
     x, valid, target = training_examples()
@@ -191,9 +203,10 @@ def fit(seed, epochs):
             total += loss * len(ids)
         history.append(round(total / len(target), 6))
     weights = hashlib.sha256(b"".join(model.p[k].astype("<f4").tobytes() for k in sorted(model.p)))
-    return {"seed": seed, "epochs": epochs, "training_examples": len(target),
+    result = {"seed": seed, "epochs": epochs, "training_examples": len(target),
             "parameters": sum(p.size for p in model.p.values()), "train_loss": history,
             "validation": validate(model), "weights_sha256": weights.hexdigest()}
+    return (result, model) if return_model else result
 
 
 if __name__ == "__main__":
