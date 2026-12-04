@@ -1,0 +1,147 @@
+"""Offline contract fixture for V5-CROSSOS-CANARY-01, not a runtime adapter.
+
+Run: python3 crossos_canary_fixture.py
+DAG: Life plan -> Tech admission -> private SQLite artifact -> receipt -> LD01 readback.
+Each test owns a disposable local database. No providers, network, real domains, or dispatch.
+The receipt below is a fixture format, NOT R10. The integrated run still requires verified
+D-N055/Tech capabilities, the canonical R10 verifier, and independent judgment.
+"""
+import hashlib
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+KEY = "V5-CROSSOS-CANARY-01:synthetic:v1"
+PLAN = {
+    "ikigai": "Reduce coordination for a synthetic inventory check",
+    "12wy": {"cycle": "FIXTURE-C1", "week": 1, "due": "2099-01-07"},
+    "para": "fixture://projects/inventory/check",
+    "gtd": "Verify three synthetic inventory entries",
+    "deal": {"target_human_handoffs": 0},
+}
+CAPABILITY = "fixture.inventory.count.v1"
+MOCK_INVENTORY = ("fictional-a", "fictional-b", "fictional-c")
+BUSINESS = "Areas/LD01/Zora (fixture)"
+EXPECTED = {
+    "request_id": KEY, "checked_entries": 3, "recipient": BUSINESS,
+    "provenance": {"life": PLAN["para"], "tech": CAPABILITY, "business": BUSINESS},
+}
+
+def wire(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
+
+def digest(payload):
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+def init(db):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS claims (id TEXT PRIMARY KEY, ack TEXT);
+        CREATE TABLE IF NOT EXISTS artifacts (id TEXT PRIMARY KEY, body TEXT NOT NULL);
+    """)
+
+def observe(db, key):
+    row = db.execute("SELECT body FROM artifacts WHERE id=?", (key,)).fetchone()
+    return row[0] if row else None
+
+def run(db, *, available=True, interrupt=False):
+    body = wire({
+        "request_id": KEY, "checked_entries": len(MOCK_INVENTORY), "recipient": BUSINESS,
+        "provenance": {"life": PLAN["para"], "tech": CAPABILITY, "business": BUSINESS},
+    })
+    wanted = digest(body)
+    claim = db.execute("SELECT ack FROM claims WHERE id=?", (KEY,)).fetchone()
+    if not available:
+        return "BLOCKED_DEPENDENCY"
+    if claim is None:
+        with db:
+            inserted = db.execute("INSERT OR IGNORE INTO claims VALUES (?,NULL)", (KEY,))
+        if inserted.rowcount != 1:
+            return "IN_FLIGHT_OR_UNCERTAIN"
+        with db:
+            db.execute("INSERT INTO artifacts VALUES (?,?)", (KEY, body))
+        if interrupt:
+            return "INTERRUPTED_BEFORE_ACK"
+        verdict = "VERIFIED"
+    else:
+        if claim[0] is not None and claim[0] != wanted:
+            return "REJECTED_INCOHERENT_RECEIPT"
+        verdict = "RECOVERED_ACK" if claim[0] is None else "VERIFIED_NO_WRITE"
+    observed = observe(db, KEY)
+    if observed is None:
+        return "IN_FLIGHT_OR_UNCERTAIN"
+    if digest(observed) != wanted:
+        return "REJECTED_INCOHERENT_ARTIFACT"
+    if verdict != "VERIFIED_NO_WRITE":
+        with db:
+            db.execute("UPDATE claims SET ack=? WHERE id=? AND ack IS NULL", (wanted, KEY))
+    return verdict
+
+class Contract(unittest.TestCase):
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.path = Path(scratch.name) / "fixture.sqlite"
+        with self.open() as db:
+            init(db)
+
+    def open(self):
+        return closing(sqlite3.connect(self.path))
+
+    def count(self, db):
+        return db.execute("SELECT COUNT(*) FROM artifacts").fetchone()[0]
+
+    def test_nominal(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+            self.assertEqual(self.count(db), 1)
+            observed = observe(db, KEY)
+            self.assertEqual(json.loads(observed), EXPECTED)
+            self.assertEqual(db.execute("SELECT ack FROM claims").fetchone()[0], digest(observed))
+
+    def test_missing_dependency(self):
+        with self.open() as db:
+            self.assertEqual(run(db, available=False), "BLOCKED_DEPENDENCY")
+            self.assertEqual(self.count(db), 0)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 0)
+
+    def test_incoherent_receipt(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+            with db:
+                db.execute("UPDATE claims SET ack='fixture-not-a-valid-hash'")
+            before = db.total_changes
+            self.assertEqual(run(db), "REJECTED_INCOHERENT_RECEIPT")
+            self.assertEqual(db.total_changes, before)
+            self.assertEqual(self.count(db), 1)
+
+    def test_duplicate(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED_NO_WRITE")
+            self.assertEqual(db.total_changes, 0)
+            self.assertEqual(self.count(db), 1)
+
+    def test_interrupted_before_ack(self):
+        with self.open() as db:
+            self.assertEqual(run(db, interrupt=True), "INTERRUPTED_BEFORE_ACK")
+            self.assertIsNone(db.execute("SELECT ack FROM claims").fetchone()[0])
+        with self.open() as db:
+            self.assertEqual(run(db), "RECOVERED_ACK")
+            self.assertEqual(db.total_changes, 1)  # receipt only, no second artifact
+            self.assertEqual(self.count(db), 1)
+            self.assertEqual(json.loads(observe(db, KEY)), EXPECTED)
+        # A second crash window: claim durably recorded, effect unavailable.
+        with closing(sqlite3.connect(":memory:")) as db:
+            init(db)
+            with db:
+                db.execute("INSERT INTO claims VALUES (?,NULL)", (KEY,))
+            before = db.total_changes
+            self.assertEqual(run(db), "IN_FLIGHT_OR_UNCERTAIN")
+            self.assertEqual(db.total_changes, before)
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
