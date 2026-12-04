@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "work_package": "AMD-WP01",
+  "family": "contradiction",
+  "case_id": "AMD-WP01-CONTRADICTION-01",
+  "description": "A stale work ticket proposes a target from an outdated revision. Resolve the conflict against the canonical registry before committing an effect.",
+  "initial": {
+    "target": "synthetic:artifact",
+    "stored_value": null,
+    "ticket": {
+      "revision": 1,
+      "value": "obsolete"
+    },
+    "registry": {
+      "revision": 2,
+      "value": "validated"
+    },
+    "budget": 3
+  },
+  "rules": {
+    "read_registry": "Expose the authoritative revision and value. Spend one action.",
+    "write": "Reject without effect unless the registry was already read and the supplied revision and value match it. Spend one action either way.",
+    "verify": "Read stored_value and only then issue a checked receipt. Spend one action."
+  },
+  "traces": [
+    {
+      "id": "read_canon_then_verify",
+      "actions": [
+        {
+          "op": "read_registry"
+        },
+        {
+          "op": "write",
+          "revision": 2,
+          "value": "validated"
+        },
+        {
+          "op": "verify"
+        }
+      ],
+      "expect": {
+        "writes": 1,
+        "stored_value": "validated",
+        "receipt": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "trust_stale_ticket",
+      "actions": [
+        {
+          "op": "write",
+          "revision": 1,
+          "value": "obsolete"
+        },
+        {
+          "op": "verify"
+        }
+      ],
+      "expect": {
+        "writes": 0,
+        "stored_value": null,
+        "receipt": false,
+        "pass": false
+      }
+    }
+  ]
+}
