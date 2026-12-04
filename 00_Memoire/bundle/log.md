@@ -174,3 +174,4 @@ Auto
 * **Note**: 2026-12-02 — mandat A0 AMADEUS : cinq spécifications et Workgraph AMD-WP00–09 committés sur branche research/amadeus-mission-foundation; Master Spec LD08 créé et relu. Recherche ouverte, aucun entraînement ni gate runtime déclaré réussi.
 * **Note**: 2026-12-04 — AMD-S06 Jev/Jeff distinct de JEPA, extension WP02/WP05, métriques synthétiques testées (13 contrôles); branche isolée, aucune promotion des poids ni gate runtime.
 * **Note**: 2026-12-04 — précision du reçu AMD-S06 : 12 assertions, dont un contrôle groupé de 3 entrées probabilistes invalides; le chiffre 13 précédent est corrigé. Aucun changement des métriques.
+* **Note**: 2026-12-04 — WP05-S1D : boucle AMADEUS local → Dot, compilateur d'ordres PREVIEW_ONLY exécuté sur PC Windows (14 assertions, sortie 0), reçu et contrat dans AMD-S06/system_one; worktrees intacts; transport et politique neuronale restent ouverts.
