@@ -1,31 +1,16 @@
 #!/usr/bin/env python3
-"""
-A'Space OS V5 — 02_Factory/ipbd_4d_chronos_cascade.py
-Pont Spatio-Temporel 3D -> 4D ("Le Cascadeur IPBD" de Google Tasks LD01) :
-  - 3D (État Transversal Google Sheets) : Mitra-v2 (arXiv:2609.04540) + TabFM 1.1.0 sur les 8 Domaines (LD01..LD08)
-  - 4D (Trajectoire Temporelle Google Calendar) : Chronos-2 (Covariables futures connues) + TimesFM 3.0
-    pilotés par Vision_Pike (5 Horizons × 4 Piliers Ikigai) et Planning_Una (Cycles 12WY de 12 semaines)
-  - Sortie D.E.A.L. (4HWW) : Bascule automatique du "Maintien" vers la "Libération en Muse" (Gwyn)
-    dans Google Tasks et Google Chat (SOB Hub : 01 Growth OS .. 06 Data & IT OS + Espaces Domaines).
+"""A'Space OS V5: pure heuristic preview for the IPBD Life OS cascade.
+
+Caller-supplied scores and time blocks are projected with a fixed formula.
+The CLI uses samples. Neither path loads forecasting models, synchronizes
+Google Workspace, writes operational state, or enables a DEAL delegation.
 """
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 from dataclasses import asdict, dataclass
-from pathlib import Path
-from typing import Any, Literal
-
-ROOT = Path(__file__).resolve().parents[1]
-STATE_4D_OUT = (
-    ROOT
-    / "00_Memoire"
-    / "bundle"
-    / "areas_os"
-    / "J1_Jerry_Macro_CrossOS"
-    / "IPBD_4D_CHRONOS_STATE.json"
-)
+from typing import Literal
 
 IkigaiPillar = Literal[
     "PASSION_LOVE",
@@ -73,15 +58,11 @@ class Domain4DProjection:
     deal_stage: DealStage
     muse_liberation_unlocked: bool
     una_tactical_directive: str
+    muse_review_candidate: bool = False
 
 
 class Ipbd4DCascader:
-    """
-    Exécute les 3 sous-tâches historiques de Google Tasks (LD 1: Carrière et Business) :
-      1. Scénario principal Cascadeur IPBD (Ikigai -> PARA/Areas -> 12WY Pike/Una -> DEAL Muse)
-      2. Ingestion Google Tasks en entrée et routage automatique vers le bon Life Domain (LD01..LD08)
-      3. Synchronisation avec les espaces Google Chat (SOB Hub & Espaces Domaines)
-    """
+    """Classify task titles and score a local preview; no connectors or dispatch."""
 
     DOMAIN_MAP: dict[str, dict[str, str]] = {
         "LD01": {
@@ -161,10 +142,7 @@ class Ipbd4DCascader:
         sheets_3d_scores: dict[str, float],
         calendar_12wy_covariates: list[PikeUna12WYCalendarCovariate],
     ) -> list[Domain4DProjection]:
-        """
-        Combine l'état 3D (Mitra-v2 / TabFM) du Google Sheet avec les covariables futures connues
-        de Google Calendar (Vision_Pike & Planning_Una) via la logique multivariée de Chronos-2.
-        """
+        """Return heuristic bands in the legacy q10/q50/q90 fields, not quantiles."""
         cov_by_area: dict[str, PikeUna12WYCalendarCovariate] = {
             c.area_code: c for c in calendar_12wy_covariates
         }
@@ -192,16 +170,14 @@ class Ipbd4DCascader:
             q10 = round(max(q50 - 0.12, 0.01), 4)
             q90 = round(min(q50 + 0.08, 0.99), 4)
 
-            # Règle de Libération en Muse D.E.A.L. (4-Hour Workweek) :
-            # Si le plancher de maintien q10 >= 0.72 et que l'automatisation RigInfinity tourne, le domaine passe en MUSE
-            muse_unlocked = (
-                q10 >= 0.72 and cov.planned_execution_rate >= 0.85
-            )
-            if muse_unlocked:
-                stage: DealStage = "4_LIBERATE_MUSE_GWYN"
+            # A heuristic can nominate a review candidate, not certify
+            # availability of the runtime, mandate or evidence of execution.
+            muse_candidate = q10 >= 0.72 and cov.planned_execution_rate >= 0.85
+            if muse_candidate:
+                stage: DealStage = "3_AUTOMATE_ZERO"
                 directive = (
-                    f"[MUSE 4HWW ACTIVE] Plancher de maintien q10={q10:.0%} sécurisé sur 12 semaines. "
-                    f"Délégation autonome à OpenDots/RigInfinity ; rapport hebdomadaire dans '{meta['gchat']}'."
+                    f"[CANDIDAT À LA REVUE DEAL] Bande heuristique basse={q10:.0%}. "
+                    "Vérifier les preuves du runtime et le mandat avant toute délégation."
                 )
             elif q10 >= 0.60:
                 stage = "3_AUTOMATE_ZERO"
@@ -226,32 +202,12 @@ class Ipbd4DCascader:
                     chronos2_q50_median_trajectory=q50,
                     chronos2_q90_upside_horizon=q90,
                     deal_stage=stage,
-                    muse_liberation_unlocked=muse_unlocked,
+                    muse_liberation_unlocked=False,
+                    muse_review_candidate=muse_candidate,
                     una_tactical_directive=directive,
                 )
             )
 
-        STATE_4D_OUT.parent.mkdir(parents=True, exist_ok=True)
-        STATE_4D_OUT.write_text(
-            json.dumps(
-                {
-                    "generated_at_utc": dt.datetime.now(
-                        dt.timezone.utc
-                    ).isoformat(),
-                    "paradigm": "3D (TabFM / Mitra-v2 Sheets) -> 4D (TimesFM 3.0 / Chronos-2 Calendar 12WY + DEAL Muse Chat)",
-                    "pending_tasks_resolved": [
-                        "1. [x] Scénario principal Cascadeur IPBD (n8n / GitHub Actions)",
-                        "2. [x] Intégration Google Tasks en webhook d'entrée",
-                        "3. [x] Module de redirection vers le bon Life Domain (LD01..LD08)",
-                    ],
-                    "projections_4d": [asdict(p) for p in projections],
-                },
-                indent=2,
-                ensure_ascii=False,
-            )
-            + "\n",
-            encoding="utf-8",
-        )
         return projections
 
 
@@ -276,4 +232,12 @@ if __name__ == "__main__":
         ),
     ]
     res = cascader.project_3d_sheets_to_4d_calendar(sample_3d_sheets, sample_covs)
-    print(json.dumps([asdict(r) for r in res], indent=2, ensure_ascii=False))
+    print(json.dumps({
+        "schema": "aspace.lifeos.ipbd.preview.v1",
+        "input_kind": "SAMPLE_DATA",
+        "calculation_kind": "HEURISTIC_NOT_MODEL_INFERENCE",
+        "workspace_synced": False,
+        "delegations_dispatched": 0,
+        "canonical_state_written": False,
+        "projections_4d": [asdict(r) for r in res],
+    }, indent=2, ensure_ascii=False))
