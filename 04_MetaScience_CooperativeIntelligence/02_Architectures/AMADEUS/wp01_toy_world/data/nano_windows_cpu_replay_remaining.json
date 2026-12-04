@@ -1,0 +1,35 @@
+{
+  "scope": "Windows CPU simulator replay, no production integration",
+  "source_revision": "71f304e9c7736dd95c84e7b4660d524320d2fb8a",
+  "seed_17_previous_receipt_revision": "bd77b976fb0b5ed50721c68c868005bad0d3f8d4",
+  "environment": {
+    "os": "Windows",
+    "architecture": "AMD64",
+    "python": "3.14.2",
+    "numpy": "2.5.4"
+  },
+  "execution": {
+    "existing_dependencies": true,
+    "memory_only": true,
+    "socket_and_training_attempts_disallowed": true,
+    "checkpoint_matches": true,
+    "exact_replay": true,
+    "exit_code": 0
+  },
+  "runs": [
+    {
+      "seed": 23,
+      "checkpoint_file_sha256": "60c5ac9b903fd4a3821eebfde97ea1b45dd3682aef7599efeee903617d3b3a57",
+      "missions": 48,
+      "verified_completions": 48,
+      "trajectory_set_sha256": "7a5f3754a9fb754d0ece58c6d1923045ecf4c7436ceb24dd5ea71caa33ac8c2e"
+    },
+    {
+      "seed": 41,
+      "checkpoint_file_sha256": "af053be900e7b552b481d67bb74a6baa0a4a07a40c740f6d3c1253c59a222fe8",
+      "missions": 48,
+      "verified_completions": 48,
+      "trajectory_set_sha256": "c646d2b73706cc089bf969035d55dcfc78faf7e203d0f630f749ac13c46c52a6"
+    }
+  ]
+}
