@@ -21,6 +21,6 @@ export function selfTest(){
  r=evaluate([{probabilities:[1,0],target:0}]);near(r.accuracy,1);near(r.brier,0);near(r.ece,0);
  r=evaluate(rows,10,1);near(r.coverage,0);if(r.selectiveRisk!==null)throw Error("empty coverage");
  let rejected=0;for(const p of [[.8,.8],[NaN,0],[-.2,1.2]]){try{evaluate([{probabilities:p,target:0}])}catch{rejected++}}if(rejected!==3)throw Error("invalid rows accepted");
- return {status:"PASS",checks:13,scope:"synthetic metric fixtures only"};
+ return {status:"PASS",assertions:12,invalidRowsRejected:3,scope:"synthetic metric fixtures only"};
 }
 if (typeof process !== "undefined" && process.argv.includes("--self-test")) console.log(JSON.stringify(selfTest()));
