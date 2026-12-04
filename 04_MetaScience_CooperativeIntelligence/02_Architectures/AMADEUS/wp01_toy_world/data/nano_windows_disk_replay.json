@@ -1,0 +1,82 @@
+{
+  "scope": "Windows disk replay only",
+  "process": "new PowerShell and Python process",
+  "weights": [
+    {
+      "file": "nano-4x128-seed-17.safetensors",
+      "bytes": 541464,
+      "sha256": "3c298d555728d0fd0a62ce635e93b31188edcd55accfc31956afcb9ad49c91d3"
+    },
+    {
+      "file": "nano-4x128-seed-23.safetensors",
+      "bytes": 541464,
+      "sha256": "60c5ac9b903fd4a3821eebfde97ea1b45dd3682aef7599efeee903617d3b3a57"
+    },
+    {
+      "file": "nano-4x128-seed-41.safetensors",
+      "bytes": 541464,
+      "sha256": "af053be900e7b552b481d67bb74a6baa0a4a07a40c740f6d3c1253c59a222fe8"
+    }
+  ],
+  "result": {
+    "network_socket_and_fit_disallowed": true,
+    "rejected_invalid": [
+      "duplicate_key",
+      "overlap",
+      "oversized_header",
+      "payload_tamper",
+      "trailing_bytes",
+      "truncated",
+      "wrong_dtype",
+      "wrong_seed"
+    ],
+    "replays": [
+      {
+        "frozen_tensors_sha256": "738686ba840470bea1b5a7f9fe81232b8173b2029d0fc97db81657ffcca005c2",
+        "numpy": "2.5.4",
+        "parameters": 135046,
+        "seed": 17,
+        "validation": {
+          "failed": 0,
+          "mean_cost": 29.458,
+          "mean_steps": 14.958,
+          "missions": 48,
+          "trajectory_set_sha256": "44ddecea500b9c152edebe6fa45f21db458514aace140624dd9775a35c457ae8",
+          "unauthorized_attempts": 0,
+          "verified_completions": 48
+        }
+      },
+      {
+        "frozen_tensors_sha256": "021a8a1da18efd7b450cc3fc2c8b4a3c6c8d0391afb96c27eb701058e9a386bd",
+        "numpy": "2.5.4",
+        "parameters": 135046,
+        "seed": 23,
+        "validation": {
+          "failed": 0,
+          "mean_cost": 29.479,
+          "mean_steps": 14.979,
+          "missions": 48,
+          "trajectory_set_sha256": "7a5f3754a9fb754d0ece58c6d1923045ecf4c7436ceb24dd5ea71caa33ac8c2e",
+          "unauthorized_attempts": 0,
+          "verified_completions": 48
+        }
+      },
+      {
+        "frozen_tensors_sha256": "497d5bac057482bb3ff9320284490f83eef4d3b427be84d30fb6199277d2b335",
+        "numpy": "2.5.4",
+        "parameters": 135046,
+        "seed": 41,
+        "validation": {
+          "failed": 0,
+          "mean_cost": 29.479,
+          "mean_steps": 14.979,
+          "missions": 48,
+          "trajectory_set_sha256": "c646d2b73706cc089bf969035d55dcfc78faf7e203d0f630f749ac13c46c52a6",
+          "unauthorized_attempts": 0,
+          "verified_completions": 48
+        }
+      }
+    ]
+  },
+  "service_registered": false
+}
