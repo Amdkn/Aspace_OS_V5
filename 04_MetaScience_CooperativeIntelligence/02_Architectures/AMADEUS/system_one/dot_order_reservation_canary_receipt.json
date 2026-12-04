@@ -1,0 +1,1 @@
+{"abrupt_process_exit_replay_blocked": true, "competing_pairs": 32, "exactly_one_reservation": 32, "live_dispatches": 0, "live_heartbeat_modified": false, "next_frontier_released_after_reconciliation": 32, "same_frontier_replay_blocked": 32, "scope": "offline fixture only", "uncertain_effects_blocked_until_exact_verified_fixture": 32}
