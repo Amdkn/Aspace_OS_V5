@@ -47,7 +47,7 @@ class DispatcherPreviewTests(unittest.TestCase):
     def invoke(self, script, payload, *args):
         return subprocess.run(
             [sys.executable, str(self.root / script), "--action", "ipbd-cycle-preview", *args],
-            cwd=self.root, env=self.env, input=payload, capture_output=True, text=True,
+            cwd=self.root, env=self.env, input=payload, capture_output=True, text=True, encoding="utf-8",
         )
 
     def assert_preserved(self):
@@ -64,7 +64,7 @@ class DispatcherPreviewTests(unittest.TestCase):
         self.assertEqual(core.stdout, edge.stdout)
         standalone = subprocess.run([sys.executable, str(self.root / self.cascade), "--cycle-stdin"],
                                     cwd=self.root, env=self.env, input=payload,
-                                    capture_output=True, text=True, check=True)
+                                    capture_output=True, text=True, encoding="utf-8", check=True)
         self.assertEqual(core.stdout, standalone.stdout)
         proof = json.loads(edge.stdout)
         self.assertEqual(sum(len(w["domains"]) for w in proof["weeks"]), 96)

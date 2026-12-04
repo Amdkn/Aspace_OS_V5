@@ -292,9 +292,15 @@ def read_cycle_preview(stream) -> dict:
     """Shared bounded JSON entry point for the two command-line surfaces."""
     raw = stream.read(65537)
     if len(raw) > 65536:
-        raise ValueError("cycle input exceeds 64 Ki characters")
-    payload = json.loads(raw, object_pairs_hook=_no_duplicate_fields)
+        raise ValueError("cycle input exceeds 64 KiB")
+    payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_fields)
     return preview_12wy_cycle(payload)
+
+
+def write_cycle_preview(result: dict, stream) -> None:
+    """Emit byte-stable UTF-8 JSON, including on redirected Windows stdout."""
+    wire = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    stream.write(wire.encode("utf-8"))
 
 
 if __name__ == "__main__":
@@ -304,10 +310,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.cycle_stdin:
         try:
-            result = read_cycle_preview(sys.stdin)
+            result = read_cycle_preview(sys.stdin.buffer)
         except ValueError as exc:
             parser.error(str(exc))
-        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        write_cycle_preview(result, sys.stdout.buffer)
         sys.exit(0)
 
     cascader = Ipbd4DCascader()
@@ -330,7 +336,7 @@ if __name__ == "__main__":
         ),
     ]
     res = cascader.project_3d_sheets_to_4d_calendar(sample_3d_sheets, sample_covs)
-    print(json.dumps({
+    write_cycle_preview({
         "schema": "aspace.lifeos.ipbd.preview.v1",
         "input_kind": "SAMPLE_DATA",
         "calculation_kind": "HEURISTIC_NOT_MODEL_INFERENCE",
@@ -338,4 +344,4 @@ if __name__ == "__main__":
         "delegations_dispatched": 0,
         "canonical_state_written": False,
         "projections_4d": [asdict(r) for r in res],
-    }, indent=2, ensure_ascii=False))
+    }, sys.stdout.buffer)

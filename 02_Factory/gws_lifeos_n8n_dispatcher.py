@@ -210,10 +210,10 @@ def main() -> None:
         target = Path(__file__).resolve().with_name("ipbd_4d_chronos_cascade.py")
         try:
             preview = runpy.run_path(str(target), run_name="aspace_ipbd_cycle")
-            result = preview["read_cycle_preview"](sys.stdin)
+            result = preview["read_cycle_preview"](sys.stdin.buffer)
         except (OSError, ValueError) as exc:
             parser.error(f"IPBD cycle preview unavailable: {exc}")
-        print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+        preview["write_cycle_preview"](result, sys.stdout.buffer)
         return
 
     engine = N8nFiveFamiliesEngine(

@@ -68,7 +68,7 @@ class CycleContractTests(unittest.TestCase):
         payload = cycle_fixture()
         with TemporaryDirectory() as tmp:
             result = subprocess.run([sys.executable, str(script), "--cycle-stdin"],
-                                    input=json.dumps(payload), cwd=tmp, text=True,
+                                    input=json.dumps(payload), cwd=tmp, text=True, encoding="utf-8",
                                     capture_output=True, check=True)
             self.assertEqual(list(Path(tmp).iterdir()), [])
         data = json.loads(result.stdout)
@@ -81,7 +81,7 @@ class CycleContractTests(unittest.TestCase):
         script = Path(__file__).with_name("ipbd_4d_chronos_cascade.py").resolve()
         result = subprocess.run([sys.executable, str(script), "--cycle-stdin"],
                                 input='{"scores": {}, "scores": {}, "calendar": []}',
-                                text=True, capture_output=True)
+                                text=True, encoding="utf-8", capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("duplicate JSON field", result.stderr)
