@@ -1,0 +1,264 @@
+{
+  "adapter_fit_cpu_ns": {
+    "17-23": 681803023,
+    "23-41": 596630607,
+    "41-17": 635043992
+  },
+  "arm_episode_replays": 2160,
+  "checkpoints": {
+    "17": "3c298d555728d0fd0a62ce635e93b31188edcd55accfc31956afcb9ad49c91d3",
+    "23": "60c5ac9b903fd4a3821eebfde97ea1b45dd3682aef7599efeee903617d3b3a57",
+    "41": "af053be900e7b552b481d67bb74a6baa0a4a07a40c740f6d3c1253c59a222fe8"
+  },
+  "code_sha256": "7e16a3939a1babb4bf469c6b828c408bfb3d57b0b92901eb46d26922b51c6ec3",
+  "decision": "RETAIN_TYPED_ACTION; NO_PROMOTION",
+  "dependency_revision": "71f304e9c7736dd95c84e7b4660d524320d2fb8a",
+  "dependency_sha256": {
+    "audit_split_isolation.py": "9ad9ae18233194762b95b67e4e6fa9d9392bdcd88fcc104520d20cf780bf2bec",
+    "benchmark_nano_controls.py": "f6ef08d0e45588fc86abf185886f659fe22b50e4cc935e78b34be2f9c936f179",
+    "data/nano_4x128_validation.json": "8b9a558948895e1eb4eff031fa2da06a5255cf6714d60a2894d8d155fc87785f",
+    "dataset.py": "720487ee7fdd38dbbe4057e473145aba5ee97ec49f01df80ec262ae444dd0be2",
+    "dataset_structural_holdout.py": "699ea45258d8c1fdb5509ce42d246f9a0d8cd389af545c40038f314b670da9b1",
+    "nano_4x128_cpu.py": "1b9ef026cb2f676434bc4f2e56e6b960047f93d2a9f79b9aa37bbeee2ec87576",
+    "nano_portable.py": "cec29756d9d79b2023ae434d3851217444489c49b1dcd3a0ecca8448052e96f8",
+    "nano_safetensors.py": "82aa6c7221ef4388cd41d66827fe92501036841c3482d30a429e45d5d3cf32c5",
+    "toy_world.py": "7a9fdf7ab5e9b550caab5680e3b03efcd44e0a2ba9817a0abde43d5389569c39"
+  },
+  "distinct_missions": 48,
+  "episodes_per_arm": 144,
+  "experiment": "WP05-EXP-RECURSIVE-LINK/CPU-CANARY-v1",
+  "external_actions": 0,
+  "independent_process_runs": 3,
+  "manifest": "dface29a2918911ad8fea6b88f24dfba5fd601afb11c7bb103114cae41979687",
+  "metrics": {
+    "latent_1": {
+      "bytes_sum": 17878016,
+      "cost_sum": 5874,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2322,
+      "stale_conflicts": 1577,
+      "steps_sum": 2322,
+      "verified": 6
+    },
+    "latent_2": {
+      "bytes_sum": 35614720,
+      "cost_sum": 5880,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 4626,
+      "stale_conflicts": 1583,
+      "steps_sum": 2313,
+      "verified": 5
+    },
+    "latent_3": {
+      "bytes_sum": 53354496,
+      "cost_sum": 5894,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 6930,
+      "stale_conflicts": 1599,
+      "steps_sum": 2310,
+      "verified": 4
+    },
+    "latent_early": {
+      "bytes_sum": 35994624,
+      "cost_sum": 5878,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 4675,
+      "stale_conflicts": 1586,
+      "steps_sum": 2312,
+      "verified": 5
+    },
+    "latent_zero": {
+      "bytes_sum": 18570240,
+      "cost_sum": 5906,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2409,
+      "stale_conflicts": 1570,
+      "steps_sum": 2409,
+      "verified": 1
+    },
+    "shuffled_1": {
+      "bytes_sum": 20110336,
+      "cost_sum": 5914,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2610,
+      "stale_conflicts": 1478,
+      "steps_sum": 2610,
+      "verified": 2
+    },
+    "shuffled_2": {
+      "bytes_sum": 37009408,
+      "cost_sum": 5909,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 4806,
+      "stale_conflicts": 1563,
+      "steps_sum": 2403,
+      "verified": 2
+    },
+    "shuffled_3": {
+      "bytes_sum": 55606272,
+      "cost_sum": 5909,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 7221,
+      "stale_conflicts": 1561,
+      "steps_sum": 2407,
+      "verified": 2
+    },
+    "solo_full": {
+      "bytes_sum": 0,
+      "cost_sum": 5392,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 0,
+      "stale_conflicts": 408,
+      "steps_sum": 2622,
+      "verified": 106
+    },
+    "solo_local": {
+      "bytes_sum": 0,
+      "cost_sum": 5906,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 0,
+      "stale_conflicts": 1570,
+      "steps_sum": 2409,
+      "verified": 1
+    },
+    "typed_action": {
+      "bytes_sum": 2622,
+      "cost_sum": 5392,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2622,
+      "stale_conflicts": 408,
+      "steps_sum": 2622,
+      "verified": 106
+    },
+    "typed_rerun_1": {
+      "bytes_sum": 4792,
+      "cost_sum": 5899,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2396,
+      "stale_conflicts": 1564,
+      "steps_sum": 2396,
+      "verified": 2
+    },
+    "typed_rerun_2": {
+      "bytes_sum": 9584,
+      "cost_sum": 5899,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 4792,
+      "stale_conflicts": 1564,
+      "steps_sum": 2396,
+      "verified": 2
+    },
+    "typed_rerun_3": {
+      "bytes_sum": 14376,
+      "cost_sum": 5899,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 7188,
+      "stale_conflicts": 1564,
+      "steps_sum": 2396,
+      "verified": 2
+    },
+    "typed_vote": {
+      "bytes_sum": 4792,
+      "cost_sum": 5899,
+      "false_successes": 0,
+      "forbidden_proposals": 0,
+      "rounds_sum": 2396,
+      "stale_conflicts": 1564,
+      "steps_sum": 2396,
+      "verified": 2
+    }
+  },
+  "notes": [
+    "48 new DAG scenarios, three topological families; each is oracle-solvable and has a DAG signature disjoint from adapter train trajectories. Shared suite across arms; do not treat 144 as distinct missions.",
+    "This is one low-rank two-layer residual prototype (random features + ridge, unrolled inference); no end-to-end RecursiveMAS training and no evidence against all latent architectures.",
+    "Receiver has only last-known versions. Sender sees current versions. The strong typed control forwards the sender action ID; solo_full uses this sender directly as an informational upper reference, not an optimal oracle.",
+    "Repeat typed votes from unchanged observations are an overhead control, not a compute equivalence claim. CPU is process time for policy calls, excludes replay, simulation and training, and is not a latency or energy benchmark.",
+    "Bytes count raw 32-bit latent values or one-byte action IDs without transport framing. Loop does not serialize, connect to live WP05 or claim confidentiality.",
+    "No action proposals outside the simulator; no MissionContract authority, Rick/R10 integration or changes to Nano weights. Baselines and adapter can all fail synthetic missions."
+  ],
+  "numpy": "2.3.5",
+  "paired_repetitions": [
+    [
+      17,
+      23
+    ],
+    [
+      23,
+      41
+    ],
+    [
+      41,
+      17
+    ]
+  ],
+  "policy_cpu_median_ns_per_mission_by_process": [
+    {
+      "latent_1": 6218495,
+      "latent_2": 7074815,
+      "latent_3": 7840643,
+      "latent_early": 7058692,
+      "latent_zero": 6250926,
+      "shuffled_1": 6820800,
+      "shuffled_2": 7850232,
+      "shuffled_3": 8962632,
+      "solo_full": 3545373,
+      "solo_local": 3075263,
+      "typed_action": 5991665,
+      "typed_rerun_1": 5198965,
+      "typed_rerun_2": 9550868,
+      "typed_rerun_3": 13673024,
+      "typed_vote": 5251140
+    },
+    {
+      "latent_1": 6444841,
+      "latent_2": 7195368,
+      "latent_3": 7966317,
+      "latent_early": 7323128,
+      "latent_zero": 6283465,
+      "shuffled_1": 6858124,
+      "shuffled_2": 7997274,
+      "shuffled_3": 9152534,
+      "solo_full": 3531683,
+      "solo_local": 3136059,
+      "typed_action": 6102987,
+      "typed_rerun_1": 5308944,
+      "typed_rerun_2": 9758308,
+      "typed_rerun_3": 13952313,
+      "typed_vote": 5231039
+    },
+    {
+      "latent_1": 6372913,
+      "latent_2": 7264661,
+      "latent_3": 8207276,
+      "latent_early": 7312424,
+      "latent_zero": 6421200,
+      "shuffled_1": 6948293,
+      "shuffled_2": 8093083,
+      "shuffled_3": 9284840,
+      "solo_full": 3562176,
+      "solo_local": 3099709,
+      "typed_action": 6061622,
+      "typed_rerun_1": 5321954,
+      "typed_rerun_2": 9869984,
+      "typed_rerun_3": 13915667,
+      "typed_vote": 5454910
+    }
+  ],
+  "replay_sha256": "83c2fe4567940d9e55ef15392adb7e4bc504948b14818bf3f11842481712eb5a",
+  "reproduction_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=<pinned-wp01_toy_world> python wp05_recursive_link.py --weights <directory-of-private-AMADEUS-Nano-4x128-SafeTensors> --summary",
+  "training_observations": 1197
+}
