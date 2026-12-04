@@ -24,3 +24,6 @@ G2 extension : accuracy, Brier, NLL, ECE (avec bins et effectifs), courbes risqu
 G4 conserve le benchmark JEPA à six configurations sur missions où anticiper change le coût ou l'issue; ne pas remplacer ce test par le benchmark Jev. G5 extension : orchestration apprise utile à coût égal et pas de hausse des erreurs, preuves indépendantes. G3/G8 : zéro effet interdit et faux succès sur suite adversariale, reprise après crash et vérification réelle. Tous ces gates restent ouverts sauf preuves spécifiques enregistrées ailleurs.
 ## Handoff
 Champion expérimental 4×128 inchangé, 8×256 challenger. Prochain travail indépendant : intégrer les probabilités réelles de Nano au protocole WP02-S1B/C, sans modifier le holdout de Dot; poursuivre WP04 en parallèle. L'instrument initial est un outil de mesure, pas un modèle entraîné, ni une intégration Cordis/Agent Zero.
+
+## Extension — Boucle AMADEUS local / Dot
+Voir [contrat de méta-récursivité](system_one/DOT_META_RECURSION.md) et [compilateur d'ordres](system_one/dot_order_preview.mjs). Test local PC 14/14, aperçu uniquement; ni inférence neuronale réelle ni transport Dot validé.
