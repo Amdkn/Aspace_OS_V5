@@ -1,0 +1,35 @@
+{
+  "best_fixed_cost_per_mission": "43/2",
+  "free_signal_break_even_accuracy": "2/3",
+  "limits": "Exact expectation over paired synthetic fixture costs under symmetric cue flips with equal conditions and fixed action mapping. Not a learned predictor, real accuracy estimate or wall-clock cost.",
+  "perfect_signal_fee_for_tie": "1/2",
+  "rows": [
+    {
+      "expected_action_cost_per_mission": "87/4",
+      "fee_headroom_for_tie": "-1/4",
+      "signal_accuracy": "1/2"
+    },
+    {
+      "expected_action_cost_per_mission": "43/2",
+      "fee_headroom_for_tie": "0",
+      "signal_accuracy": "2/3"
+    },
+    {
+      "expected_action_cost_per_mission": "171/8",
+      "fee_headroom_for_tie": "1/8",
+      "signal_accuracy": "3/4"
+    },
+    {
+      "expected_action_cost_per_mission": "423/20",
+      "fee_headroom_for_tie": "7/20",
+      "signal_accuracy": "9/10"
+    },
+    {
+      "expected_action_cost_per_mission": "21",
+      "fee_headroom_for_tie": "1/2",
+      "signal_accuracy": "1"
+    }
+  ],
+  "schema": "aspace.wp01.causal-history-cost-sensitivity.v1",
+  "worlds": 6
+}
