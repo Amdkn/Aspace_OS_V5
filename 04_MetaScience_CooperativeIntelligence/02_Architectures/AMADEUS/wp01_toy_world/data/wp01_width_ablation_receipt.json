@@ -1,0 +1,42 @@
+{
+  "schema": "aspace.amadeus.wp01.width-ablation.v1",
+  "frozen_source_commit": "c44aba5b1eff163f82cf5ca64532b49b7f5ffc71",
+  "scope": "Width transfer within existing fault families, not a holdout of fault families",
+  "comparisons": {
+    "train__test": {
+      "exact_structural_repeats": 0,
+      "later_cases": 48,
+      "repeats_without_width_extension": 44
+    },
+    "train__validation": {
+      "exact_structural_repeats": 0,
+      "later_cases": 48,
+      "repeats_without_width_extension": 43
+    },
+    "validation__test": {
+      "exact_structural_repeats": 0,
+      "later_cases": 48,
+      "repeats_without_width_extension": 40
+    }
+  },
+  "measured_added_root_counts": {
+    "test": [
+      3
+    ],
+    "train": [
+      0,
+      1
+    ],
+    "validation": [
+      2
+    ]
+  },
+  "validation": {
+    "repeat_output_identical": true,
+    "replayed_episodes": 384,
+    "oracle_committed": 192
+  },
+  "model_evaluated": false,
+  "model_trained": false,
+  "hidden_states_published": false
+}
