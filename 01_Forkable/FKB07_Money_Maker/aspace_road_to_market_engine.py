@@ -1,22 +1,7 @@
 #!/usr/bin/env python3
-"""
-01_Forkable/FKB07_Money_Maker/aspace_road_to_market_engine.py
-=============================================================
-Moteur d'Exécution du "Road to Market" — A'Space MarketPlace (Projet Picard LD01).
-Met en œuvre la tâche stratégique n°3 activée dans Google Tasks :
-  1. Génère les 5 Campagnes d'Acquisition Proof-First (GTME) :
-     - Radar Prix & Stock (Scrapling)
-     - Bot SOP & Onboarding (Dify)
-     - Scorecard SEO & AEO (OpenSEO)
-     - Studio Clips Viraux (OpenShorts)
-     - Devis Live en Appel (Presenton)
-  2. Structure le Pipeline des 100 Premiers Comptes B2B (The OMK Office) :
-     - Scraping Apify Maps -> Enrichissement treg.to -> Diagnostic pré-contact
-  3. Projette la Trajectoire Financière TimesFM 3.0 :
-     - Plancher q10 : 3 500 $/mois ($42 000/an)
-     - Médiane q50 : 10 000 $/mois ($120 000/an)
-     - Cible q90 : 25 000 $/mois ($300 000/an)
-  4. Double Écriture automatique dans Google Sheets Areas OS (Onglet B_LD01_BUSINESS_OS).
+"""Génère les hypothèses commerciales locales de LD01.
+
+Ne lance ni prospection, ni entraînement TimesFM, ni écriture Google Sheets.
 """
 
 from __future__ import annotations
@@ -48,8 +33,23 @@ class GtmCampaign:
     monthly_price_usd: float
     proof_first_asset: str
     target_accounts_count: int
-    expected_conversion_rate: float
-    projected_mrr_usd: float
+    planned_paid_accounts: int
+
+    def __post_init__(self) -> None:
+        if self.target_accounts_count <= 0 or not 0 <= self.planned_paid_accounts <= self.target_accounts_count:
+            raise ValueError("Planned paid accounts must fit the target cohort.")
+
+    @property
+    def expected_conversion_rate(self) -> float:
+        return self.planned_paid_accounts / self.target_accounts_count
+
+    @property
+    def projected_mrr_usd(self) -> float:
+        return round(self.planned_paid_accounts * self.monthly_price_usd, 2)
+
+    def to_dict(self) -> dict:
+        return {**asdict(self), "expected_conversion_rate": self.expected_conversion_rate,
+                "projected_mrr_usd": self.projected_mrr_usd}
 
 
 @dataclass
@@ -61,10 +61,15 @@ class RoadToMarketExecutiveSummary:
     total_target_accounts: int
     total_projected_mrr_usd: float
     total_projected_arr_usd: float
-    timesfm_q10_floor_mrr: float
-    timesfm_q50_median_mrr: float
-    timesfm_q90_upside_mrr: float
+    scenario_low_mrr_usd: float
+    scenario_central_mrr_usd: float
+    scenario_high_mrr_usd: float
     execution_status: str
+    projection_basis: str
+    dispatch_basis: str
+
+    def to_dict(self) -> dict:
+        return {**asdict(self), "campaigns": [c.to_dict() for c in self.campaigns]}
 
 
 def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
@@ -78,8 +83,7 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
             monthly_price_usd=300.0,
             proof_first_asset="Alerte comparative temps réel générée avant le premier contact",
             target_accounts_count=25,
-            expected_conversion_rate=0.16,
-            projected_mrr_usd=4 * 300.0,  # 1 200 $/m
+            planned_paid_accounts=4,
         ),
         GtmCampaign(
             campaign_id="CAMP-02-DIFY-SOP-ONBOARDING",
@@ -90,8 +94,7 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
             monthly_price_usd=250.0,
             proof_first_asset="Bot de démo entraîné sur 3 pages publiques du site du prospect",
             target_accounts_count=20,
-            expected_conversion_rate=0.20,
-            projected_mrr_usd=4 * 250.0,  # 1 000 $/m
+            planned_paid_accounts=4,
         ),
         GtmCampaign(
             campaign_id="CAMP-03-OPENSEO-SCORECARD",
@@ -102,8 +105,7 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
             monthly_price_usd=199.0,
             proof_first_asset="Rapport d'audit de visibilité sur ChatGPT/Perplexity/Google Maps",
             target_accounts_count=25,
-            expected_conversion_rate=0.24,
-            projected_mrr_usd=6 * 199.0,  # 1 194 $/m
+            planned_paid_accounts=6,
         ),
         GtmCampaign(
             campaign_id="CAMP-04-OPENSHORTS-STUDIO",
@@ -114,8 +116,7 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
             monthly_price_usd=400.0,
             proof_first_asset="3 Shorts verticaux montés et sous-titrés offerts en direct",
             target_accounts_count=15,
-            expected_conversion_rate=0.27,
-            projected_mrr_usd=4 * 400.0,  # 1 600 $/m
+            planned_paid_accounts=4,
         ),
         GtmCampaign(
             campaign_id="CAMP-05-PRESENTON-LIVE-DEVIS",
@@ -126,8 +127,7 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
             monthly_price_usd=200.0,
             proof_first_asset="Modèle de présentation charté injecté automatiquement en 3 minutes",
             target_accounts_count=15,
-            expected_conversion_rate=0.20,
-            projected_mrr_usd=3 * 200.0,  # 600 $/m
+            planned_paid_accounts=3,
         ),
     ]
 
@@ -136,21 +136,23 @@ def build_road_to_market_plan() -> RoadToMarketExecutiveSummary:
 
     summary = RoadToMarketExecutiveSummary(
         generated_at_utc=now_iso,
-        strategic_mandate="Activation du Road to Market A'Space MarketPlace (Projet Picard LD01 / The OMK Office)",
+        strategic_mandate="Road to Market A'Space Marketplace (Projet Picard LD01)",
         assigned_squad="B1-BOOK -> B2.5-ALLIANCES-DC -> B3.5-MARVEL-GTME",
         campaigns=campaigns,
         total_target_accounts=sum(c.target_accounts_count for c in campaigns),  # 100 comptes
         total_projected_mrr_usd=total_mrr,  # ~5 594 $/mois
         total_projected_arr_usd=total_mrr * 12,  # ~67 128 $/an (hors setup fees)
-        timesfm_q10_floor_mrr=3500.0,
-        timesfm_q50_median_mrr=10000.0,
-        timesfm_q90_upside_mrr=25000.0,
-        execution_status="READY_FOR_OUTBOUND_DISPATCH",
+        scenario_low_mrr_usd=3500.0,
+        scenario_central_mrr_usd=10000.0,
+        scenario_high_mrr_usd=25000.0,
+        execution_status="PLAN_ONLY",
+        projection_basis="DECLARED_SCENARIOS_NOT_FORECASTS",
+        dispatch_basis="NOT_VERIFIED",
     )
 
     RTM_STATE_OUT.parent.mkdir(parents=True, exist_ok=True)
     RTM_STATE_OUT.write_text(
-        json.dumps(asdict(summary), indent=2, ensure_ascii=False) + "\n",
+        json.dumps(summary.to_dict(), indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     return summary
@@ -165,7 +167,7 @@ if __name__ == "__main__":
                 "accounts_targeted": plan.total_target_accounts,
                 "projected_mrr_usd": plan.total_projected_mrr_usd,
                 "projected_arr_usd": plan.total_projected_arr_usd,
-                "timesfm_q50_median_mrr": plan.timesfm_q50_median_mrr,
+                "scenario_central_mrr_usd": plan.scenario_central_mrr_usd,
             },
             indent=2,
             ensure_ascii=False,

@@ -7,29 +7,30 @@ tags:
   - road-to-market
   - marketplace
   - ld01
-  - omk-office
   - gtme
   - 100-accounts
 ---
 
 # Plan Stratégique Road to Market : Lancement d'A'Space MarketPlace
 
-Activation officielle de la tâche n°3 de Google Tasks (`LD 1: Carrière et Business`) consécutivement au succès du **Cascadeur IPBD 4D**.
+La tâche n°3 est un mandat de planification LD01. Ce document ne confirme ni son statut Google Tasks ni l’activation d’une campagne.
 
 ---
 
-## 1. Objectifs & Trajectoire Financière (TimesFM 3.0)
+## 1. Objectifs et scénarios financiers
 
-| Indicateur | Valeur Cible | Méthode de Mesure |
+Ces montants sont des hypothèses déclarées et non des quantiles estimés par TimesFM, des ventes observées ou des prévisions validées.
+
+| Indicateur | Valeur Cible | Hypothèse |
 |---|---|---|
-| **Comptes B2B Cibles Initiaux** | **100 comptes qualifiés** | Scraped via Apify Maps + Enrichis via `treg.to` |
-| **Plancher de Cashflow $q_{10}$** | **$\$3\,500/\text{mois}$** | 7 clients rétenteurs actifs à $\$500/\text{m}$ |
-| **Médiane de Croissance $q_{50}$** | **$\$10\,000/\text{mois}$ ($\$120\,000/\text{an}$)** | Mix First-Party AMP A'Space MarketPlace + Offres GTME |
-| **Cible d'Ambition $q_{90}$** | **$\$25\,000/\text{mois}$ ($\$300\,000/\text{an}$)** | Passage aux mandats FDE (Palantir/Veric) & FOA Kalybana |
+| **Comptes B2B Cibles Initiaux** | **100 comptes à qualifier** | Qualification prévue via Apify Maps et `treg.to` |
+| **Plancher de Cashflow** | **$\$3\,500/\text{mois}$** | 7 clients rétenteurs actifs à $\$500/\text{m}$ |
+| **Scénario central** | **$\$10\,000/\text{mois}$ ($\$120\,000/\text{an}$)** | Mix First-Party AMP A'Space MarketPlace + Offres GTME |
+| **Cible d'Ambition** | **$\$25\,000/\text{mois}$ ($\$300\,000/\text{an}$)** | Passage aux mandats FDE (Palantir/Veric) & FOA Kalybana |
 
 ---
 
-## 2. Les 5 Campagnes Proof-First Prêtes au Déploiement
+## 2. Les 5 campagnes Proof-First envisagées
 
 1. **Campagne 1 · Radar Prix & Stock Concurrentiel (`Scrapling`)** :
    - *Cible* : 25 marques Shopify/D2C.
@@ -62,4 +63,6 @@ Activation officielle de la tâche n°3 de Google Tasks (`LD 1: Carrière et Bus
 
 - **Escadron Opérationnel** : `B1-BOOK` $\rightarrow$ `B2.5-ALLIANCES-DC` $\rightarrow$ `B3.5-MARVEL-GTME`.
 - **Infrastructure de Production** : `RigInfinity` dans des conteneurs isolés `OpenBot` supervisés par `OpenMuse`.
-- **Enregistrement SSOT** : Synchronisation continue dans Google Sheets (`B_LD01_BUSINESS_OS`) via le workflow n8n [`.github/workflows/aspace-n8n-gws-orchestrator.yml`](file:///c:/Users/amado/Aspace%20OS%20V5/.github/workflows/aspace-n8n-gws-orchestrator.yml).
+- **Tableau de pilotage prévu** : onglet Sheets `B_LD01_BUSINESS_OS`. Aucun reçu de synchronisation n’est fourni par ce générateur.
+- **Preuve à inscrire avant tout statut de lancement** : lot de comptes qualifiés, actif Proof-First relu et trace vérifiable de l’activation du canal. Les 5 594 $/mois du plan correspondent à 21 abonnements supposés, pas à des encaissements.
+
