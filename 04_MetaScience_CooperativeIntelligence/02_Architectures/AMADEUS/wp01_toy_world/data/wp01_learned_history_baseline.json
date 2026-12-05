@@ -1,0 +1,83 @@
+{
+  "current_only_action": "reassign",
+  "frozen_history_actions": {
+    "0": "repair",
+    "1": "reassign"
+  },
+  "limitations": "Synthetic binary cue. Fixed simulator topology families, paired regimes reuse test worlds, split by seed not causal structure. First decision only, common oracle continuation. No Nano, JEPA, or real task inference.",
+  "regimes": {
+    "aligned": {
+      "cue_hits": 301,
+      "delta_history_vs_current_pct": -0.5364,
+      "paired_seeds": 200,
+      "policies": {
+        "current_only": {
+          "committed": 400,
+          "conflicts": 0,
+          "cost": 8576
+        },
+        "history_frozen": {
+          "committed": 400,
+          "conflicts": 55,
+          "cost": 8530
+        }
+      },
+      "worlds": 400
+    },
+    "inverted": {
+      "cue_hits": 88,
+      "delta_history_vs_current_pct": 3.1483,
+      "paired_seeds": 200,
+      "policies": {
+        "current_only": {
+          "committed": 400,
+          "conflicts": 0,
+          "cost": 8576
+        },
+        "history_frozen": {
+          "committed": 400,
+          "conflicts": 158,
+          "cost": 8846
+        }
+      },
+      "worlds": 400
+    },
+    "uninformative": {
+      "cue_hits": 194,
+      "delta_history_vs_current_pct": 1.3643,
+      "paired_seeds": 200,
+      "policies": {
+        "current_only": {
+          "committed": 400,
+          "conflicts": 0,
+          "cost": 8576
+        },
+        "history_frozen": {
+          "committed": 400,
+          "conflicts": 111,
+          "cost": 8693
+        }
+      },
+      "worlds": 400
+    }
+  },
+  "schema": "aspace.wp01.learned-history-baseline.v1",
+  "test_seed_range": [
+    2000,
+    2199
+  ],
+  "training_counts": {
+    "0": {
+      "1": 16,
+      "40": 83
+    },
+    "1": {
+      "1": 84,
+      "40": 17
+    }
+  },
+  "training_seed_range": [
+    1000,
+    1099
+  ]
+}
