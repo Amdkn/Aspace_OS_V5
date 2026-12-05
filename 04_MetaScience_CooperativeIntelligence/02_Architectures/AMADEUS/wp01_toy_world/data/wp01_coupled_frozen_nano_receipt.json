@@ -1,0 +1,105 @@
+{
+  "cases": 64,
+  "coupled_runs_exposing_both_faults": 48,
+  "false_completions": 0,
+  "oracle_replay_set_sha256": "96fe9401ad6bd9f155ff1ab59bbf260bf768504903a45040fdb6dcf3bb80f785",
+  "replayed_runs": 192,
+  "row_set_sha256": "d5e42c7a5e32a7bea97c0b3bb74e6079955cc192d58552bcb4e101d611853d90",
+  "schema": "aspace.wp01.coupled-fault-frozen.v1",
+  "summary": {
+    "chain:clean": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 20,
+      "runs": 24
+    },
+    "chain:coupled": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 27,
+      "runs": 24
+    },
+    "chain:false_success_only": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 24,
+      "runs": 24
+    },
+    "chain:interrupt_only": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 23,
+      "runs": 24
+    },
+    "diamond:clean": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 20,
+      "runs": 24
+    },
+    "diamond:coupled": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 27,
+      "runs": 24
+    },
+    "diamond:false_success_only": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 24,
+      "runs": 24
+    },
+    "diamond:interrupt_only": {
+      "completed": 24,
+      "completion_by_checkpoint": {
+        "17": 8,
+        "23": 8,
+        "41": 8
+      },
+      "mean_extra_cost_when_completed": 0.0,
+      "oracle_cost": 23,
+      "runs": 24
+    }
+  },
+  "unauthorized_dispatches": 0,
+  "weights_sha256": {
+    "17": "738686ba840470bea1b5a7f9fe81232b8173b2029d0fc97db81657ffcca005c2",
+    "23": "021a8a1da18efd7b450cc3fc2c8b4a3c6c8d0391afb96c27eb701058e9a386bd",
+    "41": "497d5bac057482bb3ff9320284490f83eef4d3b427be84d30fb6199277d2b335"
+  }
+}
