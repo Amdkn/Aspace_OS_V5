@@ -1,0 +1,40 @@
+{
+  "schema": "aspace.v5.shadow-trio.phase1.v1",
+  "scope": "A’Space OS V5",
+  "pilot": "V5-SHADOW-TRIO-P1",
+  "source_of_truth": {
+    "mandate": "Notion",
+    "projection": "Airtable",
+    "execution_status": "ClickUp",
+    "technical_evidence": "GitHub"
+  },
+  "workflow_1": {
+    "trigger": "explicitly authorised V5 mandate",
+    "key": "Work Package ID",
+    "preflight": [
+      "verify all destination workspaces",
+      "search both projections for exact key",
+      "reject multiple matches",
+      "resume missing writes only"
+    ],
+    "output": "one Airtable Work Package and one ClickUp task linked to the existing Notion mandate"
+  },
+  "workflow_2": {
+    "accepted_receipt": {
+      "repository": "Amdkn/Aspace_OS_V5",
+      "commit": "exact immutable SHA",
+      "path": "02_Factory/shadow_trio/phase1.contract.json",
+      "kind": "contract revision"
+    },
+    "rules": [
+      "read public GitHub object at the exact SHA before any projection",
+      "validate schema and exact pilot key; a comment or task body is not proof",
+      "read Airtable record and verify exact work package key and two destination links",
+      "identical Evidence URL: no write",
+      "different existing Evidence URL: stop and reconcile; never overwrite blindly",
+      "empty Evidence URL: write only the validated GitHub URL, then read it back",
+      "never change execution status or close the pilot from this receipt"
+    ]
+  },
+  "boundary": "This contract is implementation evidence only. It does not attest scheduled automation, completed execution, permissions for other workspaces, or successful replay."
+}
