@@ -40,9 +40,17 @@ def verify_okf_frontmatter(path: Path) -> list:
         if not content.startswith("---\n") and not content.startswith("---\r\n"):
             errors.append(f"{path}: En-tête YAML frontmatter manquant (---).")
             return errors
+        # Validate the structural Markdown header, not arbitrary YAML syntax.
         lines = content.splitlines()
-        if not any(line.startswith("type:") for line in lines[:30]):
-            errors.append(f"{path}: Clé 'type:' absente du frontmatter OKF v0.2.")
+        try:
+            end = lines.index("---", 1)
+        except ValueError:
+            return [f"{path}: Frontmatter OKF non fermé (---)."]
+        kinds = [line.partition(":")[2].strip() for line in lines[1:end] if line.startswith("type:")]
+        if len(kinds) > 1:
+            errors.append(f"{path}: Clé racine 'type:' répétée dans le frontmatter OKF v0.2.")
+        elif not kinds or not kinds[0] or kinds[0].startswith("#"):
+            errors.append(f"{path}: Clé racine 'type:' absente ou vide dans le frontmatter OKF v0.2.")
     except Exception as e:
         errors.append(f"{path}: Erreur de lecture OKF ({e}).")
     return errors
