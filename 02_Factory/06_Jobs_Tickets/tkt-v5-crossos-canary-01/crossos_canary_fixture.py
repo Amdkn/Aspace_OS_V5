@@ -55,9 +55,11 @@ def run(db, *, available=True, interrupt=False):
     })
     wanted = digest(body)
     claim = db.execute("SELECT ack FROM claims WHERE id=?", (KEY,)).fetchone()
-    if not available:
-        return "BLOCKED_DEPENDENCY"
     if claim is None:
+        # Availability is a precondition for new effects, not for reading
+        # an existing artifact or reconciling its local receipt.
+        if not available:
+            return "BLOCKED_DEPENDENCY"
         with db:
             inserted = db.execute("INSERT OR IGNORE INTO claims VALUES (?,NULL)", (KEY,))
         if inserted.rowcount != 1:
@@ -118,6 +120,31 @@ class Contract(unittest.TestCase):
             self.assertEqual(run(db), "REJECTED_INCOHERENT_RECEIPT")
             self.assertEqual(db.total_changes, before)
             self.assertEqual(self.count(db), 1)
+
+    def test_dependency_outage_does_not_hide_verified_effect(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+        with self.open() as db:
+            self.assertEqual(run(db, available=False), "VERIFIED_NO_WRITE")
+            self.assertEqual(db.total_changes, 0)
+            self.assertEqual(self.count(db), 1)
+
+    def test_can_recover_durable_effect_while_dependency_is_unavailable(self):
+        with self.open() as db:
+            self.assertEqual(run(db, interrupt=True), "INTERRUPTED_BEFORE_ACK")
+        with self.open() as db:
+            self.assertEqual(run(db, available=False), "RECOVERED_ACK")
+            self.assertEqual(db.total_changes, 1)
+            self.assertEqual(self.count(db), 1)
+
+    def test_dependency_outage_does_not_change_uncertain_effect_into_fresh_work(self):
+        with self.open() as db:
+            with db:
+                db.execute("INSERT INTO claims VALUES (?,NULL)", (KEY,))
+            before = db.total_changes
+            self.assertEqual(run(db, available=False), "IN_FLIGHT_OR_UNCERTAIN")
+            self.assertEqual(db.total_changes, before)
+            self.assertEqual(self.count(db), 0)
 
     def test_duplicate(self):
         with self.open() as db:
