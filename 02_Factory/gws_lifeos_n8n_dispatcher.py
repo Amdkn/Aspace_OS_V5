@@ -14,8 +14,10 @@ Implémente explicitement les 5 Familles de Nœuds n8n (YouTube oYiIB8GGadQ) :
 import argparse
 import hashlib
 import json
+import runpy
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -153,30 +155,13 @@ class N8nFiveFamiliesEngine:
 
     # 4. AI CLUSTER NODES (Root Agent A0 + Memory MCP + Tools)
     def node_4_ai_cluster(self, app_results: list[dict]) -> dict:
-        # Exécution du Cascadeur IPBD 4D (Mitra-v2/TabFM 3D Sheets -> Chronos-2/TimesFM 4D Calendar/Chat DEAL Muse)
-        ipbd_cascade_status = "NOT_RUN"
-        try:
-            cascade_script = ROOT / "02_Factory" / "ipbd_4d_chronos_cascade.py"
-            if cascade_script.exists():
-                c_proc = subprocess.run(
-                    [sys.executable, str(cascade_script)],
-                    capture_output=True,
-                    text=True,
-                    timeout=20,
-                    cwd=str(ROOT),
-                )
-                if c_proc.returncode == 0:
-                    ipbd_cascade_status = "IPBD_4D_CHRONOS_CASCADE_COMPLETED"
-        except Exception as exc:
-            ipbd_cascade_status = f"IPBD_CASCADE_ERR ({exc})"
-
         return {
             "family": "4_AI_Cluster_Node",
             "root_agent": "A0_Amadeus_Cortex",
             "llm_provider": "FreeLLMAPI_Gateway (127.0.0.1:31415 -> freellmapi/auto)",
             "memory_bus": "00_Memoire/shared_brain/memory.jsonl + egm_missions.db",
             "synthesized_vessels_count": len(app_results),
-            "ipbd_4d_cascade": ipbd_cascade_status,
+            "ipbd_4d_cascade": "NOT_REQUESTED",
         }
 
     # 5. COMMUNITY NODES (Scion Sparse-Checkout & FreeComputeAPI)
@@ -211,8 +196,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Aspace GitHub-as-n8n GWS Dispatcher")
     parser.add_argument("--event", default="manual_or_ci_trigger")
     parser.add_argument("--vessel", default="ALL_6_VESSELS")
-    parser.add_argument("--action", default="sync-cockpit")
+    parser.add_argument("--action", default="sync-cockpit", help=(
+        "Use ipbd-cycle-preview for an offline full 12WY cycle from explicit JSON "
+        "on stdin. This mode renders to stdout and never dispatches or persists."
+    ))
     args = parser.parse_args()
+
+    # Parse and render this read-only action before constructing the GWS engine.
+    # Resolve the sibling by filename so the Edge runpy wrapper uses the same code.
+    if args.action == "ipbd-cycle-preview":
+        if args.vessel != "ALL_6_VESSELS":
+            parser.error("cycle preview must cover all Life OS domains")
+        target = Path(__file__).resolve().with_name("ipbd_4d_chronos_cascade.py")
+        try:
+            preview = runpy.run_path(str(target), run_name="aspace_ipbd_cycle")
+            result = preview["read_cycle_preview"](sys.stdin.buffer)
+        except (OSError, ValueError) as exc:
+            parser.error(f"IPBD cycle preview unavailable: {exc}")
+        preview["write_cycle_preview"](result, sys.stdout.buffer)
+        return
 
     engine = N8nFiveFamiliesEngine(
         event_source=args.event,
