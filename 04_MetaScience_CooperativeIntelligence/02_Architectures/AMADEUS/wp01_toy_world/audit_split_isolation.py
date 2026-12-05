@@ -4,10 +4,12 @@ Run: python3 audit_split_isolation.py. The seed label is excluded; all transitio
 state, including hidden service schedules, is retained. This does not measure
 memorization by a model, nor invalidate deterministic replay.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
 
+from dataset import SPLIT_RANGES
 from toy_world import FAMILIES, GENERATOR_VERSION, ToyWorld
 
 SPLITS = ("train", "validation", "test")
@@ -25,12 +27,16 @@ def fingerprint(state):
 def audit(manifest):
     if tuple(manifest["families"]) != tuple(FAMILIES) or manifest["generator"] != GENERATOR_VERSION:
         raise ValueError("Manifest does not match the audited generator")
+    if set(manifest["splits"]) != set(SPLITS):
+        raise ValueError("Manifest must contain exactly train, validation, and test")
     split_info = {}
     coverage = {split: {} for split in SPLITS}
     for split in SPLITS:
         seeds = manifest["splits"][split]["seeds"]
         if not seeds or any(type(seed) is not int for seed in seeds) or len(set(seeds)) != len(seeds):
             raise ValueError(f"Invalid seed list for {split}")
+        if any(seed not in SPLIT_RANGES[split] for seed in seeds):
+            raise ValueError(f"Seed outside the declared range for {split}")
         split_info[split] = seeds
         world = ToyWorld()
         for family in FAMILIES:
@@ -72,5 +78,21 @@ def audit(manifest):
     }
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--strict", action="store_true",
+                        help="exit 1 if any exact initial world was seen in an earlier split")
+    args = parser.parse_args()
+    try:
+        result = audit(json.loads(args.manifest.read_text(encoding="utf-8")))
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, sort_keys=True, indent=2))
+    return int(args.strict and any(
+        pair["later_cases_seen_earlier"] for pair in result["comparisons"].values()
+    ))
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(json.loads(MANIFEST.read_text(encoding="utf-8"))), sort_keys=True, indent=2))
+    raise SystemExit(main())
