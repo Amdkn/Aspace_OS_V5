@@ -60,3 +60,5 @@ L'étage 3 n'est plus simplement « Business OS », mais **`Areas OS`**, l'imbri
 - **Couche 3 — 448 Techniciens Marvel (`B3..I3`)** : $7\text{ Techniciens par Squad} \times 8 \times 8 = 448\text{ Techniciens Marvel}$.
 - **Total Areas OS** = $1 + 8 + 1 + 64 + 448 = 522\text{ Holons}$.
 - **Total 3 OS** = $13 + 43 + 522 = 578\text{ Holons}$.
+
+**Ne pas confondre les deux échelles.** `LD01..LD08` désigne les huit domaines d’Areas OS. `LD01` héberge le [Business OS](../areas_os/B_LD01_Business_AMP/README.md), où `B1` est la vue CEO de l’entreprise : elle pilote ses huit domaines métier en parallèle. `B2` traduit les priorités en travail par domaine et `B3` exécute ; les résultats et dépendances remontent à `B1` pour arbitrage. Ce principe vaut pour Marketplace et pour chaque business dans A’Space OS. Marketplace n’est donc pas à ranger sous IT ou Product. La topologie compte les rôles ; elle ne prouve pas que ces huit domaines sont déjà pilotables dans une interface.
