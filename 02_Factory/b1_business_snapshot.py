@@ -52,6 +52,32 @@ def dependency_view(rows):
             "cycle_groups": [list(group) for group in sorted(cycles)], "dependency_exposure": impact}
 
 
+def arbitration_view(rows, dependency):
+    """Invert declared exposure for B1; missing data is not a blocker."""
+    labels = {row["id"]: row["label"] for row in rows}
+    reported = {domain: set() for domain in dependency["reported_blocked_domains"]}
+    missing = {}
+    for row in dependency["dependency_exposure"]:
+        domain = row["domain_id"]
+        for prerequisite in row["reported_blocked_prerequisites"]:
+            reported[prerequisite].add(domain)
+        for prerequisite in row["unreported_prerequisites"]:
+            missing.setdefault(prerequisite, set()).add(domain)
+
+    def describe(groups):
+        return [
+            {"domain_id": domain, "label": labels[domain],
+             "dependent_domain_ids": sorted(groups[domain]),
+             "dependent_count": len(groups[domain])}
+            for domain in sorted(groups, key=lambda key: (-len(groups[key]), key))
+        ]
+
+    return {"basis": "declared_b2_reports_only",
+            "order": "dependent_count_desc_then_domain_id",
+            "reported_blocker_reach": describe(reported),
+            "missing_report_reach": describe(missing)}
+
+
 def build(payload):
     business = ident(payload["business_id"], "business_id")
     domains = payload["domains"]
@@ -88,10 +114,12 @@ def build(payload):
                    for key in ("evidence", "decision")}
         by_domain[domain].update(state=state, depends_on=sorted(deps), **updates)
     rows = list(by_domain.values())
+    dependency = dependency_view(rows)
     return {
         "business_id": business, "mode": "snapshot_only", "domains": rows,
         "reported_count": len(reports),
-        "dependency_view": dependency_view(rows),
+        "dependency_view": dependency,
+        "b1_arbitration": arbitration_view(rows, dependency),
         "missing_reports": [r["id"] for r in rows if r["state"] == "unreported"],
         "decisions_for_b1": [{"domain_id": r["id"], "decision": r["decision"]}
                             for r in rows if r["decision"] is not None],

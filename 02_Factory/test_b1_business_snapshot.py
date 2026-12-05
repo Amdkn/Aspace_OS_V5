@@ -87,6 +87,49 @@ class TestBusinessSnapshot(unittest.TestCase):
         data["reports"].reverse()
         self.assertEqual(view, build(data))
 
+    def test_b1_inverts_exposure_without_double_counting_diamond(self):
+        data = fixture()
+        data["reports"] = [
+            report(0, depends_on=["domain-1", "domain-2"]),
+            report(1, depends_on=["domain-3", "domain-5"]),
+            report(2, depends_on=["domain-3"]),
+            {**report(3), "state": "blocked"},
+            {**report(4), "state": "blocked"},
+            report(6, depends_on=["domain-4"]),
+            {**report(7), "state": "blocked"},
+        ]
+        snapshot = build(data)
+        view = snapshot["b1_arbitration"]
+        self.assertEqual(view["reported_blocker_reach"], [
+            {"domain_id": "domain-3", "label": "Domain 3",
+             "dependent_domain_ids": ["domain-0", "domain-1", "domain-2"], "dependent_count": 3},
+            {"domain_id": "domain-4", "label": "Domain 4",
+             "dependent_domain_ids": ["domain-6"], "dependent_count": 1},
+            {"domain_id": "domain-7", "label": "Domain 7",
+             "dependent_domain_ids": [], "dependent_count": 0},
+        ])
+        self.assertEqual(view["missing_report_reach"], [
+            {"domain_id": "domain-5", "label": "Domain 5",
+             "dependent_domain_ids": ["domain-0", "domain-1"], "dependent_count": 2},
+        ])
+        self.assertEqual(snapshot["missing_reports"], ["domain-5"])
+        self.assertEqual(snapshot["domains"][0]["state"], "active")
+        data["reports"].reverse()
+        self.assertEqual(snapshot, build(data))
+
+    def test_b1_excludes_cycle_self_and_does_not_invent_missing_reach(self):
+        self.assertEqual(build(fixture())["b1_arbitration"]["missing_report_reach"], [])
+        data = fixture()
+        data["reports"] = [
+            {**report(0, depends_on=["domain-1"]), "state": "blocked"},
+            report(1, depends_on=["domain-0"]),
+            report(2, depends_on=["domain-0"]),
+        ]
+        view = build(data)
+        self.assertEqual(view["b1_arbitration"]["reported_blocker_reach"][0]["dependent_domain_ids"],
+                         ["domain-1", "domain-2"])
+        self.assertEqual(view["dependency_view"]["cycle_groups"], [["domain-0", "domain-1"]])
+
     def test_cli_is_order_independent_and_rejects_invalid_input(self):
         cmd = [sys.executable, str(Path(__file__).with_name("b1_business_snapshot.py"))]
         data = fixture()
