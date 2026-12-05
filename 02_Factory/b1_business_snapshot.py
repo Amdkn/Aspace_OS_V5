@@ -5,8 +5,11 @@ with id/label), reports (objects with business_id, domain_id, state and
 optional evidence, decision, depends_on). This projection does not verify
 evidence URLs, mutate source records, or claim a live integration.
 """
+import argparse
 import json
+import re
 import sys
+from pathlib import Path
 
 STATES = {"planned", "active", "blocked", "reported_done"}
 
@@ -62,10 +65,30 @@ def build(payload):
     }
 
 
+def ld01_roles(markdown):
+    """Decode the existing LD01 governance role list, not a tenant taxonomy."""
+    entries = re.findall(r"^- `(B2\.([1-8])_([A-Za-z][A-Za-z0-9_]*))`(?:\s|$)",
+                         markdown, flags=re.MULTILINE)
+    if [number for _, number, _ in entries] != list("12345678"):
+        raise ValueError("expected ordered LD01 roles B2.1 through B2.8")
+    return [{"id": role, "label": label.replace("_", " ")}
+            for role, _, label in entries]
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ld01-role-catalog", type=Path,
+                        help="LD01 B2 playbook README; stdin is a list of LD01-governance reports")
+    args = parser.parse_args()
     try:
-        snapshot = build(json.load(sys.stdin))
-    except (ValueError, KeyError, TypeError) as exc:
+        data = json.load(sys.stdin)
+        if args.ld01_role_catalog:
+            domains = ld01_roles(args.ld01_role_catalog.read_text(encoding="utf-8"))
+            data = {"business_id": "LD01-governance", "domains": domains, "reports": data}
+        snapshot = build(data)
+        if args.ld01_role_catalog:
+            snapshot["mode"] = "ld01_governance_role_snapshot"
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Invalid B1 input: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(snapshot, ensure_ascii=True, sort_keys=True))

@@ -1,10 +1,11 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
-from b1_business_snapshot import build
+from b1_business_snapshot import build, ld01_roles
 
 
 def fixture():
@@ -66,3 +67,24 @@ class TestBusinessSnapshot(unittest.TestCase):
         rejected = run({"business_id": "sample", "reports": []})
         self.assertEqual(rejected.returncode, 2)
         self.assertEqual(rejected.stdout, "")
+
+    def test_catalog_mode_is_explicitly_ld01_governance(self):
+        content = "\n".join(f"- `B2.{i}_Role{i}` (example)" for i in range(1, 9))
+        self.assertEqual(len(ld01_roles(content)), 8)
+        with self.assertRaises(ValueError):
+            ld01_roles(content.replace("B2.3_", "B2.4_"))
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "README.md"
+            catalog.write_text(content, encoding="utf-8")
+            cmd = [sys.executable, str(Path(__file__).with_name("b1_business_snapshot.py")),
+                   "--ld01-role-catalog", str(catalog)]
+            good = subprocess.run(cmd, input="[]", text=True, capture_output=True)
+            self.assertEqual(good.returncode, 0)
+            output = json.loads(good.stdout)
+            self.assertEqual(output["mode"], "ld01_governance_role_snapshot")
+            self.assertEqual(output["business_id"], "LD01-governance")
+            self.assertEqual(len(output["missing_reports"]), 8)
+            other = [{"business_id": "Marketplace", "domain_id": "B2.1_Role1", "state": "active"}]
+            bad = subprocess.run(cmd, input=json.dumps(other), text=True, capture_output=True)
+            self.assertEqual(bad.returncode, 2)
+            self.assertEqual(bad.stdout, "")
