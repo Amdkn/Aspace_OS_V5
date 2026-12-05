@@ -47,6 +47,42 @@ jobs:
           python3 02_Factory/07_Edge_CoolEmbrl_VPS/sync_coolembrl_and_vps.py --self-test
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
+      # Keep the named deterministic check on every push. Only gate the outbound steps.
+      - name: Classify changes for Edge sync
+        id: edge_scope
+        shell: bash
+        env:
+          TRIGGER_KIND: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess as sp
+
+          kind = os.environ["TRIGGER_KIND"]
+          if kind == "workflow_dispatch":
+              eligible = True
+          elif kind == "push":
+              before, after = (os.environ[k] for k in ("PUSH_BEFORE", "PUSH_AFTER"))
+              if any(not re.fullmatch("[0-9a-f]{40}", sha) or sha == "0" * 40 for sha in (before, after)):
+                  raise SystemExit("Edge sync held: missing or invalid push boundary")
+              if sp.check_output(["git", "rev-parse", "HEAD"], text=True).strip() != after:
+                  raise SystemExit("Edge sync held: checkout does not match push tip")
+              if sp.run(["git", "cat-file", "-e", before + "^{commit}"], capture_output=True).returncode:
+                  sp.run(["git", "fetch", "--no-tags", "--depth=1", "origin", before], check=True)
+              paths = sp.check_output(["git", "diff", "--name-only", "--no-renames", "-z", before, after, "--"])
+              changed = set(paths.split(b"\0")) - {b""}
+              eligible = bool(changed - {b"00_Memoire/WORKGRAPH-MUSE.md"})
+          else:
+              raise SystemExit("Edge sync held: unsupported trigger")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"eligible={str(eligible).lower()}", file=output)
+          if not eligible:
+              print("No Edge sync: only the Muse journal changed, or the net diff is empty.")
+          PY
+
       - name: Sync to VPS / CoolEmbrl Edge via SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -54,7 +90,7 @@ jobs:
           VPS_USER: ${{ secrets.VPS_USER }}
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
           COOLEMBRL_WEBHOOK_URL: ${{ secrets.COOLEMBRL_WEBHOOK_URL }}
-        if: env.VPS_HOST != '' && env.SSH_PRIVATE_KEY != ''
+        if: steps.edge_scope.outputs.eligible == 'true' && env.VPS_HOST != '' && env.SSH_PRIVATE_KEY != ''
         run: |
           mkdir -p ~/.ssh
           echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
@@ -68,6 +104,7 @@ jobs:
           ssh "$VPS_USER@$VPS_HOST" "cd ~/Aspace_OS_V5 && python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --self-test && python3 02_Factory/01_Kernel_Gates/daemon_supervisor_cordis.py"
 
       - name: Trigger CoolEmbrl / Coolify Edge Webhooks (if configured)
+        if: steps.edge_scope.outputs.eligible == 'true'
         env:
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
           COOLEMBRL_WEBHOOK_URL: ${{ secrets.COOLEMBRL_WEBHOOK_URL }}
