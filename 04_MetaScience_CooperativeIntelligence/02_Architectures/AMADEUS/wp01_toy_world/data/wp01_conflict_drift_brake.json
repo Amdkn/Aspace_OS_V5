@@ -1,0 +1,142 @@
+{
+  "inverted_then_restored": {
+    "phases": [
+      {
+        "nominal_cue_accuracy": 0.8,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8592
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 40,
+            "cost": 8509
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 40,
+            "cost": 8509
+          }
+        },
+        "worlds": 400
+      },
+      {
+        "nominal_cue_accuracy": 0.2,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8592
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 11,
+            "cost": 8612
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 157,
+            "cost": 8868
+          }
+        },
+        "worlds": 400
+      },
+      {
+        "nominal_cue_accuracy": 0.8,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8504
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8504
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 39,
+            "cost": 8424
+          }
+        },
+        "worlds": 400
+      }
+    ],
+    "trip_at_zero_based_episode": 433
+  },
+  "limits": "Synthetic schedules, matched seeds, one first-step choice per world, full oracle continuation. Brake sees only conflicts after chosen repairs, not latent labels or counterfactual outcomes. No auto-rearm or learned threshold.",
+  "repair_receipt_window": 24,
+  "schema": "aspace.wp01.conflict-drift-brake.v1",
+  "stable": {
+    "phases": [
+      {
+        "nominal_cue_accuracy": 0.8,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8592
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 40,
+            "cost": 8509
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 40,
+            "cost": 8509
+          }
+        },
+        "worlds": 400
+      },
+      {
+        "nominal_cue_accuracy": 0.8,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8592
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 31,
+            "cost": 8498
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 31,
+            "cost": 8498
+          }
+        },
+        "worlds": 400
+      },
+      {
+        "nominal_cue_accuracy": 0.8,
+        "policies": {
+          "current_only": {
+            "committed": 400,
+            "conflicts": 0,
+            "cost": 8504
+          },
+          "history_braked": {
+            "committed": 400,
+            "conflicts": 39,
+            "cost": 8424
+          },
+          "history_frozen": {
+            "committed": 400,
+            "conflicts": 39,
+            "cost": 8424
+          }
+        },
+        "worlds": 400
+      }
+    ],
+    "trip_at_zero_based_episode": null
+  },
+  "trip_threshold": 12
+}
