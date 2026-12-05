@@ -85,3 +85,25 @@ class CycleContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("duplicate JSON field", result.stderr)
+
+    def test_identifies_missing_calendar_cells_without_guessing(self):
+        payload = cycle_fixture()
+        payload["calendar"] = [cell for cell in payload["calendar"]
+                               if (cell["week_index"], cell["area_code"])
+                               not in ((1, "LD02"), (12, "LD08"))]
+        with self.assertRaisesRegex(ValueError, r"^calendar missing 2 cell\(s\): S01: LD02; S12: LD08$"):
+            preview_12wy_cycle(payload)
+
+    def test_reports_scores_without_disclosing_unknown_keys_or_values(self):
+        payload = cycle_fixture()
+        del payload["scores"]["LD01"]
+        payload["scores"]["LD02"] = "not-a-score"
+        payload["scores"]["not-a-domain"] = 1
+        with self.assertRaisesRegex(ValueError, r"^scores: missing LD01; invalid LD02; 1 unknown domain key\(s\)$"):
+            preview_12wy_cycle(payload)
+
+    def test_duplicate_calendar_diagnostic_uses_canonical_key(self):
+        payload = cycle_fixture()
+        payload["calendar"][-1] = deepcopy(payload["calendar"][0])
+        with self.assertRaisesRegex(ValueError, r"^duplicate calendar cell S01/LD01$"):
+            preview_12wy_cycle(payload)

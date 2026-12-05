@@ -241,11 +241,24 @@ def preview_12wy_cycle(payload: object) -> dict:
     engine = Ipbd4DCascader()
     areas = tuple(engine.DOMAIN_MAP)
     scores, calendar = payload["scores"], payload["calendar"]
-    if (not isinstance(scores, dict) or set(scores) != set(areas)
-            or not all(_number(v, 1) for v in scores.values())):
-        raise ValueError("all eight scores must be numbers between 0 and 1")
-    if not isinstance(calendar, list) or len(calendar) != 8 * 12:
-        raise ValueError("expected 96 calendar cells")
+    if not isinstance(scores, dict):
+        raise ValueError("scores must be an object keyed by Life OS domain")
+    missing_scores = [area for area in areas if area not in scores]
+    invalid_scores = [area for area in areas if area in scores and not _number(scores[area], 1)]
+    unknown_scores = len(set(scores) - set(areas))
+    score_errors = []
+    if missing_scores:
+        score_errors.append("missing " + ", ".join(missing_scores))
+    if invalid_scores:
+        score_errors.append("invalid " + ", ".join(invalid_scores))
+    if unknown_scores:
+        score_errors.append(f"{unknown_scores} unknown domain key(s)")
+    if score_errors:
+        raise ValueError("scores: " + "; ".join(score_errors))
+    if not isinstance(calendar, list):
+        raise ValueError("calendar must be an array")
+    if len(calendar) > len(areas) * 12:
+        raise ValueError(f"calendar has {len(calendar)} cells; at most {len(areas) * 12} permitted")
     weeks = {w: {} for w in range(1, 13)}
     fields = set(PikeUna12WYCalendarCovariate.__dataclass_fields__)
     for item in calendar:
@@ -255,7 +268,7 @@ def preview_12wy_cycle(payload: object) -> dict:
         if type(w) is not int or w not in weeks or area not in areas:
             raise ValueError("invalid week or Life OS domain")
         if area in weeks[w]:
-            raise ValueError("duplicate domain in week")
+            raise ValueError(f"duplicate calendar cell S{w:02d}/{area}")
         if (not _number(item["planned_execution_rate"], 1)
                 or not _number(item["planning_una_timeblocks_hours"], 168)
                 or item["vision_pike_horizon"] not in get_args(HorizonLevel)
@@ -263,10 +276,14 @@ def preview_12wy_cycle(payload: object) -> dict:
             raise ValueError("invalid Calendar covariate")
         weeks[w][area] = PikeUna12WYCalendarCovariate(**item)
 
+    missing = [(w, [area for area in areas if area not in entries])
+               for w, entries in weeks.items() if len(entries) != len(areas)]
+    if missing:
+        details = "; ".join(f"S{w:02d}: {', '.join(gaps)}" for w, gaps in missing)
+        raise ValueError(f"calendar missing {sum(len(gaps) for _, gaps in missing)} cell(s): {details}")
+
     output = []
     for w, entries in weeks.items():
-        if set(entries) != set(areas):
-            raise ValueError("incomplete week")
         rows = engine.project_3d_sheets_to_4d_calendar(scores, list(entries.values()))
         output.append({
             "week_index": w,
