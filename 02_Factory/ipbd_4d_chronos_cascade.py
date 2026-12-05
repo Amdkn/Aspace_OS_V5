@@ -2,15 +2,19 @@
 """A'Space OS V5: pure heuristic preview for the IPBD Life OS cascade.
 
 Caller-supplied scores and time blocks are projected with a fixed formula.
-The CLI uses samples. Neither path loads forecasting models, synchronizes
+The default CLI uses samples. --cycle-stdin reads an explicit 12-week snapshot.
+Neither mode loads forecasting models, synchronizes
 Google Workspace, writes operational state, or enables a DEAL delegation.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import math
+import sys
 from dataclasses import asdict, dataclass
-from typing import Literal
+from typing import Literal, get_args
 
 IkigaiPillar = Literal[
     "PASSION_LOVE",
@@ -211,7 +215,124 @@ class Ipbd4DCascader:
         return projections
 
 
+def _number(value: object, upper: float) -> bool:
+    return (type(value) in (int, float) and 0 <= value <= upper
+            and math.isfinite(value))
+
+
+def _no_duplicate_fields(items: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def preview_12wy_cycle(payload: object) -> dict:
+    """Require explicit observations for all 8 x 12 cells.
+
+    A cycle is twelve independent assessments from the supplied Sheets
+    baseline, not an autoregressive trajectory. No inputs are silently
+    filled, and no row grants dispatch authority.
+    """
+    if not isinstance(payload, dict) or set(payload) != {"scores", "calendar"}:
+        raise ValueError("expected scores and calendar")
+    engine = Ipbd4DCascader()
+    areas = tuple(engine.DOMAIN_MAP)
+    scores, calendar = payload["scores"], payload["calendar"]
+    if not isinstance(scores, dict):
+        raise ValueError("scores must be an object keyed by Life OS domain")
+    missing_scores = [area for area in areas if area not in scores]
+    invalid_scores = [area for area in areas if area in scores and not _number(scores[area], 1)]
+    unknown_scores = len(set(scores) - set(areas))
+    score_errors = []
+    if missing_scores:
+        score_errors.append("missing " + ", ".join(missing_scores))
+    if invalid_scores:
+        score_errors.append("invalid " + ", ".join(invalid_scores))
+    if unknown_scores:
+        score_errors.append(f"{unknown_scores} unknown domain key(s)")
+    if score_errors:
+        raise ValueError("scores: " + "; ".join(score_errors))
+    if not isinstance(calendar, list):
+        raise ValueError("calendar must be an array")
+    if len(calendar) > len(areas) * 12:
+        raise ValueError(f"calendar has {len(calendar)} cells; at most {len(areas) * 12} permitted")
+    weeks = {w: {} for w in range(1, 13)}
+    fields = set(PikeUna12WYCalendarCovariate.__dataclass_fields__)
+    for item in calendar:
+        if not isinstance(item, dict) or set(item) != fields:
+            raise ValueError("unexpected calendar fields")
+        w, area = item["week_index"], item["area_code"]
+        if type(w) is not int or w not in weeks or area not in areas:
+            raise ValueError("invalid week or Life OS domain")
+        if area in weeks[w]:
+            raise ValueError(f"duplicate calendar cell S{w:02d}/{area}")
+        if (not _number(item["planned_execution_rate"], 1)
+                or not _number(item["planning_una_timeblocks_hours"], 168)
+                or item["vision_pike_horizon"] not in get_args(HorizonLevel)
+                or item["ikigai_pillar"] not in get_args(IkigaiPillar)):
+            raise ValueError("invalid Calendar covariate")
+        weeks[w][area] = PikeUna12WYCalendarCovariate(**item)
+
+    missing = [(w, [area for area in areas if area not in entries])
+               for w, entries in weeks.items() if len(entries) != len(areas)]
+    if missing:
+        details = "; ".join(f"S{w:02d}: {', '.join(gaps)}" for w, gaps in missing)
+        raise ValueError(f"calendar missing {sum(len(gaps) for _, gaps in missing)} cell(s): {details}")
+
+    output = []
+    for w, entries in weeks.items():
+        rows = engine.project_3d_sheets_to_4d_calendar(scores, list(entries.values()))
+        output.append({
+            "week_index": w,
+            "domains": [
+                {**asdict(row),
+                 "vision_pike_horizon": entries[row.area_code].vision_pike_horizon,
+                 "ikigai_pillar": entries[row.area_code].ikigai_pillar}
+                for row in rows
+            ],
+        })
+    return {
+        "schema": "aspace.lifeos.ipbd.12wy-preview.v1",
+        "input_kind": "CALLER_SUPPLIED_SNAPSHOT",
+        "calculation_kind": "INDEPENDENT_WEEKLY_HEURISTIC_FROM_FIXED_BASELINE",
+        "workspace_synced": False,
+        "delegations_dispatched": 0,
+        "canonical_state_written": False,
+        "weeks": output,
+    }
+
+
+def read_cycle_preview(stream) -> dict:
+    """Shared bounded JSON entry point for the two command-line surfaces."""
+    raw = stream.read(65537)
+    if len(raw) > 65536:
+        raise ValueError("cycle input exceeds 64 KiB")
+    payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_fields)
+    return preview_12wy_cycle(payload)
+
+
+def write_cycle_preview(result: dict, stream) -> None:
+    """Emit byte-stable UTF-8 JSON, including on redirected Windows stdout."""
+    wire = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    stream.write(wire.encode("utf-8"))
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cycle-stdin", action="store_true",
+                        help="Read scores and 96 Calendar covariates as JSON on stdin")
+    args = parser.parse_args()
+    if args.cycle_stdin:
+        try:
+            result = read_cycle_preview(sys.stdin.buffer)
+        except ValueError as exc:
+            parser.error(str(exc))
+        write_cycle_preview(result, sys.stdout.buffer)
+        sys.exit(0)
+
     cascader = Ipbd4DCascader()
     sample_3d_sheets = {
         "LD01": 0.84,
@@ -232,7 +353,7 @@ if __name__ == "__main__":
         ),
     ]
     res = cascader.project_3d_sheets_to_4d_calendar(sample_3d_sheets, sample_covs)
-    print(json.dumps({
+    write_cycle_preview({
         "schema": "aspace.lifeos.ipbd.preview.v1",
         "input_kind": "SAMPLE_DATA",
         "calculation_kind": "HEURISTIC_NOT_MODEL_INFERENCE",
@@ -240,4 +361,4 @@ if __name__ == "__main__":
         "delegations_dispatched": 0,
         "canonical_state_written": False,
         "projections_4d": [asdict(r) for r in res],
-    }, indent=2, ensure_ascii=False))
+    }, sys.stdout.buffer)

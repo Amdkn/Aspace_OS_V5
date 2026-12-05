@@ -1,0 +1,244 @@
+{
+  "schema": "aspace.v5.git-pulse-range-receipt.v1",
+  "repository": "Amdkn/Aspace_OS_V5",
+  "observed_master": "9b53e89cf9e28be6aab8633dc00965b5137804e9",
+  "anchor": {
+    "pull_request": 76,
+    "merged_sha": "1d72f4d2bb188ada62c6dbea2194244e4a30b0c4"
+  },
+  "range": {
+    "commits_after_anchor": 33,
+    "pulse_only": 33,
+    "other_changes": 0
+  },
+  "master_commits": [
+    {
+      "sha": "81b83b2241bf958477ef41efd0d9b0c565ae93b5",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "be8b5537e03f18e626c50b5326778329485b06e9",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "ec700287e1389537387c07f54199642252121a72",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "10211536ef243f02af847b100738ddaa59252976",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "8b371db4b10e3f41ba1c258170b0cfcb0ddf4aec",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "29ddacfc6f30fd7f88bb5b4cc0ce87de5d3e717f",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "d2fa33f8b43d1c666102ca79995fb43085a67e52",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "f0dcbd6756f7cbb8be60b5cbd233c1d76350ac1d",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "4d018fa24e125623a20619d639a1fa521138d6fc",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "d8520a119c61d19135d6025d177e2b48b08400a5",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "24b0d1d89c1c3c4d6c090156e5c790492b1397cc",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "6be70ef7f2e54ff93774fc63a2aa458b7b413e05",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "03984423426f40180efa9e279f73e3f6901c7b37",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "2d7ee25ad996441c7cbc0a88fc4785d567412862",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "ff8294738d02d58273de92131de5bbc1d4a41df6",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "94b244d67409cea866f13e69a2ef6bc9c039872d",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "eb756aa4225e275a28dc66ba701e0513bc997447",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "34d497e2ca54d206d4b1ef2073dee3540ef0e7e4",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "4314eecbcb19d385db209d9891325258f9be8273",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "c38abb30a4d09aa1fe0ae3e1f4245a8255b0053b",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "66424871ca47c68eae0bc39a393b90f24ec17ccf",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "d01c7593f46e8fcd39a78e8b224ec5be7276f34d",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "2407792f8ad7ef49d1f6d7715d7ea4a84c0de05a",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "56f28593fa5fcd823df47e89e3508b9693e9924d",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "cc6923b5270d619026b3e72d30da976facf14bb2",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "1369e1aa1d03ba31e6d867f9252ace056ef72219",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "40b516ef273d592c47db76a5efaec4583cc5b812",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "b99b4c76f34ce21a6added867f01c1598442baa9",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "8bcc7edd2684c93dfefd6580fcac5a684346daa1",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "69025a0aec3dfa8a51779a6ef5fb18dc708cde06",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "2f0307134371cf50c1bc4075eb5451d0e887789d",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "26a237dc05eef4ac57a4a63f48785e5e781a6aa3",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    },
+    {
+      "sha": "9b53e89cf9e28be6aab8633dc00965b5137804e9",
+      "paths": [
+        "00_Memoire/WORKGRAPH-MUSE.md"
+      ]
+    }
+  ],
+  "isolated_branch_tips": [
+    {
+      "ref": "fix/v5-business-os-b1-view-boundary",
+      "sha": "c3448440d7a1cf2743367cb17fe0e0190a9d8dbe",
+      "paths": [
+        "02_Factory/b1_business_snapshot.py",
+        "02_Factory/test_b1_business_snapshot.py"
+      ],
+      "against_master": "diverged"
+    },
+    {
+      "ref": "fix/wp01-dataset-canonical-newlines",
+      "sha": "0f234bddacb93d31da0c8b237e8e793f20a53a55",
+      "paths": [
+        "04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/wp01_toy_world/dataset.py",
+        "04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/wp01_toy_world/test_dataset_portability.py"
+      ],
+      "against_master": "diverged"
+    },
+    {
+      "ref": "fix/v5-okf-frontmatter-boundary",
+      "sha": "165e885f842a3c1849b36c9b8e9605b719443793",
+      "paths": [
+        "02_Factory/semantic_gate.py",
+        "02_Factory/test_semantic_gate_okf.py"
+      ],
+      "against_master": "diverged"
+    }
+  ],
+  "limits": "Scoped sample. Branches are not deliveries. No assertion of stall, CI, deployment or production status."
+}

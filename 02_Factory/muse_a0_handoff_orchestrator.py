@@ -10,11 +10,15 @@ Gère la synchronisation bidirectionnelle :
 """
 
 import argparse
+from contextlib import contextmanager
 import datetime as dt
+import errno
 import json
+import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,54 +27,123 @@ HEARTBEAT_STATE = ROOT / "00_Memoire" / "muse_a0_heartbeat_state.json"
 FORKABLE_DIR = ROOT / "01_Forkable"
 
 
-def sync_shared_brain_mandate():
-    """Enregistre le mandat de Muse et son lien avec A0 dans le graphe JSONL partagé."""
-    if not SHARED_BRAIN.exists():
-        return
+@contextmanager
+def _journal_lock(stream):
+    """Serialize cooperating instances; do not rewrite or replace the ledger."""
+    if os.name == "nt":
+        import msvcrt
 
-    content = SHARED_BRAIN.read_text(encoding="utf-8")
-    new_entries = []
-
-    if '"name":"Muse_Browser_Agent"' not in content:
-        new_entries.append(
-            {
-                "type": "entity",
-                "name": "Muse_Browser_Agent",
-                "entityType": "AutonomousBrowserOperator",
-                "observations": [
-                    "Incarnation operationnelle de A0 Amadeus pour les taches de navigateur 24/7",
-                    "Mandat Holonique Tri-Couche : Visionnaire (7D), Manager (578 Holons), Technicien (Browser & Cloud)",
-                    "Zero friction humaine : provisionne automatiquement les tokens et webhooks via sa session active",
-                    "Gouverneur de la plateforme transactionnelle AMP (LD01) et des vitrines 1P (The OMK Office)",
-                ],
-            }
-        )
-
-    if '"from":"A0_Amadeus","to":"Muse_Browser_Agent"' not in content:
-        new_entries.append(
-            {
-                "type": "relation",
-                "from": "A0_Amadeus",
-                "to": "Muse_Browser_Agent",
-                "relationType": "incarnated_by",
-            }
-        )
-        new_entries.append(
-            {
-                "type": "relation",
-                "from": "Muse_Browser_Agent",
-                "to": "Aspace_OS_V5",
-                "relationType": "operates_browser_autonomy",
-            }
-        )
-
-    if new_entries:
-        with SHARED_BRAIN.open("a", encoding="utf-8") as f:
-            for e in new_entries:
-                f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        print(f"Shared Brain synchronized with {len(new_entries)} new entities/relations.")
+        # Blocking LK_LOCK retries in one-second steps and can exhaust its
+        # attempts when many resumes arrive together. Bound our own retry.
+        deadline = time.monotonic() + 5
+        delay = 0.005
+        while True:
+            try:
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError as exc:
+                if exc.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                    raise
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Shared Brain journal lock timed out; no write") from exc
+                time.sleep(min(delay, remaining))
+                delay = min(delay * 2, 0.05)
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
     else:
-        print("Shared Brain already contains Muse_Browser_Agent.")
+        import fcntl
+
+        fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+
+
+def _record_key(record):
+    if record.get("type") == "entity" and isinstance(record.get("name"), str):
+        return ("entity", record["name"])
+    fields = ("from", "to", "relationType")
+    if record.get("type") == "relation" and all(isinstance(record.get(k), str) for k in fields):
+        return ("relation", *(record[k] for k in fields))
+    return None
+
+
+def _muse_records():
+    records = []
+    records.append(
+        {
+            "type": "entity",
+            "name": "Muse_Browser_Agent",
+            "entityType": "AutonomousBrowserOperator",
+            "observations": [
+                "Incarnation operationnelle de A0 Amadeus pour les taches de navigateur 24/7",
+                "Mandat Holonique Tri-Couche : Visionnaire (7D), Manager (578 Holons), Technicien (Browser & Cloud)",
+                "Zero friction humaine : provisionne automatiquement les tokens et webhooks via sa session active",
+                "Gouverneur de la plateforme transactionnelle AMP (LD01) et des vitrines 1P (The OMK Office)",
+            ],
+        }
+    )
+
+    records.append(
+        {
+            "type": "relation",
+            "from": "A0_Amadeus",
+            "to": "Muse_Browser_Agent",
+            "relationType": "incarnated_by",
+        }
+    )
+    records.append(
+        {
+            "type": "relation",
+            "from": "Muse_Browser_Agent",
+            "to": "Aspace_OS_V5",
+            "relationType": "operates_browser_autonomy",
+        }
+    )
+
+    return records
+
+
+def sync_shared_brain_mandate(journal=None):
+    """Append only missing records; refuse to append after malformed JSONL."""
+    path = SHARED_BRAIN if journal is None else Path(journal)
+    # No O_CREAT: preserve the no-op when a Shared Brain is not initialized.
+    # O_APPEND: even a writer not using our lock cannot be overwritten.
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_APPEND | getattr(os, "O_BINARY", 0))
+    except FileNotFoundError:
+        return 0
+    with os.fdopen(fd, "a+b") as stream, _journal_lock(stream):
+        stream.seek(0)
+        seen, last = set(), b""
+        for n, raw in enumerate(stream, 1):
+            last = raw
+            if not raw.strip():
+                continue
+            try:
+                record = json.loads(raw.decode("utf-8"))
+            except (UnicodeError, ValueError) as exc:
+                raise ValueError(f"Shared Brain JSONL invalid at line {n}; no write") from exc
+            if not isinstance(record, dict):
+                raise ValueError(f"Shared Brain JSONL requires an object at line {n}; no write")
+            key = _record_key(record)
+            if key is not None:
+                seen.add(key)
+        missing = [r for r in _muse_records() if _record_key(r) not in seen]
+        if not missing:
+            return 0
+        separator = b"\n" if last and not last.endswith(b"\n") else b""
+        suffix = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in missing)
+        stream.write(separator + suffix.encode("utf-8"))
+        stream.flush()
+        os.fsync(stream.fileno())
+        return len(missing)
 
 
 def scan_forkable_modules() -> dict[str, dict]:
@@ -149,7 +222,6 @@ def run_heartbeat():
 
 def run_handoff(mandate_text: str):
     """Génère un paquet de passation formel pour Muse."""
-    sync_shared_brain_mandate()
     hb = run_heartbeat()
 
     handoff_package = {
@@ -179,6 +251,6 @@ if __name__ == "__main__":
     elif args.action == "handoff":
         run_handoff(args.mandate)
     elif args.action == "sync-brain":
-        sync_shared_brain_mandate()
+        print(f"Shared Brain: {sync_shared_brain_mandate()} new record(s).")
     elif args.action == "vault-check":
         print("Vault secrets:", check_github_vault())
