@@ -53,6 +53,40 @@ class TestBusinessSnapshot(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 build(bad)
 
+    def test_ceo_distinguishes_transitive_exposure_from_reported_blocker(self):
+        data = fixture()
+        data["reports"] = [
+            report(0, depends_on=["domain-1"]),
+            report(1, depends_on=["domain-2", "domain-3"]),
+            {**report(2), "state": "blocked"},
+        ]
+        view = build(data)
+        risk = view["dependency_view"]
+        self.assertEqual(risk["reported_blocked_domains"], ["domain-2"])
+        self.assertEqual(risk["dependency_exposure"][0], {
+            "domain_id": "domain-0", "reported_blocked_prerequisites": ["domain-2"],
+            "unreported_prerequisites": ["domain-3"],
+        })
+        self.assertEqual(view["domains"][0]["state"], "active")
+        self.assertEqual(view["domains"][3]["state"], "unreported")
+        self.assertEqual(risk["cycle_groups"], [])
+
+    def test_cycles_are_grouped_without_hiding_unrelated_work(self):
+        data = fixture()
+        data["reports"] = [
+            report(0, depends_on=["domain-1"]),
+            report(1, depends_on=["domain-0"]),
+            report(2, depends_on=["domain-0"]),
+            report(4, depends_on=["domain-5"]),
+            report(5, depends_on=["domain-4"]),
+        ]
+        view = build(data)
+        self.assertEqual(view["dependency_view"]["cycle_groups"], [["domain-0", "domain-1"],
+                                                                        ["domain-4", "domain-5"]])
+        self.assertEqual(len(view["domains"]), 8)
+        data["reports"].reverse()
+        self.assertEqual(view, build(data))
+
     def test_cli_is_order_independent_and_rejects_invalid_input(self):
         cmd = [sys.executable, str(Path(__file__).with_name("b1_business_snapshot.py"))]
         data = fixture()

@@ -20,6 +20,38 @@ def ident(value, label):
     return value
 
 
+def dependency_view(rows):
+    """Surface declared dependencies without turning missing reports into facts."""
+    by_id = {row["id"]: row for row in rows}
+    edges = {key: set(row["depends_on"]) for key, row in by_id.items()}
+    reachable = {}
+    for key, targets in edges.items():
+        seen, queue = set(), list(targets)
+        while queue:
+            node = queue.pop()
+            if node not in seen:
+                seen.add(node)
+                queue.extend(edges[node])
+        reachable[key] = seen
+
+    cycles = set()
+    for key, targets in reachable.items():
+        if key in targets:
+            cycles.add(tuple(sorted(node for node in targets if key in reachable[node])))
+
+    reported_blocked = [key for key, row in by_id.items() if row["state"] == "blocked"]
+    unreported = [key for key, row in by_id.items() if row["state"] == "unreported"]
+    impact = []
+    for key in sorted(by_id):
+        blocked = sorted(reachable[key].intersection(reported_blocked) - {key})
+        missing = sorted(reachable[key].intersection(unreported))
+        if blocked or missing:
+            impact.append({"domain_id": key, "reported_blocked_prerequisites": blocked,
+                           "unreported_prerequisites": missing})
+    return {"basis": "declared_b2_reports_only", "reported_blocked_domains": sorted(reported_blocked),
+            "cycle_groups": [list(group) for group in sorted(cycles)], "dependency_exposure": impact}
+
+
 def build(payload):
     business = ident(payload["business_id"], "business_id")
     domains = payload["domains"]
@@ -59,6 +91,7 @@ def build(payload):
     return {
         "business_id": business, "mode": "snapshot_only", "domains": rows,
         "reported_count": len(reports),
+        "dependency_view": dependency_view(rows),
         "missing_reports": [r["id"] for r in rows if r["state"] == "unreported"],
         "decisions_for_b1": [{"domain_id": r["id"], "decision": r["decision"]}
                             for r in rows if r["decision"] is not None],
