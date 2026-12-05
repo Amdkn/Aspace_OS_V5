@@ -121,6 +121,7 @@ jobs:
           }
           trap cleanup EXIT
           python3 - <<'PY'
+          import hashlib
           import json
           import os
           from pathlib import Path
@@ -131,7 +132,8 @@ jobs:
           deadline = monotonic() + 60 * (30 if os.environ["R4_MODE"] == "smoke" else 330)
           while monotonic() < deadline:
               try:
-                  checkpoint = json.loads((state / "checkpoint.json").read_text())
+                  checkpoint_bytes = (state / "checkpoint.json").read_bytes()
+                  checkpoint = json.loads(checkpoint_bytes)
               except (OSError, ValueError):
                   checkpoint = {}
               if checkpoint.get("night") == night:
@@ -141,9 +143,27 @@ jobs:
                   if status == "DONE":
                       if checkpoint.get("snapshot_sha256") != os.environ["SNAPSHOT_SHA256"]:
                           raise SystemExit("R4 checkpoint does not attest the pinned snapshot")
-                      content = json.loads(report.read_text())
-                      if not isinstance(content, dict) or not isinstance(content.get("gate"), dict):
-                          raise SystemExit("R4 report is missing the gate result")
+                      report_bytes = report.read_bytes()
+                      content = json.loads(report_bytes)
+                      try:
+                          fields = {
+                              "reference_time": content["reference_time"],
+                              "dream_selected": content["dream_selected"],
+                              "rrsi_winner": content["rrsi_selection"]["winner"],
+                              "promoted": content["gate"]["promoted"],
+                              "r_best": content["gate"]["r_best"],
+                          }
+                      except (KeyError, TypeError):
+                          raise SystemExit("R4 report lacks required checkpoint evidence")
+                      if any(k not in checkpoint or type(v) is not type(checkpoint[k]) or v != checkpoint[k]
+                             for k, v in fields.items()):
+                          raise SystemExit("R4 report disagrees with the completed checkpoint")
+                      report_hash = hashlib.sha256(report_bytes).hexdigest()
+                      if "report_sha256" in checkpoint and checkpoint["report_sha256"] != report_hash:
+                          raise SystemExit("R4 persisted report digest disagrees with its checkpoint")
+                      with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                          print(f"R4_REPORT_SHA256={report_hash}", file=env)
+                          print(f"R4_CHECKPOINT_SHA256={hashlib.sha256(checkpoint_bytes).hexdigest()}", file=env)
                       print("R4 current-night checkpoint and report verified")
                       break
               sleep(10)
@@ -158,15 +178,21 @@ jobs:
           target="evidence/D-N052/r4/night"
           report="cycle-$R4_NIGHT/cycle-report.json"
           mkdir -p "$target/cycle-$R4_NIGHT"
-          python3 - "$STATE_DIR/checkpoint.json" "$target/checkpoint.json" "$target/$report" <<'PY'
-          import json, sys
+          python3 - "$STATE_DIR/checkpoint.json" "$STATE_DIR/$report" "$target/checkpoint.json" "$target/$report" <<'PY'
+          import hashlib, json, os, sys
           from pathlib import Path
-          source, dest, repo_report = sys.argv[1:]
-          data = json.loads(Path(source).read_text())
+          source, report, dest, repo_report = sys.argv[1:]
+          checkpoint_bytes = Path(source).read_bytes()
+          report_bytes = Path(report).read_bytes()
+          digest = hashlib.sha256(report_bytes).hexdigest()
+          if digest != os.environ["R4_REPORT_SHA256"] or hashlib.sha256(checkpoint_bytes).hexdigest() != os.environ["R4_CHECKPOINT_SHA256"]:
+              raise SystemExit("R4 evidence changed after verification; no publication")
+          data = json.loads(checkpoint_bytes)
           data["report_path"] = repo_report
+          data["report_sha256"] = digest
+          Path(repo_report).write_bytes(report_bytes)
           Path(dest).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
           PY
-          cp "$STATE_DIR/$report" "$target/$report"
           git add -- "$target/checkpoint.json" "$target/$report"
           if git diff --cached --quiet; then
             echo "Verified R4 report already persisted"
