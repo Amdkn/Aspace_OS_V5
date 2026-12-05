@@ -1,0 +1,348 @@
+{
+  "missions_per_phase": 192,
+  "paired_stream_cost_delta_adaptive": {
+    "constant_prior": {
+      "aligned": [
+        -40,
+        -24,
+        -42,
+        -45,
+        2,
+        -61,
+        -35,
+        -41,
+        -41,
+        -46,
+        -32,
+        -33,
+        -33,
+        -31,
+        -24,
+        -22
+      ],
+      "inverted": [
+        11,
+        0,
+        0,
+        13,
+        -2,
+        6,
+        15,
+        44,
+        31,
+        15,
+        10,
+        7,
+        0,
+        0,
+        24,
+        0
+      ],
+      "recovered": [
+        -24,
+        -46,
+        -50,
+        -49,
+        -21,
+        -52,
+        -14,
+        -39,
+        -17,
+        -35,
+        -15,
+        -46,
+        -27,
+        -26,
+        -22,
+        -31
+      ]
+    },
+    "fixed_sentinel": {
+      "aligned": [
+        2,
+        9,
+        -5,
+        -12,
+        -2,
+        -11,
+        -13,
+        -8,
+        -5,
+        -6,
+        0,
+        -13,
+        -12,
+        -5,
+        13,
+        -7
+      ],
+      "inverted": [
+        1,
+        0,
+        -4,
+        -3,
+        -5,
+        -20,
+        8,
+        37,
+        12,
+        5,
+        6,
+        -5,
+        0,
+        0,
+        4,
+        -5
+      ],
+      "recovered": [
+        4,
+        -4,
+        -18,
+        -5,
+        -1,
+        -3,
+        -8,
+        -3,
+        7,
+        -6,
+        -1,
+        -17,
+        7,
+        -12,
+        7,
+        0
+      ]
+    },
+    "frozen_history": {
+      "aligned": [
+        63,
+        49,
+        36,
+        42,
+        56,
+        42,
+        51,
+        40,
+        46,
+        39,
+        38,
+        32,
+        32,
+        46,
+        39,
+        37
+      ],
+      "inverted": [
+        -155,
+        -135,
+        -176,
+        -106,
+        -152,
+        -164,
+        -148,
+        -120,
+        -96,
+        -151,
+        -140,
+        -144,
+        -162,
+        -186,
+        -97,
+        -130
+      ],
+      "recovered": [
+        55,
+        54,
+        46,
+        42,
+        43,
+        34,
+        71,
+        49,
+        56,
+        31,
+        42,
+        49,
+        40,
+        63,
+        47,
+        38
+      ]
+    }
+  },
+  "policies": {
+    "adaptive": {
+      "aligned": {
+        "cost": 22820,
+        "eligible": 2444,
+        "exploration_fees": 111,
+        "fallback": 9,
+        "fees": 2824,
+        "inspections": 1896,
+        "sentinels": 769,
+        "trusted": 1559,
+        "uncertain": 1504,
+        "verified": 3072
+      },
+      "inverted": {
+        "cost": 23678,
+        "eligible": 2445,
+        "exploration_fees": 21,
+        "fallback": 2499,
+        "fees": 3522,
+        "inspections": 2346,
+        "sentinels": 647,
+        "trusted": 286,
+        "uncertain": 287,
+        "verified": 3072
+      },
+      "recovered": {
+        "cost": 22937,
+        "eligible": 2458,
+        "exploration_fees": 80,
+        "fallback": 846,
+        "fees": 2911,
+        "inspections": 1962,
+        "sentinels": 606,
+        "trusted": 1412,
+        "uncertain": 814,
+        "verified": 3072
+      }
+    },
+    "constant_prior": {
+      "aligned": {
+        "cost": 23368,
+        "eligible": 2444,
+        "exploration_fees": 0,
+        "fees": 3637,
+        "inspections": 2444,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "inverted": {
+        "cost": 23504,
+        "eligible": 2445,
+        "exploration_fees": 0,
+        "fees": 3678,
+        "inspections": 2445,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "recovered": {
+        "cost": 23451,
+        "eligible": 2458,
+        "exploration_fees": 0,
+        "fees": 3665,
+        "inspections": 2458,
+        "sentinels": 0,
+        "verified": 3072
+      }
+    },
+    "fixed_sentinel": {
+      "aligned": {
+        "cost": 22895,
+        "eligible": 2444,
+        "exploration_fees": 264,
+        "fees": 2914,
+        "inspections": 1963,
+        "sentinels": 653,
+        "trusted": 1655,
+        "uncertain": 1417,
+        "verified": 3072
+      },
+      "inverted": {
+        "cost": 23647,
+        "eligible": 2445,
+        "exploration_fees": 44,
+        "fallback": 2487,
+        "fees": 3546,
+        "inspections": 2361,
+        "sentinels": 625,
+        "trusted": 298,
+        "uncertain": 287,
+        "verified": 3072
+      },
+      "recovered": {
+        "cost": 22990,
+        "eligible": 2458,
+        "exploration_fees": 226,
+        "fallback": 826,
+        "fees": 2929,
+        "inspections": 1965,
+        "sentinels": 590,
+        "trusted": 1613,
+        "uncertain": 633,
+        "verified": 3072
+      }
+    },
+    "frozen_history": {
+      "aligned": {
+        "cost": 22132,
+        "eligible": 2444,
+        "exploration_fees": 0,
+        "fees": 1876,
+        "inspections": 1251,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "inverted": {
+        "cost": 25940,
+        "eligible": 2445,
+        "exploration_fees": 0,
+        "fees": 1869,
+        "inspections": 1227,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "recovered": {
+        "cost": 22177,
+        "eligible": 2458,
+        "exploration_fees": 0,
+        "fees": 1801,
+        "inspections": 1209,
+        "sentinels": 0,
+        "verified": 3072
+      }
+    },
+    "reserve": {
+      "aligned": {
+        "cost": 24576,
+        "eligible": 2444,
+        "exploration_fees": 0,
+        "fees": 0,
+        "inspections": 0,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "inverted": {
+        "cost": 24576,
+        "eligible": 2445,
+        "exploration_fees": 0,
+        "fees": 0,
+        "inspections": 0,
+        "sentinels": 0,
+        "verified": 3072
+      },
+      "recovered": {
+        "cost": 24576,
+        "eligible": 2458,
+        "exploration_fees": 0,
+        "fees": 0,
+        "inspections": 0,
+        "sentinels": 0,
+        "verified": 3072
+      }
+    }
+  },
+  "policy_trace_sha256": {
+    "adaptive": "9a9f70dd2aef0add2f9e054f0d214bd986632c30d4b13d9f7a526b1e8275b115",
+    "constant_prior": "432708aee312dfe955d0e34d28e5adb92b761ec80b869d280998e4d8c2772a3a",
+    "fixed_sentinel": "3ffe37c13bb5bfc9f2cd26a4a10df0a2962d55288b37dd5e2dc95d7090415693",
+    "frozen_history": "21129c02ba60358cae0f2a03c3922c33a0b794d7092c946d017210c962f71a7a",
+    "reserve": "e8c1688c401eaf0cd2ab21c32b454dd8b84f02af3b01bf181a4bb74a29ed3306"
+  },
+  "schema": "wp04-temporal-drift-transfer-v1",
+  "streams": 16,
+  "upstream_monitor": "928d455a3901a5d80d0692bb5424b1289b9c4f55",
+  "upstream_order_control": "85a20f69308d448e630da6c241f5ec6ecf340df0"
+}
