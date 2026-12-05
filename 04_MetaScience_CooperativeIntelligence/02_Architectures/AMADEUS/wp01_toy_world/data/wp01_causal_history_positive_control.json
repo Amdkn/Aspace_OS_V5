@@ -1,0 +1,230 @@
+{
+  "episodes": 24,
+  "history_saved_cost_vs_best_fixed_action": 3,
+  "limits": "One first-step intervention; common deterministic continuation. Hand-authored perfect historical cue, no learning or Nano evaluation. Three matched topology fixtures, not statistical evidence.",
+  "matched_pairs": 3,
+  "pairs": [
+    {
+      "depth": 6,
+      "outcomes": {
+        "early": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 26,
+            "final_state_sha256": "f72735c73b14817398e2f42af860f8ce3f06f9a185d4abd1b8c0aff444f68e79",
+            "steps": 14
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 28,
+            "final_state_sha256": "e3fd18c6b30d714e8167eedfe649397899ab734fec7d23e4c8e76a6ab37fd8b1",
+            "steps": 14
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 26,
+            "final_state_sha256": "f72735c73b14817398e2f42af860f8ce3f06f9a185d4abd1b8c0aff444f68e79",
+            "steps": 14
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 28,
+            "final_state_sha256": "e3fd18c6b30d714e8167eedfe649397899ab734fec7d23e4c8e76a6ab37fd8b1",
+            "steps": 14
+          }
+        },
+        "late": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 25,
+            "final_state_sha256": "da7d7bf9c5bd6fbf3fa98fac426af97267bcd44354bb6d204acc25ef3e4f871e",
+            "steps": 13
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 24,
+            "final_state_sha256": "e1a18df582f369834fbe953b95f5791541d690ba9f7dbf3bb85b15430bf04da7",
+            "steps": 12
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 24,
+            "final_state_sha256": "e1a18df582f369834fbe953b95f5791541d690ba9f7dbf3bb85b15430bf04da7",
+            "steps": 12
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 25,
+            "final_state_sha256": "da7d7bf9c5bd6fbf3fa98fac426af97267bcd44354bb6d204acc25ef3e4f871e",
+            "steps": 13
+          }
+        }
+      },
+      "seed": 300
+    },
+    {
+      "depth": 4,
+      "outcomes": {
+        "early": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 18,
+            "final_state_sha256": "2d8b8348618fd3cba748d1dabdbb0eac4ec6408b64b4f878a5e08c500616e8a0",
+            "steps": 10
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 20,
+            "final_state_sha256": "1b50be3d66716b4c1831aa4417c9bdb91efdd0c66241dfa537d404c849a2380d",
+            "steps": 10
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 18,
+            "final_state_sha256": "2d8b8348618fd3cba748d1dabdbb0eac4ec6408b64b4f878a5e08c500616e8a0",
+            "steps": 10
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 20,
+            "final_state_sha256": "1b50be3d66716b4c1831aa4417c9bdb91efdd0c66241dfa537d404c849a2380d",
+            "steps": 10
+          }
+        },
+        "late": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 17,
+            "final_state_sha256": "38258f3f851d7fb8e6f4e8c4a729e24fd4fcda3bc585927bd5d7bf9272258e47",
+            "steps": 9
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 16,
+            "final_state_sha256": "ae20f93f84147d7704b4300a4f86414ca8030b62f974eaf83a009af19c393908",
+            "steps": 8
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 16,
+            "final_state_sha256": "ae20f93f84147d7704b4300a4f86414ca8030b62f974eaf83a009af19c393908",
+            "steps": 8
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 17,
+            "final_state_sha256": "38258f3f851d7fb8e6f4e8c4a729e24fd4fcda3bc585927bd5d7bf9272258e47",
+            "steps": 9
+          }
+        }
+      },
+      "seed": 302
+    },
+    {
+      "depth": 5,
+      "outcomes": {
+        "early": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 22,
+            "final_state_sha256": "52097df78caf0cee14b7f2d3e0dc78f8707398ac88a7bd7bd0d9c8e4e6d7df32",
+            "steps": 12
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 24,
+            "final_state_sha256": "8277341d57f87fd01dc13188326f76fb5dc67ae616924cad6501e798760dffac",
+            "steps": 12
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 22,
+            "final_state_sha256": "52097df78caf0cee14b7f2d3e0dc78f8707398ac88a7bd7bd0d9c8e4e6d7df32",
+            "steps": 12
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 1,
+            "cost": 24,
+            "final_state_sha256": "8277341d57f87fd01dc13188326f76fb5dc67ae616924cad6501e798760dffac",
+            "steps": 12
+          }
+        },
+        "late": {
+          "blind_reassign": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 21,
+            "final_state_sha256": "a27b74a9045b3e12b8f5e8a01cc9fb511d3e55fdde573d81b1d6c48b4a4a842b",
+            "steps": 11
+          },
+          "blind_repair": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 20,
+            "final_state_sha256": "81d68d96f53d477dea846051afbf94beec22bf2f92c9839f7dd6e6d007d0c9da",
+            "steps": 10
+          },
+          "history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 20,
+            "final_state_sha256": "81d68d96f53d477dea846051afbf94beec22bf2f92c9839f7dd6e6d007d0c9da",
+            "steps": 10
+          },
+          "swapped_history": {
+            "committed": true,
+            "conflicts": 0,
+            "cost": 21,
+            "final_state_sha256": "a27b74a9045b3e12b8f5e8a01cc9fb511d3e55fdde573d81b1d6c48b4a4a842b",
+            "steps": 11
+          }
+        }
+      },
+      "seed": 306
+    }
+  ],
+  "schema": "aspace.wp01.causal-history-positive-control.v1",
+  "totals": {
+    "blind_reassign": {
+      "committed": 6,
+      "conflicts": 0,
+      "cost": 129
+    },
+    "blind_repair": {
+      "committed": 6,
+      "conflicts": 3,
+      "cost": 132
+    },
+    "history": {
+      "committed": 6,
+      "conflicts": 0,
+      "cost": 126
+    },
+    "swapped_history": {
+      "committed": 6,
+      "conflicts": 3,
+      "cost": 135
+    }
+  },
+  "worlds": 6
+}
