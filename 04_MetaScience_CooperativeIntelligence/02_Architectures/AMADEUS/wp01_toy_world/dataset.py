@@ -41,10 +41,11 @@ def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
                     seen.add(ep["trajectory_hash"])
                     episodes.append(ep)
         path = os.path.join(out_dir, f"{split}.jsonl")
-        with open(path, "w", encoding="utf-8") as fh:
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
             for ep in episodes:
                 fh.write(json.dumps(ep, ensure_ascii=False, sort_keys=True) + "\n")
-        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        with open(path, "rb") as fh:
+            digest = hashlib.sha256(fh.read()).hexdigest()
         outcomes = {}
         for ep in episodes:
             outcomes[ep["outcome"]] = outcomes.get(ep["outcome"], 0) + 1
@@ -52,7 +53,7 @@ def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
             "file": f"{split}.jsonl", "episodes": len(episodes),
             "seeds": seeds, "outcomes": outcomes, "sha256": digest,
         }
-    with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2, sort_keys=True)
     return manifest
 
