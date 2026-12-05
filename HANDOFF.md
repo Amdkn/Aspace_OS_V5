@@ -12,7 +12,7 @@ Lire d'abord : `AGENTS.md`, `00_Memoire/bundle/index.md`, fin de `00_Memoire/bun
 1. `cd 01_Forkable/FKB00_Runtime/automaton; npm i; npx vitest run src/__tests__/aspace-ceo-holon.test.ts` (vitest absent → ERR_MODULE_NOT_FOUND).
 2. `cd 01_Forkable/FKB03_3DWorlds/cubefarm; npm i; npx vitest run server/aspaceHolons.test.ts`.
 3. UI : touche `Tab` 2D en Tableaux-Portails dans `01_Forkable/FKB03_3DWorlds/cubefarm/client/src/ui/` (données prêtes : `PORTAL_BOARDS_2D`, `LOOP_HIERARCHY` dans `shared/aspaceHolons.ts`) + Mezzanine `agent-office`.
-4. Pages concept encore obsolètes (193 Holons / Business OS) : `concepts/aspace-3os-holons.md`, `concepts/ceo-automaton-cubefarm.md`.
+4. Terminologie et décompte des concepts : réconciliés avec la [carte Areas OS](00_Memoire/bundle/areas_os/README.md). Areas OS compte 522 holons, dont 448 spécialistes ; 578 est le total des trois OS. Cela ne valide ni le runtime ni la vue 3D.
 5. `00_Memoire\.venv\Scripts\graphify.exe update .`
 6. Wire `ASPACE_DOM_TELEMETRY_SHIELD_SCRIPT` aussi dans `markTurnTabSurface` si absent des onglets manuels.
 7. Brancher Sakana Fugu (`AspaceFuguRouter`) sur le routeur réel (`freellmapi` :31415, LFM3 :9931).
