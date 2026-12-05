@@ -1,7 +1,8 @@
 """Classify observed V5 Git activity without declaring delivery from commits.
 
-JSON stdin: [{ref, sha, paths}]. Supply complete per-commit path lists;
-an absent or empty list has unknown scope. No Git/network/dispatch effects.
+JSON stdin: [{ref, sha, paths}]. Supply complete path lists relative to each commit's first parent;
+an absent or empty list has unknown scope unless the same SHA supplies it.
+The caller must establish that each listed branch contains the commit. No Git/network/dispatch effects.
 """
 import json
 import re
@@ -15,26 +16,35 @@ def summarize(rows):
         raise ValueError("expected an array of Git observations")
     groups = {
         "canonical_change": set(), "branch_candidate": set(),
-        "pulse_only": set(), "scope_unverified": set(),
+        "pulse_only": set(), "scope_unverified": set(), "also_observed_on_master": set(),
     }
-    seen = {}
+    changes_by_sha = {}
+    seen = set()
     for row in rows:
         ref, sha, paths = row["ref"], row["sha"], row.get("paths")
-        if (not isinstance(ref, str) or not ref or not isinstance(sha, str)
-                or re.fullmatch(r"[a-f0-9]{40}", sha) is None):
-            raise ValueError("expected an exact Git SHA and a nonempty ref")
-        key = (ref, sha)
+        if not isinstance(ref, str) or not ref or ref.strip() != ref:
+            raise ValueError("expected a nonempty branch name")
+        if ref.startswith("refs/"):
+            if not ref.startswith("refs/heads/"):
+                raise ValueError("only branch refs are accepted")
+            ref = ref.removeprefix("refs/heads/")
+        if not ref or not isinstance(sha, str) or re.fullmatch(r"[a-f0-9]{40}", sha) is None:
+            raise ValueError("expected an exact Git SHA and a nonempty branch name")
         if paths is not None and (not isinstance(paths, list) or any(
                 not isinstance(path, str) or not path for path in paths)):
             raise ValueError("paths must be absent or an array of paths")
         normalized = frozenset(paths or [])
-        if key in seen and seen[key] and normalized and seen[key] != normalized:
-            raise ValueError(f"contradictory paths for {sha} on {ref}")
-        seen[key] = normalized or seen.get(key, normalized)
-    for (ref, sha), paths in seen.items():
+        known = changes_by_sha.get(sha)
+        if known and normalized and known != normalized:
+            raise ValueError(f"contradictory paths for {sha}")
+        changes_by_sha[sha] = normalized or known
+        seen.add((ref, sha))
+    canonical = {sha for ref, sha in seen if ref == "master"}
+    for ref, sha in seen:
+        paths = changes_by_sha[sha]
         bucket = ("scope_unverified" if not paths else "pulse_only" if paths == {PULSE_PATH}
-                  else "canonical_change" if ref in {"master", "refs/heads/master"}
-                  else "branch_candidate")
+                  else "canonical_change" if ref == "master"
+                  else "also_observed_on_master" if sha in canonical else "branch_candidate")
         groups[bucket].add((ref, sha))
     return {
         "classification": {label: [{"ref": ref, "sha": sha} for ref, sha in sorted(observed)]
