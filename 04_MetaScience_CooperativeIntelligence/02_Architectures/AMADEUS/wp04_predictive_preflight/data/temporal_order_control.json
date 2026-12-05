@@ -1,0 +1,53 @@
+{
+  "fit_pairs": 400,
+  "fitted_green_probability": {
+    "adjacent": "15/22",
+    "pooled": "261/658",
+    "separated": "37/330"
+  },
+  "regimes": {
+    "inverted": {
+      "pooled_history_histogram": {
+        "inspections": 158,
+        "total_cost": 2885,
+        "trace_sha256": "078ceced2097b4f579d9b90e4073c9ce4a0fc6b9c43bd9f1d3d169318e18be65",
+        "verified": 384
+      },
+      "reserve": {
+        "inspections": 0,
+        "total_cost": 3072,
+        "trace_sha256": "e61e16a5aef1c5a6ad25879afc8b060dca1ebe73f65c6bb457da3fa1357d1c6f",
+        "verified": 384
+      },
+      "temporal": {
+        "inspections": 154,
+        "total_cost": 3231,
+        "trace_sha256": "e5106e11f7363d9ac37f988f17dd4df4b2955d71cfc4d5a5a775a4580fe2e796",
+        "verified": 384
+      }
+    },
+    "stable": {
+      "pooled_history_histogram": {
+        "inspections": 154,
+        "total_cost": 2921,
+        "trace_sha256": "34f55991d8f691e2387a050ef55946280f52d74ceb40a00771460a5b27258718",
+        "verified": 384
+      },
+      "reserve": {
+        "inspections": 0,
+        "total_cost": 3072,
+        "trace_sha256": "e61e16a5aef1c5a6ad25879afc8b060dca1ebe73f65c6bb457da3fa1357d1c6f",
+        "verified": 384
+      },
+      "temporal": {
+        "inspections": 147,
+        "total_cost": 2829,
+        "trace_sha256": "8222f616c241b9176b0003357ad02cf580fa60f98255c6fb25af9794484c5f23",
+        "verified": 384
+      }
+    }
+  },
+  "schema": "wp04-matched-temporal-order-v1",
+  "test_cases_per_regime": 384,
+  "train_test_exact_history_overlap": 0
+}
