@@ -23,3 +23,22 @@ class TestPortableDataset(unittest.TestCase):
             self.assertEqual(simulated, normal)
             for name in ["train.jsonl", "validation.jsonl", "test.jsonl", "manifest.json"]:
                 self.assertEqual((Path(linux) / name).read_bytes(), (Path(windows) / name).read_bytes())
+
+    def test_invalid_counts_leave_existing_dataset_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            generate(tmp, {"train": 2, "validation": 1, "test": 1})
+            directory = Path(tmp)
+            before = {p.name: p.read_bytes() for p in directory.iterdir()}
+            for counts in (
+                {},
+                {"train": 1, "validation": 1},
+                {"train": 1, "validation": 1, "test": 1, "typo": 1},
+                {"train": 1, "validation": 1, "test": 0},
+                {"train": 1, "validation": 1, "test": -1},
+                {"train": 1, "validation": 1, "test": 16},
+                {"train": 1, "validation": 1, "test": True},
+            ):
+                with self.subTest(counts=counts):
+                    with self.assertRaises(ValueError):
+                        generate(tmp, counts)
+                    self.assertEqual({p.name: p.read_bytes() for p in directory.iterdir()}, before)

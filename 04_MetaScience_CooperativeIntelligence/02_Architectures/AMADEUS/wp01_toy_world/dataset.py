@@ -25,8 +25,15 @@ def split_of(seed: int) -> str:
 
 def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
     """Genere les episodes et ecrit JSONL par split + manifest.json."""
+    counts = dict({"train": 12, "validation": 6, "test": 6}
+                  if seeds_per_split is None else seeds_per_split)
+    if counts.keys() != SPLIT_RANGES.keys():
+        raise ValueError("seed counts must specify exactly train, validation, and test")
+    for split, rng in SPLIT_RANGES.items():
+        count = counts[split]
+        if type(count) is not int or not 1 <= count <= len(rng):
+            raise ValueError(f"{split}: expected a seed count from 1 to {len(rng)}")
     os.makedirs(out_dir, exist_ok=True)
-    counts = seeds_per_split or {"train": 12, "validation": 6, "test": 6}
     manifest = {"generator": GENERATOR_VERSION, "split_rule": "seed ranges train 0-69, validation 70-84, test 85-99",
                 "families": FAMILIES, "splits": {}}
     for split, rng in SPLIT_RANGES.items():
