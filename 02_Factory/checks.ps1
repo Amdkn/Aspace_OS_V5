@@ -1,7 +1,9 @@
 # 02_Factory/checks.ps1 — Gate déterministe Aspace Software Factory ("Agent proposes, code disposes")
+param([string]$AppendOnlyBase = 'HEAD')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 Set-Location $root
+$pythonCmd = if (Test-Path ".venv/Scripts/python.exe") { ".venv/Scripts/python.exe" } elseif (Test-Path "00_Memoire/.venv/Scripts/python.exe") { "00_Memoire/.venv/Scripts/python.exe" } elseif (Get-Command python3 -ErrorAction SilentlyContinue | Where-Object Source -notmatch "WindowsApps") { "python3" } elseif (Get-Command python -ErrorAction SilentlyContinue | Where-Object Source -notmatch "WindowsApps") { "python" } else { $null }
 
 $failures = @()
 Write-Host "=== ASPACE FACTORY — DETERMINISTIC GATE ===" -ForegroundColor Cyan
@@ -37,14 +39,16 @@ foreach ($cf in Get-ChildItem "$root\00_Memoire\bundle\concepts" -Filter *.md) {
 }
 if ($failures.Count -eq 0) { Write-Host " PASS" -ForegroundColor Green } else { Write-Host " FAIL" -ForegroundColor Red }
 
-# 5. Vérifier l'intégrité Append-Only de 00_Memoire/bundle/log.md via Git
-Write-Host "[5/6] Append-Only Log Guard..." -NoNewline
-$diff = git diff HEAD -- "00_Memoire/bundle/log.md" 2>$null
-$deletedLines = ($diff | Where-Object { $_ -match '^-[^-]' }).Count
-if ($deletedLines -gt 0) {
-  $failures += "00_Memoire/bundle/log.md had $deletedLines deleted/modified lines (APPEND-ONLY violation)"
-  Write-Host " FAIL ($deletedLines modified lines)" -ForegroundColor Red
-} else { Write-Host " PASS" -ForegroundColor Green }
+# 5. Valider le journal en HEAD, dans l'index et dans le répertoire de travail.
+# Passer -AppendOnlyBase <commit> pour inclure les commits d'une branche.
+Write-Host "[5/7] Append-Only Log Guard..." -NoNewline
+if (-not $pythonCmd) {
+  $failures += "python absent - Append-Only Log Guard not executed"
+  Write-Host " FAIL (python absent)" -ForegroundColor Red
+} else {
+  & $pythonCmd 02_Factory/verify_append_only_log.py --base $AppendOnlyBase
+  if ($LASTEXITCODE -ne 0) { $failures += "Append-Only Log Guard failed" } else { Write-Host " PASS" -ForegroundColor Green }
+}
 
 # 6. Scan anti-fuite de secrets dans les fichiers suivis par Git
 Write-Host "[6/6] Secret Scanning Guard..." -NoNewline
@@ -59,7 +63,6 @@ if ($tracked) {
 
 # 7. Level 5 Semantic Gate (deterministic, fail-closed - D-N044 A2)
 Write-Host "[7/7] Level 5 Semantic Gate..." -NoNewline
-$pythonCmd = if (Test-Path ".venv/Scripts/python.exe") { ".venv/Scripts/python.exe" } elseif (Test-Path "00_Memoire/.venv/Scripts/python.exe") { "00_Memoire/.venv/Scripts/python.exe" } elseif (Get-Command python3 -ErrorAction SilentlyContinue | Where-Object Source -notmatch "WindowsApps") { "python3" } elseif (Get-Command python -ErrorAction SilentlyContinue | Where-Object Source -notmatch "WindowsApps") { "python" } else { $null }
 if (-not $pythonCmd) {
   $failures += "python absent - Level 5 Semantic Gate not executed"
   Write-Host " FAIL (python absent)" -ForegroundColor Red
