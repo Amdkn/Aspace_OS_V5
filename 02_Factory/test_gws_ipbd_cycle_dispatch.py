@@ -79,7 +79,7 @@ class DispatcherPreviewTests(unittest.TestCase):
         bad = self.invoke(self.edge, json.dumps(payload))
         self.assertEqual(bad.returncode, 2)
         self.assertEqual(bad.stdout, "")
-        self.assertIn("expected 96 calendar cells", bad.stderr)
+        self.assertIn("calendar missing 1 cell(s): S12: LD08", bad.stderr)
         single = self.invoke(self.core, json.dumps(cycle_fixture()), "--vessel", "23_12WY_SNW")
         self.assertEqual(single.returncode, 2)
         self.assertEqual(single.stdout, "")
