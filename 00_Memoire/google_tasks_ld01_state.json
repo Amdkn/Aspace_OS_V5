@@ -1,4 +1,7 @@
 {
+  "schema": "aspace.v5.ld01.historical-task-projection.v1",
+  "evidence_status": "LOCAL_PROJECTION_NOT_GOOGLE_TASKS_EVIDENCE",
+  "note": "Les statuts et dates ci-dessous reproduisent la projection historique V5, pas des mutations ni des statuts observés dans Google Tasks.",
   "tasklist": "LD 1: Carrière et Business",
   "last_sync_utc": "2026-11-09T01:40:06.336900+00:00",
   "gws_cli_status": "LOCAL_SSOT_BUFFER",
