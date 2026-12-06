@@ -5,6 +5,8 @@ on:
     branches: ["main", "master"]
   push:
     branches: ["main", "master"]
+    paths-ignore:
+      - "00_Memoire/WORKGRAPH-MUSE.md"  # pulses Muse : aucun code, pas de CI/deploy
   workflow_dispatch:
 
 permissions:
