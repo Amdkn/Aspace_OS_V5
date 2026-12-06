@@ -1,0 +1,548 @@
+{
+  "limits": "Schedules reuse matching worlds and phase ordering. All decisions share the same oracle continuation and use only their observed repair conflicts. Probe costs are included in simulator cost, not CPU or real-world cost. No hidden regime input, topology holdout, Nano, JEPA or production actions.",
+  "max_recovery_conflicts": 2,
+  "probe_stride": 8,
+  "recovery_window": 8,
+  "results": {
+    "persistent_inversion": {
+      "cue_accuracy_tenths": [
+        8,
+        2,
+        2
+      ],
+      "events": [
+        {
+          "rearm_indices": [],
+          "stream": 0,
+          "trip_indices": [
+            333
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 1,
+          "trip_indices": [
+            349
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 2,
+          "trip_indices": [
+            337
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 3,
+          "trip_indices": [
+            338
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 4,
+          "trip_indices": [
+            348
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 5,
+          "trip_indices": [
+            334
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 6,
+          "trip_indices": [
+            338
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 7,
+          "trip_indices": [
+            344
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 8,
+          "trip_indices": [
+            341
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 9,
+          "trip_indices": [
+            341
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 10,
+          "trip_indices": [
+            334
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 11,
+          "trip_indices": [
+            345
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82712,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 81992,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 1536,
+            "cost": 84687,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 101,
+            "cost": 82170,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 276,
+            "cost": 82476,
+            "probes": 219
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82928,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 1542,
+            "cost": 85643,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82928,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 197,
+            "cost": 83281,
+            "probes": 238
+          }
+        }
+      ],
+      "streams_rearmed": 0,
+      "streams_tripped": 12
+    },
+    "stable": {
+      "cue_accuracy_tenths": [
+        8,
+        8,
+        8
+      ],
+      "events": [
+        {
+          "rearm_indices": [],
+          "stream": 0,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 1,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [
+            721
+          ],
+          "stream": 2,
+          "trip_indices": [
+            591
+          ]
+        },
+        {
+          "rearm_indices": [],
+          "stream": 3,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 4,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 5,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 6,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 7,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 8,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 9,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 10,
+          "trip_indices": []
+        },
+        {
+          "rearm_indices": [],
+          "stream": 11,
+          "trip_indices": []
+        }
+      ],
+      "phases": [
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82712,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 81992,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 385,
+            "cost": 81231,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 381,
+            "cost": 81244,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 381,
+            "cost": 81241,
+            "probes": 3
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82928,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 358,
+            "cost": 82119,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 323,
+            "cost": 82175,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 355,
+            "cost": 82144,
+            "probes": 5
+          }
+        }
+      ],
+      "streams_rearmed": 1,
+      "streams_tripped": 1
+    },
+    "temporary_inversion": {
+      "cue_accuracy_tenths": [
+        8,
+        2,
+        8
+      ],
+      "events": [
+        {
+          "rearm_indices": [
+            702
+          ],
+          "stream": 0,
+          "trip_indices": [
+            333
+          ]
+        },
+        {
+          "rearm_indices": [
+            718
+          ],
+          "stream": 1,
+          "trip_indices": [
+            349
+          ]
+        },
+        {
+          "rearm_indices": [
+            717
+          ],
+          "stream": 2,
+          "trip_indices": [
+            337
+          ]
+        },
+        {
+          "rearm_indices": [
+            764
+          ],
+          "stream": 3,
+          "trip_indices": [
+            338
+          ]
+        },
+        {
+          "rearm_indices": [
+            755
+          ],
+          "stream": 4,
+          "trip_indices": [
+            348
+          ]
+        },
+        {
+          "rearm_indices": [
+            756
+          ],
+          "stream": 5,
+          "trip_indices": [
+            334
+          ]
+        },
+        {
+          "rearm_indices": [
+            728
+          ],
+          "stream": 6,
+          "trip_indices": [
+            338
+          ]
+        },
+        {
+          "rearm_indices": [
+            704
+          ],
+          "stream": 7,
+          "trip_indices": [
+            344
+          ]
+        },
+        {
+          "rearm_indices": [
+            769
+          ],
+          "stream": 8,
+          "trip_indices": [
+            341
+          ]
+        },
+        {
+          "rearm_indices": [
+            757
+          ],
+          "stream": 9,
+          "trip_indices": [
+            341
+          ]
+        },
+        {
+          "rearm_indices": [
+            744
+          ],
+          "stream": 10,
+          "trip_indices": [
+            334
+          ]
+        },
+        {
+          "rearm_indices": [
+            744
+          ],
+          "stream": 11,
+          "trip_indices": [
+            345
+          ]
+        }
+      ],
+      "phases": [
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82712,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 366,
+            "cost": 81904,
+            "probes": 0
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 81992,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 1536,
+            "cost": 84687,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 101,
+            "cost": 82170,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 276,
+            "cost": 82476,
+            "probes": 219
+          }
+        },
+        {
+          "fallback": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82928,
+            "probes": 0
+          },
+          "frozen": {
+            "committed": 3840,
+            "conflicts": 358,
+            "cost": 82119,
+            "probes": 0
+          },
+          "permanent_brake": {
+            "committed": 3840,
+            "conflicts": 0,
+            "cost": 82928,
+            "probes": 0
+          },
+          "probing_brake": {
+            "committed": 3840,
+            "conflicts": 262,
+            "cost": 82348,
+            "probes": 79
+          }
+        }
+      ],
+      "streams_rearmed": 12,
+      "streams_tripped": 12
+    }
+  },
+  "schema": "aspace.wp01.sparse-history-rearm.v1",
+  "streams": 12,
+  "test_seeds_inclusive": [
+    10000,
+    15759
+  ],
+  "training_seeds_inclusive": [
+    1000,
+    1099
+  ],
+  "worlds_per_stream_phase": 320
+}
