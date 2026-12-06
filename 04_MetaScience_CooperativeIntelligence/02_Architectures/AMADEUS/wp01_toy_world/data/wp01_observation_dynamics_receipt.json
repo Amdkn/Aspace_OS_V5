@@ -1,0 +1,91 @@
+{
+  "families": {
+    "budget_limit": {
+      "actual_states": 1,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 1
+    },
+    "concurrency": {
+      "actual_states": 9,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 85,
+      "same_view_different_oracle_actions_groups": 3,
+      "same_view_different_oracle_cost_groups": 3,
+      "same_view_different_world_groups": 3,
+      "visible_states": 3
+    },
+    "contradiction": {
+      "actual_states": 3,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 3
+    },
+    "cyclic_dependency": {
+      "actual_states": 3,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 3
+    },
+    "false_success": {
+      "actual_states": 3,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 3
+    },
+    "interruption": {
+      "actual_states": 3,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 3
+    },
+    "orphan_task": {
+      "actual_states": 3,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 100,
+      "same_view_different_oracle_actions_groups": 0,
+      "same_view_different_oracle_cost_groups": 0,
+      "same_view_different_world_groups": 0,
+      "visible_states": 3
+    },
+    "service_unavailable": {
+      "actual_states": 9,
+      "exact_replays": 100,
+      "oracle_committed": 100,
+      "rows_matching_a_train_world": 74,
+      "same_view_different_oracle_actions_groups": 3,
+      "same_view_different_oracle_cost_groups": 3,
+      "same_view_different_world_groups": 3,
+      "visible_states": 3
+    }
+  },
+  "interpretation": "Seed ignored; schema, task order and fault family unchanged. No independence, optimality, or Nano capability asserted.",
+  "rows": 800,
+  "schema": "aspace.wp01.visible-dynamics-audit.v1",
+  "seed_range_inclusive": [
+    100,
+    199
+  ]
+}
