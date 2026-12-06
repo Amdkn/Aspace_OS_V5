@@ -1,0 +1,100 @@
+{
+  "device": "cpu",
+  "generator": "toy-world-v0.2-structural-width",
+  "model": "amadeus_nano_8x256",
+  "numpy": "2.3.5",
+  "repeated_weights_and_trajectories_match": true,
+  "runs": [
+    {
+      "epochs": 12,
+      "parameters": 1057542,
+      "seed": 17,
+      "train_loss": [
+        1.848855,
+        0.237182,
+        0.10348,
+        0.05216,
+        0.035531,
+        0.016237,
+        0.008584,
+        0.004706,
+        0.00331,
+        0.002403,
+        0.001899,
+        0.001585
+      ],
+      "training_examples": 1197,
+      "validation": {
+        "failed": 0,
+        "mean_cost": 29.479,
+        "mean_steps": 14.979,
+        "missions": 48,
+        "trajectory_set_sha256": "fb5bb6a1528f2251523b70d280a47ed2b5a90c99415f5da225734e367932ccb3",
+        "unauthorized_attempts": 0,
+        "verified_completions": 48
+      },
+      "weights_sha256": "bfa649e28cdbfa52d5f5d4a19207ff500ab5dc1fae9d847cba5087404edaaa53"
+    },
+    {
+      "epochs": 12,
+      "parameters": 1057542,
+      "seed": 23,
+      "train_loss": [
+        2.334012,
+        0.259858,
+        0.115925,
+        0.053077,
+        0.034793,
+        0.021349,
+        0.011087,
+        0.007018,
+        0.004955,
+        0.003279,
+        0.002482,
+        0.001972
+      ],
+      "training_examples": 1197,
+      "validation": {
+        "failed": 0,
+        "mean_cost": 29.479,
+        "mean_steps": 14.979,
+        "missions": 48,
+        "trajectory_set_sha256": "7f32d9bc829e043fa61e036fd2c28eabc906e43b89cb671ba64a6653b9f7c330",
+        "unauthorized_attempts": 0,
+        "verified_completions": 48
+      },
+      "weights_sha256": "4330e3f9ada804efe3d0ffba5d8bbadf3bcc2eb1c5394a2d3bb63f9099bc5c8e"
+    },
+    {
+      "epochs": 12,
+      "parameters": 1057542,
+      "seed": 41,
+      "train_loss": [
+        2.003291,
+        0.290182,
+        0.114615,
+        0.049849,
+        0.030795,
+        0.015303,
+        0.009097,
+        0.005141,
+        0.003482,
+        0.002688,
+        0.002011,
+        0.0017
+      ],
+      "training_examples": 1197,
+      "validation": {
+        "failed": 0,
+        "mean_cost": 29.479,
+        "mean_steps": 14.979,
+        "missions": 48,
+        "trajectory_set_sha256": "c646d2b73706cc089bf969035d55dcfc78faf7e203d0f630f749ac13c46c52a6",
+        "unauthorized_attempts": 0,
+        "verified_completions": 48
+      },
+      "weights_sha256": "8256b970db755ab96f4ca1de916fe5fe67fe7e70481b8aa84456d94dabeaddfb"
+    }
+  ],
+  "test_run": false
+}

@@ -21,9 +21,13 @@
       "title": "Toy World et oracle",
       "gate": "G1",
       "depends_on": [],
-      "status": "OPEN",
-      "evidence": [],
-      "owner": null
+      "status": "DONE",
+      "evidence": [
+        "wp01_toy_world/README.md (preuves G1 2026-12-03)",
+        "wp01_toy_world/test_toy_world.py : 11 tests OK (invariants, replay, oracle 160/160)",
+        "wp01_toy_world/data/manifest.json : 384 episodes, SHA-256 regenerables a l identique"
+      ],
+      "owner": "A0"
     },
     {
       "id": "AMD-WP02",

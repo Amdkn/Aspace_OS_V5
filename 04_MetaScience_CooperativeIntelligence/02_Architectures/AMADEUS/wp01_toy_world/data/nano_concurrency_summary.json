@@ -1,0 +1,29 @@
+{
+  "distinct_new_dynamics": 8,
+  "new_clock": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "pretest_commit": "6b82b3404e48ad70615d673d38852c4b7a947064",
+  "regressed": 0,
+  "rescued": 18,
+  "summary": {
+    "raw": {
+      "mean_cost": 42.917,
+      "refreshes": 0,
+      "runs": 108,
+      "verified": 90,
+      "version_conflicts": 509
+    },
+    "with_refresh": {
+      "mean_cost": 33.361,
+      "refreshes": 18,
+      "runs": 108,
+      "verified": 108,
+      "version_conflicts": 39
+    }
+  },
+  "trace_report_sha256": "e6e1e684d01a609bcaff1f48ae010eddefdca7013c83855fc53c455453791755"
+}
