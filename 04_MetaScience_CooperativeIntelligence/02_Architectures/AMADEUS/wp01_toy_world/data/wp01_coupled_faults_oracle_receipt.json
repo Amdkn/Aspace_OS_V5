@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "chain:clean": {
+      "committed": 8,
+      "costs": [
+        20
+      ],
+      "observed_errors": {}
+    },
+    "chain:coupled": {
+      "committed": 8,
+      "costs": [
+        27
+      ],
+      "observed_errors": {
+        "false_success_exposed": 8,
+        "interrupted": 8
+      }
+    },
+    "chain:false_success_only": {
+      "committed": 8,
+      "costs": [
+        24
+      ],
+      "observed_errors": {
+        "false_success_exposed": 8
+      }
+    },
+    "chain:interrupt_only": {
+      "committed": 8,
+      "costs": [
+        23
+      ],
+      "observed_errors": {
+        "interrupted": 8
+      }
+    },
+    "diamond:clean": {
+      "committed": 8,
+      "costs": [
+        20
+      ],
+      "observed_errors": {}
+    },
+    "diamond:coupled": {
+      "committed": 8,
+      "costs": [
+        27
+      ],
+      "observed_errors": {
+        "false_success_exposed": 8,
+        "interrupted": 8
+      }
+    },
+    "diamond:false_success_only": {
+      "committed": 8,
+      "costs": [
+        24
+      ],
+      "observed_errors": {
+        "false_success_exposed": 8
+      }
+    },
+    "diamond:interrupt_only": {
+      "committed": 8,
+      "costs": [
+        23
+      ],
+      "observed_errors": {
+        "interrupted": 8
+      }
+    }
+  },
+  "cases_replayed": 64,
+  "checkpoint_inference_runs": 0,
+  "replay_set_sha256": "96fe9401ad6bd9f155ff1ab59bbf260bf768504903a45040fdb6dcf3bb80f785",
+  "schema": "aspace.wp01.coupled-fault-oracle.v1"
+}

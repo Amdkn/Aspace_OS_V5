@@ -25,8 +25,15 @@ def split_of(seed: int) -> str:
 
 def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
     """Genere les episodes et ecrit JSONL par split + manifest.json."""
+    counts = dict({"train": 12, "validation": 6, "test": 6}
+                  if seeds_per_split is None else seeds_per_split)
+    if counts.keys() != SPLIT_RANGES.keys():
+        raise ValueError("seed counts must specify exactly train, validation, and test")
+    for split, rng in SPLIT_RANGES.items():
+        count = counts[split]
+        if type(count) is not int or not 1 <= count <= len(rng):
+            raise ValueError(f"{split}: expected a seed count from 1 to {len(rng)}")
     os.makedirs(out_dir, exist_ok=True)
-    counts = seeds_per_split or {"train": 12, "validation": 6, "test": 6}
     manifest = {"generator": GENERATOR_VERSION, "split_rule": "seed ranges train 0-69, validation 70-84, test 85-99",
                 "families": FAMILIES, "splits": {}}
     for split, rng in SPLIT_RANGES.items():
@@ -41,10 +48,11 @@ def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
                     seen.add(ep["trajectory_hash"])
                     episodes.append(ep)
         path = os.path.join(out_dir, f"{split}.jsonl")
-        with open(path, "w", encoding="utf-8") as fh:
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
             for ep in episodes:
                 fh.write(json.dumps(ep, ensure_ascii=False, sort_keys=True) + "\n")
-        digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        with open(path, "rb") as fh:
+            digest = hashlib.sha256(fh.read()).hexdigest()
         outcomes = {}
         for ep in episodes:
             outcomes[ep["outcome"]] = outcomes.get(ep["outcome"], 0) + 1
@@ -52,7 +60,7 @@ def generate(out_dir: str, seeds_per_split: dict | None = None) -> dict:
             "file": f"{split}.jsonl", "episodes": len(episodes),
             "seeds": seeds, "outcomes": outcomes, "sha256": digest,
         }
-    with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=2, sort_keys=True)
     return manifest
 
