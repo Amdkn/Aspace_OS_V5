@@ -4,12 +4,12 @@ title: ADR-005 — Continuité du développement V5 sous filtres Anti-Burnout et
 description: Diagnostic de l'état réel de Aspace OS V5 au 2026-12-06 et feuille de route H0/H1/H2 filtrée Deal Anti-Burnout × Sobriété Intelligente.
 tags: [v5, adr, continuite, sobriete, anti-burnout, pulse, ci, shadow-trio, roadmap]
 generated: { by: agent/claude-code, at: 2026-12-06T04:00:00-05:00 }
-status: proposed
+status: accepted
 ---
 
 # ADR-005 — Continuité V5 : du pulse bruyant à la boucle de valeur
 
-Statut : **PROPOSÉ** — ratification `human:amdkn` requise pour les décisions D2, D3 et D5 (effets durables). D1 et D4 sont réversibles (PR brouillon).
+Statut : **D1 implémentée** (PR #87, fusion `5985199`) ; **D2 et D3 ratifiées par `human:amdkn` le 2026-12-05** et inscrites dans les instructions du pulse Workgraph (pulse événementiel : écriture sur changement d'état seulement ; SLO person/* : une saisine par ticket après 24 h ou sur fait nouveau ; sanctuaire 00h00–05h00 ; digest quotidien conditionnel) ; **D5 en attente de GO**. D4 reste à faire (H2).
 
 ## 1. Constat vérifié (2026-12-06, master `ad4c35d`)
 
@@ -42,8 +42,8 @@ La règle S0 du 2026-11-10 (« jamais 10 min sans avancement ») transforme l'in
 | ID | Décision | Réversible | Statut |
 |---|---|---|---|
 | D1 | `paths-ignore: 00_Memoire/WORKGRAPH-MUSE.md` sur les 5 workflows `push` | oui | **implémentée dans cette PR** |
-| D2 | Pulse **event-driven** : écrire seulement sur changement d'état ; heartbeat silencieux ; 1 digest/jour ; journal de pulse hors Git (le Sheet LD08 est déjà la source) ou dans un fichier unique écrasé `state/pulse.json` | oui | GO requis |
-| D3 | Remplacer la règle « 10 min » par un SLO sur les tickets `person/*` : une saisine n'est émise que si un ticket attend un humain depuis plus de N h, **une seule fois** par ticket. Sanctuaire 00h00-05h00 (Beth) appliqué au pulse | oui | GO requis |
+| D2 | Pulse **event-driven** : écrire seulement sur changement d'état ; heartbeat silencieux ; 1 digest/jour ; journal de pulse hors Git (le Sheet LD08 est déjà la source) ou dans un fichier unique écrasé `state/pulse.json` | oui | **ratifiée 2026-12-05 — inscrite au pulse** |
+| D3 | Remplacer la règle « 10 min » par un SLO sur les tickets `person/*` : une saisine n'est émise que si un ticket attend un humain depuis plus de N h, **une seule fois** par ticket. Sanctuaire 00h00-05h00 (Beth) appliqué au pulse | oui | **ratifiée 2026-12-05 — N = 24 h, inscrite au pulse** |
 | D4 | `AGENTS.md` = source unique ; `CLAUDE.md` et `GEMINI.md` deviennent des talons générés (en-tête et deltas propres au harness) par un script + gate dans `checks.ps1` | oui | à faire (H2) |
 | D5 | PR #63 : rebase sur master puis découpage en 3 PR (schéma/migrations → API → moteurs Enterprise Factory), ou fermeture motivée | décision produit | GO requis |
 
