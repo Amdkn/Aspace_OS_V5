@@ -1,0 +1,504 @@
+{
+ "schema": "amadeus.wp_b.oracle_schema.v1",
+ "version": 1,
+ "decision_query_schema": "amadeus.decision_query.v1 (AMD-S06)",
+ "mission_id": "v5-oracle-a0/weekly-uplink",
+ "source": {
+  "system": "airtable",
+  "base_id": "appZweEBiUBYd3q0p",
+  "table_id": "tblBp6UzI6FxstkvS",
+  "table_name": "Oracle A0",
+  "cadence": "weekly, Sunday 17:00 America/New_York",
+  "week_field": {
+   "name": "Semaine",
+   "field_id": "fldjZtII9iDXkDzcR",
+   "type": "date",
+   "format": "YYYY-MM-DD"
+  }
+ },
+ "excluded_fields": [
+  {
+   "name": "Note libre",
+   "field_id": "fldRcrHnGBcv0mOWb",
+   "type": "multilineText",
+   "reason": "free text, may be private: never a feature, never a label, never written"
+  }
+ ],
+ "health_questions_note": "Q02/Q03 are personal health data; excluded from written labels unless --include-health (owner decision).",
+ "questions": [
+  {
+   "code": "Q01",
+   "question_id": "wpb.q01.domaine_prioritaire",
+   "field_name": "Q01 Domaine prioritaire",
+   "field_id": "fldiqlyPtUOW95sAC",
+   "field_type": "singleSelect",
+   "kind": "choice",
+   "health": false,
+   "description": "Quel domaine de vie (LD) prime cette semaine ?",
+   "options": [
+    {
+     "id": "ld01_carriere_business",
+     "airtable_name": "LD01 Carrière & Business",
+     "airtable_choice_id": "seloe0aaJgoiYcbsR",
+     "rank": 0
+    },
+    {
+     "id": "ld02_finance",
+     "airtable_name": "LD02 Finance",
+     "airtable_choice_id": "selchpOVgNIeYtFRw",
+     "rank": 1
+    },
+    {
+     "id": "ld03_sante_legal",
+     "airtable_name": "LD03 Santé & Légal",
+     "airtable_choice_id": "sel0jHit8QsIiDbZL",
+     "rank": 2
+    },
+    {
+     "id": "ld04_cognition",
+     "airtable_name": "LD04 Cognition",
+     "airtable_choice_id": "selVtQgHqpyrZFnIY",
+     "rank": 3
+    },
+    {
+     "id": "ld05_relations",
+     "airtable_name": "LD05 Relations",
+     "airtable_choice_id": "selaskHLzIgjvKQig",
+     "rank": 4
+    },
+    {
+     "id": "ld06_famille_habitat",
+     "airtable_name": "LD06 Famille & Habitat",
+     "airtable_choice_id": "sel4dJL2hMOBrWBts",
+     "rank": 5
+    },
+    {
+     "id": "ld07_creativite",
+     "airtable_name": "LD07 Créativité",
+     "airtable_choice_id": "sels0SMGnVUQLt7XC",
+     "rank": 6
+    },
+    {
+     "id": "ld08_contribution_impact",
+     "airtable_name": "LD08 Contribution & Impact",
+     "airtable_choice_id": "selV5f6qCS60irB1p",
+     "rank": 7
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q02",
+   "question_id": "wpb.q02.sante_ld03",
+   "field_name": "Q02 Santé (LD03)",
+   "field_id": "fldfNhAwvfOGKc8Sp",
+   "field_type": "singleSelect",
+   "kind": "ordinal",
+   "health": true,
+   "description": "État santé (LD03), du meilleur au pire.",
+   "options": [
+    {
+     "id": "green",
+     "airtable_name": "GREEN",
+     "airtable_choice_id": "sel7mjpwfnkYTdFYD",
+     "rank": 0
+    },
+    {
+     "id": "orange",
+     "airtable_name": "ORANGE",
+     "airtable_choice_id": "selrodiOUuIHQzxIJ",
+     "rank": 1
+    },
+    {
+     "id": "red",
+     "airtable_name": "RED",
+     "airtable_choice_id": "selS4qSqMB3gg6EUU",
+     "rank": 2
+    },
+    {
+     "id": "halt",
+     "airtable_name": "HALT_LD03",
+     "airtable_choice_id": "sel7D9ci3dQvNS5tT",
+     "rank": 3
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q03",
+   "question_id": "wpb.q03.cognition_ld04",
+   "field_name": "Q03 Cognition (LD04)",
+   "field_id": "fldCOQCXB6HSgx9hv",
+   "field_type": "singleSelect",
+   "kind": "ordinal",
+   "health": true,
+   "description": "État cognition (LD04), du meilleur au pire.",
+   "options": [
+    {
+     "id": "green",
+     "airtable_name": "GREEN",
+     "airtable_choice_id": "selwQYVWdX4xVdibB",
+     "rank": 0
+    },
+    {
+     "id": "orange",
+     "airtable_name": "ORANGE",
+     "airtable_choice_id": "selztxhXpjmKa156h",
+     "rank": 1
+    },
+    {
+     "id": "red",
+     "airtable_name": "RED",
+     "airtable_choice_id": "selEe2ZmaWsAxiJty",
+     "rank": 2
+    },
+    {
+     "id": "halt",
+     "airtable_name": "HALT_LD04",
+     "airtable_choice_id": "selY2fM3i7Zrv70gs",
+     "rank": 3
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q04",
+   "question_id": "wpb.q04.energie",
+   "field_name": "Q04 Énergie",
+   "field_id": "fldLgnFSzl4RCaur7",
+   "field_type": "rating",
+   "kind": "ordinal",
+   "health": false,
+   "description": "Énergie disponible (note 1 à 5).",
+   "options": [
+    {
+     "id": "e1",
+     "airtable_name": "1",
+     "airtable_choice_id": null,
+     "rank": 0
+    },
+    {
+     "id": "e2",
+     "airtable_name": "2",
+     "airtable_choice_id": null,
+     "rank": 1
+    },
+    {
+     "id": "e3",
+     "airtable_name": "3",
+     "airtable_choice_id": null,
+     "rank": 2
+    },
+    {
+     "id": "e4",
+     "airtable_name": "4",
+     "airtable_choice_id": null,
+     "rank": 3
+    },
+    {
+     "id": "e5",
+     "airtable_name": "5",
+     "airtable_choice_id": null,
+     "rank": 4
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q05",
+   "question_id": "wpb.q05.projet_a_pousser",
+   "field_name": "Q05 Projet à pousser",
+   "field_id": "fldLpOqWsYjvY3Yny",
+   "field_type": "singleSelect",
+   "kind": "choice",
+   "health": false,
+   "description": "Quel projet pousser cette semaine ?",
+   "options": [
+    {
+     "id": "vpm06_amadeus",
+     "airtable_name": "VPM-06 Amadeus",
+     "airtable_choice_id": "selsIF3JdAefTEkNl",
+     "rank": 0
+    },
+    {
+     "id": "marketplace_omk",
+     "airtable_name": "Marketplace / OMK",
+     "airtable_choice_id": "selNYSIHeRXG9PrUz",
+     "rank": 1
+    },
+    {
+     "id": "liberty_ride",
+     "airtable_name": "Liberty Ride",
+     "airtable_choice_id": "seldwkXhPVqg5epid",
+     "rank": 2
+    },
+    {
+     "id": "life_os_12wy",
+     "airtable_name": "Life OS 12WY",
+     "airtable_choice_id": "selgEs9HK6P1CvmYP",
+     "rank": 3
+    },
+    {
+     "id": "aucun_recuperation",
+     "airtable_name": "Aucun (récupération)",
+     "airtable_choice_id": "selPaXOLK23IqlCNM",
+     "rank": 4
+    },
+    {
+     "id": "autre",
+     "airtable_name": "Autre",
+     "airtable_choice_id": "sel9WfjQu3pfzKV9H",
+     "rank": 5
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q06",
+   "question_id": "wpb.q06.eliminer_deal",
+   "field_name": "Q06 Éliminer (DEAL)",
+   "field_id": "fldNxjVxCnG7559Q0",
+   "field_type": "singleSelect",
+   "kind": "choice",
+   "health": false,
+   "description": "Quoi éliminer (DEAL · Eliminate) ?",
+   "options": [
+    {
+     "id": "specs_docs_non_utilises",
+     "airtable_name": "Specs / docs non utilisés",
+     "airtable_choice_id": "sel7j8rosj6pCw6Rf",
+     "rank": 0
+    },
+    {
+     "id": "notifications_pulses",
+     "airtable_name": "Notifications & pulses",
+     "airtable_choice_id": "selRyazFKc0LndrjM",
+     "rank": 1
+    },
+    {
+     "id": "nouveaux_outils",
+     "airtable_name": "Nouveaux outils",
+     "airtable_choice_id": "sel18YGQLvdCO6gP8",
+     "rank": 2
+    },
+    {
+     "id": "reunions",
+     "airtable_name": "Réunions",
+     "airtable_choice_id": "selystwMfBM7xOlAP",
+     "rank": 3
+    },
+    {
+     "id": "rien",
+     "airtable_name": "Rien",
+     "airtable_choice_id": "selbCfJaiUeGtrka3",
+     "rank": 4
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q07",
+   "question_id": "wpb.q07.automatiser_deal",
+   "field_name": "Q07 Automatiser (DEAL)",
+   "field_id": "fldqcz6FEjBEUTKVl",
+   "field_type": "singleSelect",
+   "kind": "choice",
+   "health": false,
+   "description": "Quoi automatiser (DEAL · Automate) ?",
+   "options": [
+    {
+     "id": "validation_merges",
+     "airtable_name": "Validation des merges",
+     "airtable_choice_id": "selbwxeVHOyZigLHp",
+     "rank": 0
+    },
+    {
+     "id": "suivi_airtable_clickup",
+     "airtable_name": "Suivi Airtable/ClickUp",
+     "airtable_choice_id": "sel6IerYSKrZPRKSM",
+     "rank": 1
+    },
+    {
+     "id": "prospection_omk",
+     "airtable_name": "Prospection OMK",
+     "airtable_choice_id": "selTSzBLNsPIFNUad",
+     "rank": 2
+    },
+    {
+     "id": "agenda_12wy",
+     "airtable_name": "Agenda 12WY",
+     "airtable_choice_id": "selCTqZCf8hmcWju6",
+     "rank": 3
+    },
+    {
+     "id": "rien",
+     "airtable_name": "Rien",
+     "airtable_choice_id": "selI1e16icmkAOtoH",
+     "rank": 4
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q08",
+   "question_id": "wpb.q08.heures_deep_work",
+   "field_name": "Q08 Heures deep work prévues",
+   "field_id": "fldKWPzVyBMOfEO0d",
+   "field_type": "singleSelect",
+   "kind": "ordinal",
+   "health": false,
+   "description": "Heures de deep work prévues.",
+   "options": [
+    {
+     "id": "h0",
+     "airtable_name": "0",
+     "airtable_choice_id": "seljbelQsbz0KvrPw",
+     "rank": 0
+    },
+    {
+     "id": "h1_3",
+     "airtable_name": "1-3",
+     "airtable_choice_id": "seljN4J6zCsgJ7Wjg",
+     "rank": 1
+    },
+    {
+     "id": "h4_6",
+     "airtable_name": "4-6",
+     "airtable_choice_id": "selMDbSXfuyfpSsc1",
+     "rank": 2
+    },
+    {
+     "id": "h7_9",
+     "airtable_name": "7-9",
+     "airtable_choice_id": "selPW4ZPfsCZcTlSI",
+     "rank": 3
+    },
+    {
+     "id": "h10_plus",
+     "airtable_name": "10+",
+     "airtable_choice_id": "sel09kJ57yH5c0o9I",
+     "rank": 4
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q09",
+   "question_id": "wpb.q09.score_12wy",
+   "field_name": "Q09 Score 12WY semaine passée",
+   "field_id": "fldF0tKXvMBrx2pJO",
+   "field_type": "singleSelect",
+   "kind": "ordinal",
+   "health": false,
+   "description": "Score d'exécution 12WY de la semaine passée.",
+   "options": [
+    {
+     "id": "lt50",
+     "airtable_name": "<50%",
+     "airtable_choice_id": "selqQoV9HnqwCWfBK",
+     "rank": 0
+    },
+    {
+     "id": "p50_69",
+     "airtable_name": "50-69%",
+     "airtable_choice_id": "sel3hDCVgdEejfgym",
+     "rank": 1
+    },
+    {
+     "id": "p70_84",
+     "airtable_name": "70-84%",
+     "airtable_choice_id": "sel8qgnHk4sfMV7DC",
+     "rank": 2
+    },
+    {
+     "id": "p85_plus",
+     "airtable_name": "85%+",
+     "airtable_choice_id": "selKjbWvwrHXI9xOx",
+     "rank": 3
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  },
+  {
+   "code": "Q10",
+   "question_id": "wpb.q10.v5_me_sert",
+   "field_name": "Q10 V5 me sert",
+   "field_id": "fldBe4uDHiooNnmgu",
+   "field_type": "singleSelect",
+   "kind": "ordinal",
+   "health": false,
+   "description": "V5 me sert-il ? (du plus au moins).",
+   "options": [
+    {
+     "id": "oui",
+     "airtable_name": "Oui",
+     "airtable_choice_id": "selQJ8QPmbmwNoiqw",
+     "rank": 0
+    },
+    {
+     "id": "partiellement",
+     "airtable_name": "Partiellement",
+     "airtable_choice_id": "selqiqqnA3glMfO4X",
+     "rank": 1
+    },
+    {
+     "id": "non",
+     "airtable_name": "Non",
+     "airtable_choice_id": "sel6Op5t7e13HqYHk",
+     "rank": 2
+    }
+   ],
+   "budget": null,
+   "constraints": [
+    "observe_only",
+    "context_strictly_before_week",
+    "a0_confirms"
+   ]
+  }
+ ]
+}
