@@ -2,7 +2,13 @@
   "model": "opus",
   "theme": "dark",
   "permissions": {
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "bypassPermissions",
+    "allow": [
+      "Bash(gh api -X POST repos/Amdkn/Aspace_OS_V5/pulls/*/ccr/ready_for_review)",
+      "Bash(gh api -X PUT repos/Amdkn/Aspace_OS_V5/pulls/*/merge *)",
+      "Bash(gh api repos/Amdkn/Aspace_OS_V5/commits/*/check-runs *)",
+      "Bash(gh api repos/Amdkn/Aspace_OS_V5/pulls/*)"
+    ]
   },
   "skipDangerousModePermissionPrompt": true,
   "hooks": {
