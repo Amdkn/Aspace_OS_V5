@@ -139,6 +139,26 @@ class TestImporter(unittest.TestCase):
             self.assertTrue({"Q02", "Q03"} <= codes)
             self.assertNotIn(S.CANARY, out.read_text("utf-8"))
 
+    def test_bad_health_cell_is_ignored_by_default_and_not_echoed_on_opt_in(self):
+        doc, _ = S.generate(n_weeks=1)
+        field = next(q["field_id"] for q in SCHEMA["questions"] if q["code"] == "Q02")
+        sentinel = "SYNTHETIC_HEALTH_VALUE_NOT_FOR_LOGS"
+        doc["records"][0]["cellValuesByFieldId"][field] = sentinel
+        with tempfile.TemporaryDirectory() as d:
+            src, out = Path(d) / "x.json", Path(d) / "labels.jsonl"
+            src.write_text(json.dumps(doc), "utf-8")
+            args = ["--input", str(src), "--out", str(out), "--as-of", "2026-12-06"]
+            code, report = run_cli(IO.main, args)
+            self.assertEqual(code, 0)
+            before = out.read_bytes()
+            self.assertNotIn(sentinel, report)
+            self.assertNotIn(sentinel.encode(), before)
+            code, report = run_cli(IO.main, [*args, "--include-health"])
+            self.assertEqual(code, 2)
+            self.assertIn("Q02: invalid health answer", report)
+            self.assertNotIn(sentinel, report)
+            self.assertEqual(out.read_bytes(), before)
+
     def test_synthetic_never_written_to_data(self):
         code, out = run_cli(IO.main, ["--input", str(FIX / "synthetic_mcp_export.json"), "--as-of", "2026-12-06"])
         self.assertEqual(code, 2)

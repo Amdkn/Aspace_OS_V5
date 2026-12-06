@@ -20,7 +20,8 @@ Rules (any refusal = exit 2, nothing written):
     is absent or equal, keep the one appearing LAST in the export. Reported.
   * "Note libre" (fldRcrHnGBcv0mOWb) is dropped before validation: never a
     feature, never a label, never written, never echoed in the report.
-  * Health questions Q02/Q03 are NOT written unless --include-health.
+  * Health questions Q02/Q03 are skipped before validation unless --include-health.
+    Invalid health values are never copied to diagnostics.
   * Empty answers are skipped (reported per question), not imputed.
 Stdlib only. Deterministic: output sorted by (week, question code).
 """
@@ -160,10 +161,13 @@ def build_labels(records, schema, *, as_of, include_health=False, source=None):
             continue
         resolved = {}
         for q in schema["questions"]:
+            if q["health"] and not include_health:
+                continue
             try:
                 resolved[q["code"]] = resolve_option(q, rec["answers"].get(q["field_id"]))
             except ValueError as exc:
-                problems.append(f"{rec['record_id']}: {exc}")
+                reason = f"{q['code']}: invalid health answer" if q["health"] else str(exc)
+                problems.append(f"{rec['record_id']}: {reason}")
         weekly.setdefault(week.isoformat(), []).append((rec, resolved))
     if problems:
         raise ImportRefused(problems)
