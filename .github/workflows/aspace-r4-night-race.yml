@@ -9,11 +9,11 @@
 name: Aspace Factory — Night Race R4 (Git-first trigger)
 on:
   schedule:
-    - cron: "0 5 * * *" # 00:00 EST = 05:00 UTC
+    - cron: "17 5 * * *" # 00:17 EST / 01:17 EDT; avoid top-of-hour scheduler load
   workflow_dispatch:
     inputs:
       mode:
-        description: "race = hibernate to 00:00 EST, run one cycle, commit report; smoke = immediate cycle on a scratch copy, no commit"
+        description: "race = start within midnight–05:00 New York, run one cycle, commit report; smoke = immediate scratch cycle, no commit"
         required: false
         default: "race"
         type: choice
@@ -35,12 +35,83 @@ jobs:
       DREAM_RSI_SHA: fa0c8f0859558fc2a2e101a4b3ef4f3b67807053
       SNAPSHOT_SHA256: 305c5a28ec0b1076bcd636efe6d158119d404cae093dcb6c5f663ac06cba3595
     steps:
+      - name: Admit R4 run before allocating work
+        env:
+          R4_MODE: ${{ inputs.mode || 'race' }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime
+          import os
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("America/New_York"))
+          mode = os.environ["R4_MODE"]
+          if mode not in {"race", "smoke"}:
+              raise SystemExit("Unknown R4 mode")
+          if mode == "race" and now.hour >= 5:
+              raise SystemExit("R4 race outside midnight–05:00 New York; no daemon started")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write(f"R4_MODE={mode}\nR4_NIGHT={now.date().isoformat()}\n")
+          PY
       - name: Checkout R4 branch
         uses: actions/checkout@v7
         with:
           ref: ${{ env.R4_BRANCH }}
           fetch-depth: 0
+      - name: Restore snapshot + checkpoint, verify sha
+        run: |
+          mkdir -p state
+          git show "HEAD:evidence/D-N052/r4/night/factory-night-snapshot.sqlite" > state/factory-night-snapshot.sqlite
+          git show "HEAD:evidence/D-N052/r4/night/checkpoint.json" > state/checkpoint.json
+          echo "$SNAPSHOT_SHA256  state/factory-night-snapshot.sqlite" | sha256sum -c -
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+
+          if os.environ["R4_MODE"] != "race":
+              raise SystemExit(0)
+          state = Path("state")
+          night = os.environ["R4_NIGHT"]
+          report = f"cycle-{night}/cycle-report.json"
+          canonical = "evidence/D-N052/r4/night"
+          canonical_bytes = (state / "checkpoint.json").read_bytes()
+          checkpoint = json.loads(canonical_bytes)
+
+          def tracked(path):
+              found = subprocess.check_output(["git", "ls-tree", "--name-only", "HEAD", "--", path], text=True)
+              if not found:
+                  return None
+              return subprocess.check_output(["git", "show", "HEAD:" + path])
+
+          legacy_bytes = tracked("state/checkpoint.json")
+          legacy = json.loads(legacy_bytes) if legacy_bytes is not None else {}
+          legacy_done = legacy.get("night") == night and legacy.get("status") == "DONE"
+
+          if checkpoint.get("night") == night and checkpoint.get("status") == "DONE":
+              receipt, payload = canonical_bytes, tracked(f"{canonical}/{report}")
+          elif checkpoint.get("night") == night and legacy_done:
+              raise SystemExit("R4 same-night canonical and legacy checkpoints disagree")
+          elif legacy_done:
+              receipt, payload = legacy_bytes, tracked(f"state/{report}")
+          else:
+              if tracked(f"state/{report}") is not None or tracked(f"{canonical}/{report}") is not None:
+                  raise SystemExit("R4 same-night report lacks a completed checkpoint")
+              raise SystemExit(0)
+
+          if payload is None:
+              raise SystemExit("R4 completed checkpoint has no tracked same-night report")
+          out = state / report
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_bytes(payload)
+          (state / "checkpoint.json").write_bytes(receipt)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              print("R4_REUSE_COMPLETED=true", file=env)
+              print(f"STATE_DIR={state.resolve()}", file=env)
+          print("R4 found a completed same-night receipt; verify without restarting daemon")
+          PY
       - name: Init wikiskill submodule (from master .gitmodules)
+        if: env.R4_REUSE_COMPLETED != 'true'
         run: |
           gh api "repos/Amdkn/Aspace_OS_V5/contents/.gitmodules?ref=master" --jq '.content' | tr -d '\n' | base64 -d > .gitmodules
           git submodule update --init -- 01_Forkable/FKB00_Runtime/05_Recursive_RSI/wikiskill
@@ -48,31 +119,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Clone pinned rrsi and dream-rsi
+        if: env.R4_REUSE_COMPLETED != 'true'
         run: |
           git clone https://github.com/Amdkn/rrsi.git rrsi-repo
           git -C rrsi-repo checkout "$RRSI_SHA"
           git clone https://github.com/Amdkn/dream-rsi.git dream-rsi-repo
           git -C dream-rsi-repo checkout "$DREAM_RSI_SHA"
-      - name: Restore snapshot + checkpoint, verify sha
-        run: |
-          mkdir -p state
-          git show "$R4_BRANCH:evidence/D-N052/r4/night/factory-night-snapshot.sqlite" > state/factory-night-snapshot.sqlite
-          git show "$R4_BRANCH:evidence/D-N052/r4/night/checkpoint.json" > state/checkpoint.json
-          echo "$SNAPSHOT_SHA256  state/factory-night-snapshot.sqlite" | sha256sum -c -
-          cat state/checkpoint.json
       - name: Start daemon (background)
+        if: env.R4_REUSE_COMPLETED != 'true'
         run: |
-          if [ "${{ inputs.mode }}" = "smoke" ]; then
+          if [ "$R4_MODE" = "smoke" ]; then
             mkdir -p smoke-state
             cp state/factory-night-snapshot.sqlite smoke-state/
-            cp state/checkpoint.json smoke-state/
             STATE_DIR="$PWD/smoke-state"
-            EXTRA="--run-now"
           else
             STATE_DIR="$PWD/state"
-            EXTRA=""
           fi
           echo "STATE_DIR=$STATE_DIR" >> "$GITHUB_ENV"
+          export STATE_DIR
           python3 01_Forkable/FKB00_Runtime/00_A0_Core/aspace-dream-daemon/src/dream_daemon.py \
             --v5 "$PWD" \
             --snapshot "$STATE_DIR/factory-night-snapshot.sqlite" \
@@ -80,41 +144,105 @@ jobs:
             --reader-src "$PWD/evidence/D-N052/r0/aspace-aqua-adapter/src" \
             --rrsi "$PWD/rrsi-repo" \
             --dream-rsi "$PWD/dream-rsi-repo" \
-            --tz America/New_York $EXTRA > "$STATE_DIR/daemon-stdout.log" 2>&1 &
+            --tz America/New_York --run-now > "$STATE_DIR/daemon-stdout.log" 2>&1 &
           echo $! > "$STATE_DIR/daemon.pid"
           sleep 5
           if kill -0 "$(cat "$STATE_DIR/daemon.pid")" 2>/dev/null; then
             echo "daemon running (pid $(cat "$STATE_DIR/daemon.pid"))"
-          elif grep -q '"DONE"' "$STATE_DIR/checkpoint.json" 2>/dev/null; then
-            echo "daemon already finished its cycle (checkpoint DONE)"
+          elif python3 -c 'import json,os; from pathlib import Path; c=json.loads((Path(os.environ["STATE_DIR"]) / "checkpoint.json").read_text()); raise SystemExit(0 if c.get("status") == "DONE" and c.get("night") == os.environ["R4_NIGHT"] else 1)' ; then
+            echo "daemon finished the admitted night"
           else
             echo "daemon exited early without completing a cycle"
             cat "$STATE_DIR/daemon-stdout.log"
             exit 1
           fi
           cat "$STATE_DIR/checkpoint.json"
-      - name: Wait for cycle DONE, then stop daemon
+      - name: Verify current-night checkpoint and report, then stop daemon
         run: |
-          if [ "${{ inputs.mode }}" = "smoke" ]; then WAIT_MIN=30; else WAIT_MIN=330; fi
-          for i in $(seq 1 "$WAIT_MIN"); do
-            if grep -q '"DONE"' "$STATE_DIR/checkpoint.json" 2>/dev/null; then
-              echo "cycle DONE after ${i} min"
-              break
+          cleanup() {
+            if [ "${R4_REUSE_COMPLETED:-}" != "true" ] && [ -f "$STATE_DIR/daemon.pid" ]; then
+              PID="$(cat "$STATE_DIR/daemon.pid")"
+              kill "$PID" 2>/dev/null || true
             fi
-            sleep 60
-          done
-          grep -q '"DONE"' "$STATE_DIR/checkpoint.json" || { echo "checkpoint never reached DONE"; cat "$STATE_DIR/checkpoint.json"; tail -50 "$STATE_DIR/daemon-stdout.log"; exit 1; }
-          PID="$(cat "$STATE_DIR/daemon.pid")"
-          kill "$PID" 2>/dev/null || true
-          for i in $(seq 1 14); do kill -0 "$PID" 2>/dev/null || break; sleep 5; done
-          ls -la "$STATE_DIR"
+          }
+          trap cleanup EXIT
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from time import monotonic, sleep
+          state = Path(os.environ["STATE_DIR"])
+          night = os.environ["R4_NIGHT"]
+          report = state / f"cycle-{night}" / "cycle-report.json"
+          deadline = monotonic() + 60 * (30 if os.environ["R4_MODE"] == "smoke" else 330)
+          while monotonic() < deadline:
+              try:
+                  checkpoint_bytes = (state / "checkpoint.json").read_bytes()
+                  checkpoint = json.loads(checkpoint_bytes)
+              except (OSError, ValueError):
+                  checkpoint = {}
+              if checkpoint.get("night") == night:
+                  status = checkpoint.get("status")
+                  if status == "FAILED":
+                      raise SystemExit("R4 cycle failed; no report published")
+                  if status == "DONE":
+                      if checkpoint.get("snapshot_sha256") != os.environ["SNAPSHOT_SHA256"]:
+                          raise SystemExit("R4 checkpoint does not attest the pinned snapshot")
+                      report_bytes = report.read_bytes()
+                      content = json.loads(report_bytes)
+                      try:
+                          fields = {
+                              "reference_time": content["reference_time"],
+                              "dream_selected": content["dream_selected"],
+                              "rrsi_winner": content["rrsi_selection"]["winner"],
+                              "promoted": content["gate"]["promoted"],
+                              "r_best": content["gate"]["r_best"],
+                          }
+                      except (KeyError, TypeError):
+                          raise SystemExit("R4 report lacks required checkpoint evidence")
+                      if any(k not in checkpoint or type(v) is not type(checkpoint[k]) or v != checkpoint[k]
+                             for k, v in fields.items()):
+                          raise SystemExit("R4 report disagrees with the completed checkpoint")
+                      report_hash = hashlib.sha256(report_bytes).hexdigest()
+                      if "report_sha256" in checkpoint and checkpoint["report_sha256"] != report_hash:
+                          raise SystemExit("R4 persisted report digest disagrees with its checkpoint")
+                      with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+                          print(f"R4_REPORT_SHA256={report_hash}", file=env)
+                          print(f"R4_CHECKPOINT_SHA256={hashlib.sha256(checkpoint_bytes).hexdigest()}", file=env)
+                      print("R4 current-night checkpoint and report verified")
+                      break
+              sleep(10)
+          else:
+              raise SystemExit("R4 timed out without a verified current-night report")
+          PY
       - name: Commit cycle report + checkpoint (race only)
         if: ${{ inputs.mode != 'smoke' }}
         run: |
           git config user.name "Aspace Factory"
           git config user.email "factory@aspace.local"
-          git add state/checkpoint.json || true
-          find state -type f \( -iname '*report*' -o -iname '*results*' -o -iname '*proof*' \) -exec git add {} + || true
-          git status --porcelain
-          git commit -m "R4 night race: cycle report 2026-11-12 (GitHub trigger)" || echo "nothing to commit"
+          target="evidence/D-N052/r4/night"
+          report="cycle-$R4_NIGHT/cycle-report.json"
+          mkdir -p "$target/cycle-$R4_NIGHT"
+          python3 - "$STATE_DIR/checkpoint.json" "$STATE_DIR/$report" "$target/checkpoint.json" "$target/$report" <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          source, report, dest, repo_report = sys.argv[1:]
+          checkpoint_bytes = Path(source).read_bytes()
+          report_bytes = Path(report).read_bytes()
+          digest = hashlib.sha256(report_bytes).hexdigest()
+          if digest != os.environ["R4_REPORT_SHA256"] or hashlib.sha256(checkpoint_bytes).hexdigest() != os.environ["R4_CHECKPOINT_SHA256"]:
+              raise SystemExit("R4 evidence changed after verification; no publication")
+          data = json.loads(checkpoint_bytes)
+          data["report_path"] = repo_report
+          data["report_sha256"] = digest
+          Path(repo_report).write_bytes(report_bytes)
+          Path(dest).write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+          git add -- "$target/checkpoint.json" "$target/$report"
+          if git diff --cached --quiet; then
+            echo "Verified R4 report already persisted"
+            exit 0
+          fi
+          git commit -m "R4 night race: verified cycle $R4_NIGHT" --only -- "$target/checkpoint.json" "$target/$report"
           git push origin "HEAD:$R4_BRANCH"
