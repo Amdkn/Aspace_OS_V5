@@ -56,3 +56,4 @@ okf_version: "0.2"
 - [AMADEUS — Mission Foundation Model](concepts/amadeus-mission-foundation.md) — programme LD08, cinq specs, dix lots, architecture neuronale originale Dark Factory; RESEARCH_SPEC.
 
 - [AMADEUS AMD-S06 — Calibrated System One](../../04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/06_CALIBRATED_SYSTEM_ONE.md) — Jev/Jeff, calibration, abstention et routage; extension des WP02/WP05.
+- [ADR-005 — Continuité V5 sous Anti-Burnout × Sobriété](concepts/adr-005-continuite-v5-sobriete.md) — diagnostic 2026-12-06 (pulse ~130 commits/j × 6 runs CI sans code), décisions D1–D5, feuille de route H0 signal → H1 boucle de valeur Shadow Trio/OMK → H2 socle.
