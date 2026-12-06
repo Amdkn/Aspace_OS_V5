@@ -1,10 +1,11 @@
 # Workgraph V5 — instantané d'état courant
 
 > Pulse événementiel (D2/D3 ADR-005, ratifiées 2026-12-05) : ce fichier est un instantané d'état courant, réécrit à chaque changement d'état. L'historique des passages vit dans le Sheet Workgraph et dans l'historique Git de ce fichier.
-> Instantané du 2026-12-06 11:20 EST (contrôle 11:25:06 EST : événement de branche `fix/v5-lifeos-gws-report-only` relevé et consigné, sans message chat).
+> Instantané du 2026-12-06 11:30 EST (contrôle 11:32:19 EST : PR #93 ouverte — consolidation Nano WP-D — consignée et annoncée au chat).
 
 ## Dernier changement d'état
 
+- **2026-12-06 11:30:30 EST — PR #93 ouverte** : « AMADEUS WP-D — consolidate Nano research branches », brouillon, branche `claude/amadeus-nano-consolidation`, tête `c5b52cbf83b5467a8410e2a69b182db04cad6562` (commit unique 11:30:15 EST « feat(amadeus): consolidate Nano research branches (WP-D) », parent `9d39e50`, ahead 1 / behind 0 avant cet instantané, 1 après), 32 fichiers +3133/−3 (`wp01_toy_world/` complet — `toy_world.py` +403, `nano_4x128_cpu.py` +232, données et reçus Nano, `verify_nano_safetensors.py` +62, `verify_nano_shadow.py` +92 — ; `workgraph.json` AMD-WP01 OPEN→DONE, owner A0, 3 preuves ; `00_Memoire/bundle/log.md` +1), mergeable true/unstable (CodeQL encore queued), CI de la tête re-vérifiée à l'API : 7/8 completed/success, CodeQL queued, 0 failure, 0 commentaire, 0 revue. Consolidation à l'arbre des 3 branches `research/amadeus-nano-*` (`safetensors-offline` `71f304e` ancêtre commun ; `shadow` `71b048c` ; `windows-replay` `c0e3362`) ; vérifications déclarées par l'auteur : unittest 11/11, manifest régénéré à l'identique, verify rc 0 conformes aux reçus ; reçus Windows non ré-exécutés (hôte Windows requis) ; `fix/wp01-dataset-canonical-newlines` `20c7dfe` laissé hors périmètre. Ouverte pendant ce passage (pushed_at 11:30:17 EST, PullRequestEvent opened 11:30:30 EST) et consignée à ce passage, annoncée au chat (nouvelle PR, avancement §5). Prochaine étape : jugement du 13e. Tête programme inchangée : dernier atterrissage PR #91.
 - **2026-12-06 10:54:09 EST — événement de branche `fix/v5-lifeos-gws-report-only`** : nouveau commit `52ab61a35d4b7f49c2fa03f7c580aec8d19e763f` le 2026-12-06 à 10:54:09 EST (2026-12-06T15:54:09Z, auteur Amdkn7, parent `3132f74`) « fix(v5): make scheduled Life OS readiness reports side-effect free », 2 fichiers +33/−26 (`.github/workflows/aspace-n8n-gws-orchestrator.yml` +25/−22, `02_Factory/gws_lifeos_n8n_dispatcher.py` +8/−4), ahead 1 / behind 1 avant cet instantané (2 après), aucune PR, 0 check-run. Non consigné par les passages 10:55–11:15 (le fil d'événements du dépôt ne l'a pas fait remonter) ; relevé à ce passage par énumération GraphQL des refs comparée à l'état et consigné sans message chat ; entrera dans le digest du 2026-12-07. Prochaine étape : ouvrir et juger la PR.
 - **2026-12-06 10:56:46 EST — PR #92 ouverte** : « Stratégie V5 — Le Juge Souverain (Amadeus System 1 × 3 OS) », brouillon, branche `claude/v5-strategie-system-one`, tête `68130a6c55acfa06d88c980662bc4a2c04d8664f` (commit unique 10:56:36 EST « docs(v5): propose the Sovereign Judge strategy and Amadeus continuity », ahead 1 / behind 0 avant cet instantané, 1 après), 3 fichiers +93/−0 (`00_Memoire/bundle/concepts/strategie-v5-juge-souverain.md` +91, `index.md` +1, `log.md` +1), mergeable true/clean, CI de la tête : 8/8 conclusions success (Verify Category 04_Security_OWASP_RigInfinity encore in_progress), 0 failure (re-vérifiée à l'API au contrôle). Ticket `ticket-v5-strategie-juge-souverain-20261206`, demande directe de `human:amdkn`, verdict Approver **ESCALATE (factory:needs-human)** — stratégie à ratifier. Ouverte pendant ce passage (pushed_at 10:54:11 EST, PullRequestEvent opened 10:56:46 EST) et consignée à ce passage, annoncée au chat (nouvelle PR, avancement §5). Tête programme inchangée : dernier atterrissage PR #91.
 - **2026-12-06 09:23:13 EST — événement de branche `research/wp01-g1-sparse-history-rearm`** : nouveau commit `3acacc4a6ba2b2f7ac1d4ea660856b9bf10051bf` le 2026-12-06 à 09:23:13 EST (2026-12-06T14:23:13Z, auteur Amdkn7, parent `56d9f0e`) « research(wp01): bound false rearm under correlated probes », 1 fichier ajouté `04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/wp01_toy_world/wp01_probe_serial_dependence.md` +26/−0, ahead 30 / behind 554 avant l'instantané 09:30 (555 après), aucune PR, 0 check-run. Consigné au passage 09:30, sans message chat ; entrera dans le digest du 2026-12-07. La branche prolonge la lignée WP01 G1 (lot WP01 en attente du choix AMADEUS).
@@ -13,41 +14,43 @@
 - **2026-12-06 03:52:53 EST — événement de branche `evidence/v5-dn055-recon-hm5`** : commit `002aa54d99ffd2ddbbae95785bf302be0e8f4604` à 03:52:53 EST (auteur Amdkn7, parent `0f8bdbb`) « evidence(v5): reconcile D-N055 historical proof with current daemon pin », 1 fichier `evidence/D-N055/RECONCILIATION-V5-DN055-RECON-01.md` +15/−0, aucune PR, 0 check-run. Relevé V5-DN055-RECON-01 : verdict **BLOCKED_RUNTIME / revue indépendante requise**.
 - **2026-12-06 01:28:56 EST — PR #90 fusionnée** : merge `cf3f806cd11c963b8055997acc804a86a0e46a14` (2 parents `1aa5aa0` + `53d18c9`, DVG-01), branche `fix/v5-r4-run-window-and-receipt`, 1 fichier `.github/workflows/aspace-r4-night-race.yml` +161/−33. CI du merge : 9/9 completed/success.
 - **2026-12-06 00:21:41 EST — PR #89 fusionnée** : merge `abbad35c0812b2b7407349ad3aab18a533a4aec8` (2 parents `3cd0364` + `f157953`, DVG-01), branche `docs/v5-handoff-h0`, 1 fichier `HANDOFF.md` +25/−9. Le HANDOFF fusionné confirme D5 soumis au GO de `human:amdkn` derrière les portes Day 2/3.
-- **Dernier avancement programme (atterrissage) : PR #91 fusionnée le 2026-12-06 à 04:33:34 EST** (merge `01207a9`). Avancements précédents : PR #90 à 01:28:56 EST (merge `cf3f806`) ; PR #89 à 00:21:41 EST (merge `abbad35`) ; PR #88 le 2026-12-05 à 22:22:53 EST (merge `998d33a`, CI 10/10 success). PR #92 ouverte à 10:56:46 EST, en attente de jugement et de ratification.
+- **Dernier avancement programme (atterrissage) : PR #91 fusionnée le 2026-12-06 à 04:33:34 EST** (merge `01207a9`). Avancements précédents : PR #90 à 01:28:56 EST (merge `cf3f806`) ; PR #89 à 00:21:41 EST (merge `abbad35`) ; PR #88 le 2026-12-05 à 22:22:53 EST (merge `998d33a`, CI 10/10 success). PR #92 ouverte à 10:56:46 EST, en attente de jugement et de ratification ; PR #93 ouverte à 11:30:30 EST, en attente de jugement.
 
 ## Programme
 
-- Tête programme : `01207a9` (merge PR #91) — CI re-vérifiée à l'API à 11:25:06 EST : 9/9 check-runs completed/success, aucune failure.
-- Tête master avant cet instantané : `ef46389` (2026-12-06T16:01:02Z, miroir du passage 10:55, parent `3132f74`, ne touche que ce fichier — tête miroir seule, D1 paths-ignore, normal). La santé CI se juge sur la dernière tête porteuse de code (`01207a9`).
+- Tête programme : `01207a9` (merge PR #91) — CI re-vérifiée à l'API à 11:32:19 EST : 9/9 check-runs completed/success, aucune failure.
+- Tête master avant cet instantané : `9d39e50` (2026-12-06T16:25:43Z, miroir du passage 11:20, parent `ef46389`, ne touche que ce fichier +21/−19 — tête miroir seule, D1 paths-ignore, normal). La santé CI se juge sur la dernière tête porteuse de code (`01207a9`).
 - Registre Nardole : 947 lignes, mtime 2026-11-13T13:32:48Z (journal 947, CORRECTION H-M5), inchangé. Pistes registre : F8 CLOSE (journal 920) ; D-N053 F1 CLOSE (928), F2 CLOSE (930) ; D-N055 COMPLET (946/947) ; D-N054 SC-2 mergé (825/826, correction 827).
 - Business-Marketplace : main `1b48e37` inchangée (re-vérifiée à l'API au contrôle), 0 PR ouverte.
-- Vérificateur L00 : vivant — trace 11:18 EST (Run #1358 le 2026-12-06 10:17 EST, seuil dead-man ~12:17 EST non franchi) ; aucune exposition de sécurité ; 0 approbation en attente (re-vérifié au contrôle).
-- Digest quotidien : émis le 2026-12-06 au passage de 08:00 EST (15 fusions #77–#91 en 24 h) ; prochain digest au premier passage dès 08:00 EST le 2026-12-07 (événements de branche `3acacc4` et `52ab61a` et PR #92 y entreront).
+- Vérificateur L00 : vivant — trace 11:18 EST (Run #1358, seuil dead-man ~12:17 EST non franchi) ; aucune exposition de sécurité ; 0 approbation en attente (re-vérifié au contrôle).
+- Digest quotidien : émis le 2026-12-06 au passage de 08:00 EST (15 fusions #77–#91 en 24 h) ; prochain digest au premier passage dès 08:00 EST le 2026-12-07 (PR #92, PR #93 et événements de branche `3acacc4` et `52ab61a` y entreront).
 
-## PR ouvertes V5 (3)
+## PR ouvertes V5 (4)
 
 | PR | État | Tête | Dernière mise à jour | En attente de |
 |---|---|---|---|---|
+| #93 AMADEUS WP-D — consolidate Nano research branches | brouillon, mergeable true/unstable (CodeQL queued), CI 7/8 completed/success, 0 failure | `c5b52cb` | 2026-12-06T16:30:30Z | jugement du 13e (consolidation Nano WP-D, AMD-WP01 déclaré DONE) |
 | #92 Stratégie V5 — Le Juge Souverain (Amadeus System 1 × 3 OS) | brouillon, mergeable true/clean, CI 8/8 conclusions success (Verify Category 04_Security_OWASP_RigInfinity encore in_progress), 0 failure | `68130a6` | 2026-12-06T15:56:46Z | jugement du 13e + ratification de la stratégie (verdict ESCALATE needs-human) |
-| #63 feat(marketplace): tenant installation and Enterprise Factory engines | brouillon, mergeable true/clean, CI 8/8 success | `c464253` | 2026-12-04T16:28:41Z | portes Day 2/3 + réconciliation double migration (geste Supabase `supabase migration list` sur `swegnrvaxxgfrnshdpxx`) ; D5 derrière le GO du Capitaine ; repère 48 h le 2026-12-06 à 11:28:41 EST |
+| #63 feat(marketplace): tenant installation and Enterprise Factory engines | brouillon, mergeable true/clean, CI 8/8 success | `c464253` | 2026-12-04T16:28:41Z | portes Day 2/3 + réconciliation double migration (geste Supabase `supabase migration list` sur `swegnrvaxxgfrnshdpxx`) ; D5 derrière le GO du Capitaine ; silence 48 h 03 (repère 48 h franchi le 2026-12-06 à 11:28:41 EST, déjà posé au digest de 08:00) |
 | #55 feat(research): implement deterministic JEPA Toy World V1 | brouillon, mergeable true/clean, CI 9/9 success | `d8963e5` | 2026-11-21T03:46:58Z | mot du Capitaine (depuis le 2026-11-21) |
 
 ## Branches pistes
 
-- `claude/v5-strategie-system-one` : `68130a6` (2026-12-06 10:56:36 EST), ahead 1 / behind 1 avant cet instantané (2 après), PR #92 ouverte (brouillon).
-- `fix/v5-lifeos-gws-report-only` : `52ab61a` (2026-12-06 10:54:09 EST), ahead 1 / behind 1 avant cet instantané (2 après), aucune PR, 0 check-run — ouvrir et juger la PR.
-- `research/wp01-g1-sparse-history-rearm` : `3acacc4` (2026-12-06 09:23:13 EST), ahead 30 / behind 555 avant cet instantané (556 après), aucune PR, 0 check-run — lignée WP01 G1, lot en attente du choix AMADEUS.
-- `fix/v5-crossos-reconcile-before-dependency` : `7dee2ce`, fusionnée via PR #91 le 2026-12-06 à 04:33:34 EST (branche encore présente, ahead 0 / behind 4 avant cet instantané, 5 après).
-- `evidence/v5-dn055-recon-hm5` : `002aa54` (2026-12-06 03:52:53 EST), ahead 1 / behind 10 avant cet instantané (11 après), aucune PR, 0 check-run — ouvrir et juger la PR (relevé BLOCKED_RUNTIME, revue indépendante requise).
+- `claude/amadeus-nano-consolidation` : `c5b52cb` (2026-12-06 11:30:15 EST), ahead 1 / behind 0 avant cet instantané (1 après), PR #93 ouverte (brouillon) — jugement du 13e en attente.
+- `claude/v5-strategie-system-one` : `68130a6` (2026-12-06 10:56:36 EST), ahead 1 / behind 2 avant cet instantané (3 après), PR #92 ouverte (brouillon).
+- `fix/v5-lifeos-gws-report-only` : `52ab61a` (2026-12-06 10:54:09 EST), ahead 1 / behind 2 avant cet instantané (3 après), aucune PR, 0 check-run — ouvrir et juger la PR.
+- `research/wp01-g1-sparse-history-rearm` : `3acacc4` (2026-12-06 09:23:13 EST), ahead 30 / behind 556 avant cet instantané (557 après), aucune PR, 0 check-run — lignée WP01 G1, lot en attente du choix AMADEUS.
+- `fix/v5-crossos-reconcile-before-dependency` : `7dee2ce`, fusionnée via PR #91 le 2026-12-06 à 04:33:34 EST (branche encore présente, ahead 0 / behind 5 avant cet instantané, 6 après).
+- `evidence/v5-dn055-recon-hm5` : `002aa54` (2026-12-06 03:52:53 EST), ahead 1 / behind 11 avant cet instantané (12 après), aucune PR, 0 check-run — ouvrir et juger la PR (relevé BLOCKED_RUNTIME, revue indépendante requise).
 - `docs/v5-handoff-h0` : `f157953`, fusionnée via PR #89 le 2026-12-06 à 00:21:41 EST (branche encore présente).
-- `fix/v5-r4-run-window-and-receipt` : `53d18c9`, fusionnée via PR #90 le 2026-12-06 à 01:28:56 EST (branche encore présente, ahead 0 / behind 12 avant cet instantané, 13 après).
-- `research/amadeus-mission-foundation` : `6925d91`, ahead 2 / behind 555 avant cet instantané (556 après), toujours non promue — promotion par lots en attente du choix AMADEUS ; repère 72 h le 2026-12-06 à 17:49:39 EST.
-- `fix/v5-edge-skip-muse-journal-only` : `f3ff945`, ahead 2 / behind 95 avant cet instantané (96 après), aucune PR — ouvrir et juger la PR.
-- `fix/v5-git-pulse-local-evidence` : `03b36c1` (2026-12-05 14:24:22 EST), ahead 2 / behind 114 avant cet instantané (115 après), aucune PR, 0 check-run — ouvrir et juger la PR.
+- `fix/v5-r4-run-window-and-receipt` : `53d18c9`, fusionnée via PR #90 le 2026-12-06 à 01:28:56 EST (branche encore présente, ahead 0 / behind 13 avant cet instantané, 14 après).
+- `research/amadeus-mission-foundation` : `6925d91`, ahead 2 / behind 556 avant cet instantané (557 après), toujours non promue — promotion par lots en attente du choix AMADEUS ; repère 72 h le 2026-12-06 à 17:49:39 EST.
+- `fix/v5-edge-skip-muse-journal-only` : `f3ff945`, ahead 2 / behind 96 avant cet instantané (97 après), aucune PR — ouvrir et juger la PR.
+- `fix/v5-git-pulse-local-evidence` : `03b36c1` (2026-12-05 14:24:22 EST), ahead 2 / behind 115 avant cet instantané (116 après), aucune PR, 0 check-run — ouvrir et juger la PR.
 - `fix/v5-muse-journal-append-preflight` : `45b6f50` (2026-12-05 21:23 EST), aucune PR.
-- `research/wp01-g1-causal-history-control` : `8769dae` (2026-12-05 08:24:51 EST), ahead 26 / behind 555 avant cet instantané (556 après), aucune PR, 0 check-run.
-- `research/wp01-g1-learned-cue-baseline` : `0ba8f41` (2026-12-05 12:24:02 EST), ahead 27 / behind 555 avant cet instantané (556 après), aucune PR, 0 check-run.
-- `research/wp01-g1-conflict-drift-brake` : `15af8e3` (2026-12-05 13:23:25 EST), ahead 28 / behind 555 avant cet instantané (556 après), aucune PR, 0 check-run.
+- `research/wp01-g1-causal-history-control` : `8769dae` (2026-12-05 08:24:51 EST), ahead 26 / behind 556 avant cet instantané (557 après), aucune PR, 0 check-run.
+- `research/wp01-g1-learned-cue-baseline` : `0ba8f41` (2026-12-05 12:24:02 EST), ahead 27 / behind 556 avant cet instantané (557 après), aucune PR, 0 check-run.
+- `research/wp01-g1-conflict-drift-brake` : `15af8e3` (2026-12-05 13:23:25 EST), ahead 28 / behind 556 avant cet instantané (557 après), aucune PR, 0 check-run.
 - `feat/v5-b1-declared-arbitration-reach` : `4345946` (2026-12-05 17:53 EST), aucune PR.
 - `fusion/cycle-7` : `b944954`, inchangée.
 
@@ -67,12 +70,12 @@
 
 ## Attentes person/* (SLO D3 : une saisine par ticket, après 24 h ou sur fait nouveau)
 
-8 tickets. Nouveau ticket PR #92 posé par ce passage (annonce au chat = saisine couverte, âge 0). Les 7 autres : déjà posés en chat (saisine émise), aucune résolution ni fait nouveau au contrôle (aucun tap consigné).
+8 tickets, aucun nouveau ticket person à ce passage (le jugement de la PR #93 relève du 13e). Fait nouveau consigné sur le choix AMADEUS : la PR #93 consolide les branches Nano (WP-D, AMD-WP01 déclaré DONE), attente inchangée pour les autres lots, saisine déjà émise et couverte par l'annonce de ce passage. Les 8 tickets : déjà posés en chat (saisine émise), aucune résolution au contrôle (aucun tap consigné).
 
 | Ticket | Depuis | Fait nouveau / échéance |
 |---|---|---|
 | Ratification stratégie PR #92 | 2026-12-06 10:56 EST | verdict ESCALATE (factory:needs-human) ; posée par ce passage |
-| Choix AMADEUS WP02/WP00 | 2026-12-05 15:40 EST | — |
+| Choix AMADEUS WP02/WP00 | 2026-12-05 15:40 EST | PR #93 ouverte 2026-12-06 11:30 EST : consolidation Nano WP-D (AMD-WP01 déclaré DONE) ; autres lots toujours en attente du choix |
 | Voie export ChatGPT Privacy Center | 2026-12-05 18:29 EST | lien classique expiré 2026-12-05 20:37 EST ; filet Privacy Center valable jusqu'au soir du 2026-12-08 |
 | Capitalisation financement Liberty Ride | 2026-12-05 20:07 EST | — |
 | Mot sur PR #55 JEPA | 2026-11-21 | — |
@@ -82,10 +85,10 @@
 
 ## Prochaine étape
 
-Juger la PR #92 (13e) puis ratifier la stratégie Juge Souverain ; choix AMADEUS du Capitaine sur l'audit des branches (lots WP01 G1 consignés, lignée prolongée par `3acacc4`), puis promotion par lots par le « 1 » ; ouvrir et juger les PR de `evidence/v5-dn055-recon-hm5` (relevé BLOCKED_RUNTIME), `fix/v5-lifeos-gws-report-only`, `fix/v5-edge-skip-muse-journal-only` et `fix/v5-git-pulse-local-evidence` ; PR #63 (portes Day 2/3, réconciliation double migration ; repère 48 h 11:28:41 EST ce jour) ; mot du Capitaine sur PR #55 ; repère research 72 h 17:49:39 EST ce jour ; appels hôtels lundi 2026-12-07 ; digest quotidien au premier passage dès 08:00 EST le 2026-12-07.
+Juger les PR #93 et #92 (13e), ratifier la stratégie Juge Souverain ; choix AMADEUS du Capitaine sur l'audit des branches (lots WP01 G1 consignés, lignée prolongée par `3acacc4`, consolidation Nano WP-D en PR #93), puis promotion des lots restants par le « 1 » ; ouvrir et juger les PR de `evidence/v5-dn055-recon-hm5` (relevé BLOCKED_RUNTIME), `fix/v5-lifeos-gws-report-only`, `fix/v5-edge-skip-muse-journal-only` et `fix/v5-git-pulse-local-evidence` ; PR #63 (portes Day 2/3, réconciliation double migration ; silence 48 h 03, repère franchi et déjà posé au digest) ; mot du Capitaine sur PR #55 ; repère research 72 h 17:49:39 EST ce jour ; appels hôtels lundi 2026-12-07 ; digest quotidien au premier passage dès 08:00 EST le 2026-12-07.
 
 ## Compteurs
 
 - Échecs consécutifs Sheet : 0. Échecs consécutifs miroir : 0.
 - Dernier digest : 2026-12-06 (passage de 08:00 EST).
-- Min sans avancement programme au contrôle : 411 (depuis 04:33:34 EST le 2026-12-06, dernier atterrissage PR #91 ; PR #92 ouverte et événement de branche `52ab61a` consignés sans réinitialiser le compteur d'atterrissage).
+- Min sans avancement programme au contrôle : 418 (depuis 04:33:34 EST le 2026-12-06, dernier atterrissage PR #91 ; PR #92 et PR #93 ouvertes et événement de branche `52ab61a` consignés sans réinitialiser le compteur d'atterrissage).
