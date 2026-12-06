@@ -1,0 +1,160 @@
+{
+  "builder": "wp_a_factory_world/build_dataset.py v1",
+  "families": {
+    "pr_merge_latency": {
+      "censored_or_unlabelled": 0,
+      "file": "pr_merge_latency.jsonl",
+      "kind": "ordinal",
+      "n": 93,
+      "options": [
+        "lt_15m",
+        "15m_1h",
+        "1h_24h",
+        "ge_24h_or_unmerged"
+      ],
+      "purged": {
+        "calibration": 0,
+        "train": 0
+      },
+      "sha256": "2b07149fb2dfe93fc483e809d126ef268068db5d2a38d42c8b972447ddfe29c0",
+      "splits": {
+        "calibration": {
+          "label_counts": {
+            "15m_1h": 2,
+            "1h_24h": 0,
+            "ge_24h_or_unmerged": 0,
+            "lt_15m": 11
+          },
+          "n": 13,
+          "observed_from": "2026-12-03T02:45:06Z",
+          "observed_to": "2026-12-05T14:04:42Z"
+        },
+        "holdout": {
+          "label_counts": {
+            "15m_1h": 1,
+            "1h_24h": 0,
+            "ge_24h_or_unmerged": 0,
+            "lt_15m": 14
+          },
+          "n": 15,
+          "observed_from": "2026-12-05T14:22:36Z",
+          "observed_to": "2026-12-06T16:30:30Z"
+        },
+        "train": {
+          "label_counts": {
+            "15m_1h": 13,
+            "1h_24h": 6,
+            "ge_24h_or_unmerged": 7,
+            "lt_15m": 39
+          },
+          "n": 65,
+          "observed_from": "2026-11-04T06:15:39Z",
+          "observed_to": "2026-12-03T01:48:24Z"
+        }
+      }
+    },
+    "pr_outcome_24h": {
+      "censored_or_unlabelled": 0,
+      "file": "pr_outcome_24h.jsonl",
+      "kind": "choice",
+      "n": 93,
+      "options": [
+        "merged",
+        "closed_unmerged",
+        "still_open"
+      ],
+      "purged": {
+        "calibration": 0,
+        "train": 0
+      },
+      "sha256": "1a51371789fe160d4ead635dfe593213a311b9b21fa6f847eafd43f86916e498",
+      "splits": {
+        "calibration": {
+          "label_counts": {
+            "closed_unmerged": 0,
+            "merged": 13,
+            "still_open": 0
+          },
+          "n": 13,
+          "observed_from": "2026-12-03T02:45:06Z",
+          "observed_to": "2026-12-05T14:04:42Z"
+        },
+        "holdout": {
+          "label_counts": {
+            "closed_unmerged": 0,
+            "merged": 15,
+            "still_open": 0
+          },
+          "n": 15,
+          "observed_from": "2026-12-05T14:22:36Z",
+          "observed_to": "2026-12-06T16:30:30Z"
+        },
+        "train": {
+          "label_counts": {
+            "closed_unmerged": 0,
+            "merged": 58,
+            "still_open": 7
+          },
+          "n": 65,
+          "observed_from": "2026-11-04T06:15:39Z",
+          "observed_to": "2026-12-03T01:48:24Z"
+        }
+      }
+    },
+    "pulse_next": {
+      "censored_or_unlabelled": 1,
+      "file": "pulse_next.jsonl",
+      "kind": "binary",
+      "n": 454,
+      "options": [
+        "advance",
+        "saisine"
+      ],
+      "purged": {
+        "calibration": 1,
+        "train": 1
+      },
+      "sha256": "9850422932c7f70123177d36a42f40e75362883869c1cf76fce6b0908e7394fb",
+      "splits": {
+        "calibration": {
+          "label_counts": {
+            "advance": 5,
+            "saisine": 62
+          },
+          "n": 67,
+          "observed_from": "2026-12-05T09:30:41Z",
+          "observed_to": "2026-12-05T19:37:23Z"
+        },
+        "holdout": {
+          "label_counts": {
+            "advance": 3,
+            "saisine": 66
+          },
+          "n": 69,
+          "observed_from": "2026-12-05T19:52:42Z",
+          "observed_to": "2026-12-06T03:19:22Z"
+        },
+        "train": {
+          "label_counts": {
+            "advance": 13,
+            "saisine": 305
+          },
+          "n": 318,
+          "observed_from": "2026-11-11T10:01:48Z",
+          "observed_to": "2026-12-05T05:17:19Z"
+        }
+      }
+    }
+  },
+  "schema": "amadeus.decision_query.v1 (AMD-S06)",
+  "snapshot": {
+    "file": "raw_snapshot.json",
+    "pull_requests": 93,
+    "pulse_commits": 897,
+    "sha256": "7f2cf6a005d39e6c86f4fc37892f56c614adaa158e66de98821a7e07c049b852",
+    "snapshot_time": "2026-12-06T16:49:15Z",
+    "source_sha": "5b772b66e82b035d23603fdd256310409d90af8c"
+  },
+  "split_rule": "per family, sorted by (observed_at, question_id): oldest 70% train, next 15% calibration, newest 15% holdout; purge rows whose label resolves at/after the first observed_at of the next split",
+  "total_queries": 640
+}

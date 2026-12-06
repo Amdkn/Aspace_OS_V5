@@ -1,0 +1,3950 @@
+{
+ "bins": 10,
+ "families": {
+  "pr_merge_latency": {
+   "baselines": {
+    "logistic_ts": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.692307692308,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.383631779798,
+         "correct": 0,
+         "n": 1
+        },
+        {
+         "confidence": 0.866912560364,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 0.569746818695,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 2.734467855951,
+         "correct": 3,
+         "n": 4
+        },
+        {
+         "confidence": 0.775168988067,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 0.897354396362,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 2.84787655246,
+         "correct": 2,
+         "n": 3
+        }
+       ],
+       "brier": 0.414895670856,
+       "coverage": 1.0,
+       "ece": 0.183681362525,
+       "n": 13,
+       "nll": 0.744618018385,
+       "selectiveRisk": 0.307692307692
+      },
+      "threshold_0.9": {
+       "coverage": 0.230769230769,
+       "selectiveRisk": 0.333333333333
+      }
+     },
+     "calibration_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 0.692307692308,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.375522051318,
+         "correct": 0,
+         "n": 1
+        },
+        {
+         "confidence": 0.851154794518,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 0.550367478133,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 2.665627197289,
+         "correct": 3,
+         "n": 4
+        },
+        {
+         "confidence": 0.760027335718,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 1.77661982361,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 1.916527577199,
+         "correct": 2,
+         "n": 2
+        }
+       ],
+       "brier": 0.4169433999,
+       "coverage": 1.0,
+       "ece": 0.185264422467,
+       "n": 13,
+       "nll": 0.7449217239,
+       "selectiveRisk": 0.307692307692
+      },
+      "threshold_0.9": {
+       "coverage": 0.153846153846,
+       "selectiveRisk": 0.0
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 0.866666666667,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.453954868526,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 1.158140934399,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 0.611763480726,
+         "correct": 0,
+         "n": 1
+        },
+        {
+         "confidence": 1.538674923667,
+         "correct": 2,
+         "n": 2
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 8.437121797981,
+         "correct": 9,
+         "n": 9
+        }
+       ],
+       "brier": 0.206273805801,
+       "coverage": 1.0,
+       "ece": 0.15601018833,
+       "n": 15,
+       "nll": 0.420013993841,
+       "selectiveRisk": 0.133333333333
+      },
+      "threshold_0.9": {
+       "coverage": 0.6,
+       "selectiveRisk": 0.0
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.902500889358,
+        0.041746655827,
+        0.049763586377,
+        0.005988868438
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0079",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.92256624319,
+        0.027576472054,
+        0.045037442158,
+        0.004819842598
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0080",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.934308498049,
+        0.01994185768,
+        0.041673867957,
+        0.004075776314
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0081",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.956709509364,
+        0.020460728618,
+        0.021649572035,
+        0.001180189983
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0082",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.966206965806,
+        0.013383723711,
+        0.019465768573,
+        0.00094354191
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0083",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.937081647914,
+        0.02105668895,
+        0.040569456743,
+        0.001292206393
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0084",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.948595611793,
+        0.013805650565,
+        0.036563304876,
+        0.001035432766
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0085",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.955472546011,
+        0.00993747546,
+        0.033717567518,
+        0.000872411011
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0086",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.453954868526,
+        0.217364759196,
+        0.294151723623,
+        0.034528648655
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0087",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.913679886496,
+        0.074482857955,
+        0.010713954757,
+        0.001123300792
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0088",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.75243828406,
+        0.116440525516,
+        0.121115521541,
+        0.010005668883
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0089",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.786236639607,
+        0.0942250642,
+        0.112716502449,
+        0.006821793744
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0090",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.585300873798,
+        0.070662264333,
+        0.332079215998,
+        0.011957645871
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0091",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.302528643176,
+        0.069864012556,
+        0.572840060601,
+        0.054767283667
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0092",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.299590122198,
+        0.041443961739,
+        0.611763480726,
+        0.047202435337
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0093",
+       "target": 0
+      }
+     ],
+     "holdout_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 0.866666666667,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.443563250858,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 1.72272333413,
+         "correct": 1,
+         "n": 3
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.493918561664,
+         "correct": 2,
+         "n": 2
+        },
+        {
+         "confidence": 1.784048500469,
+         "correct": 2,
+         "n": 2
+        },
+        {
+         "confidence": 6.53561992391,
+         "correct": 7,
+         "n": 7
+        }
+       ],
+       "brier": 0.208374651457,
+       "coverage": 1.0,
+       "ece": 0.164371539815,
+       "n": 15,
+       "nll": 0.428046050248,
+       "selectiveRisk": 0.133333333333
+      },
+      "threshold_0.9": {
+       "coverage": 0.466666666667,
+       "selectiveRisk": 0.0
+      }
+     },
+     "params": {
+      "categorical": [
+       "branch_prefix",
+       "weekday"
+      ],
+      "iters": 2000,
+      "l2": 0.01,
+      "lr": 0.5,
+      "n_inputs": 20,
+      "numeric": [
+       "author_is_bot",
+       "base_is_master",
+       "hour_utc",
+       "median_ttm_last10_min",
+       "merges_last_24h",
+       "minutes_since_last_merge",
+       "open_prs",
+       "prior_prs"
+      ],
+      "temperature": 0.939807
+     },
+     "train": {
+      "threshold_0": {
+       "accuracy": 0.876923076923,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.850630088075,
+         "correct": 3,
+         "n": 4
+        },
+        {
+         "confidence": 5.390160255182,
+         "correct": 6,
+         "n": 10
+        },
+        {
+         "confidence": 4.530203588166,
+         "correct": 7,
+         "n": 7
+        },
+        {
+         "confidence": 5.98723390739,
+         "correct": 7,
+         "n": 8
+        },
+        {
+         "confidence": 9.491397547516,
+         "correct": 9,
+         "n": 11
+        },
+        {
+         "confidence": 23.757722725758,
+         "correct": 25,
+         "n": 25
+        }
+       ],
+       "brier": 0.211910669427,
+       "coverage": 1.0,
+       "ece": 0.107314568968,
+       "n": 65,
+       "nll": 0.380639889716,
+       "selectiveRisk": 0.123076923077
+      },
+      "threshold_0.9": {
+       "coverage": 0.384615384615,
+       "selectiveRisk": 0.0
+      }
+     }
+    },
+    "prior": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.846153846154,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 7.536231884064,
+         "correct": 11,
+         "n": 13
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        }
+       ],
+       "brier": 0.357487922705,
+       "coverage": 1.0,
+       "ece": 0.266443701226,
+       "n": 13,
+       "nll": 0.706738146559,
+       "selectiveRisk": 0.153846153846
+      },
+      "threshold_0.9": {
+       "coverage": 0.0,
+       "selectiveRisk": null
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 0.933333333333,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 8.69565217392,
+         "correct": 14,
+         "n": 15
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        }
+       ],
+       "brier": 0.291787439613,
+       "coverage": 1.0,
+       "ece": 0.353623188405,
+       "n": 15,
+       "nll": 0.615215192116,
+       "selectiveRisk": 0.066666666667
+      },
+      "threshold_0.9": {
+       "coverage": 0.0,
+       "selectiveRisk": null
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0079",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0080",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0081",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0082",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0083",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0084",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0085",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0086",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0087",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0088",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0089",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0090",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0091",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0092",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.579710144928,
+        0.202898550725,
+        0.101449275362,
+        0.115942028985
+       ],
+       "question_id": "wpa.pr_merge_latency.pr0093",
+       "target": 0
+      }
+     ],
+     "params": {
+      "alpha": 1,
+      "train_probabilities": [
+       0.579710144928,
+       0.202898550725,
+       0.101449275362,
+       0.115942028985
+      ]
+     }
+    }
+   },
+   "n": {
+    "calibration": 13,
+    "holdout": 15,
+    "train": 65
+   },
+   "options": [
+    "lt_15m",
+    "15m_1h",
+    "1h_24h",
+    "ge_24h_or_unmerged"
+   ]
+  },
+  "pr_outcome_24h": {
+   "baselines": {
+    "logistic_ts": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.923076923077,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 2.589195918485,
+         "correct": 2,
+         "n": 3
+        },
+        {
+         "confidence": 9.763670995364,
+         "correct": 10,
+         "n": 10
+        }
+       ],
+       "brier": 0.108028831476,
+       "coverage": 1.0,
+       "ece": 0.063501917163,
+       "n": 13,
+       "nll": 0.167336776973,
+       "selectiveRisk": 0.076923076923
+      },
+      "threshold_0.9": {
+       "coverage": 0.769230769231,
+       "selectiveRisk": 0.0
+      }
+     },
+     "calibration_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 0.923076923077,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.757736145731,
+         "correct": 0,
+         "n": 1
+        },
+        {
+         "confidence": 2.527607370219,
+         "correct": 3,
+         "n": 3
+        },
+        {
+         "confidence": 8.660079614732,
+         "correct": 9,
+         "n": 9
+        }
+       ],
+       "brier": 0.103482768799,
+       "coverage": 1.0,
+       "ece": 0.120773012368,
+       "n": 13,
+       "nll": 0.177050123027,
+       "selectiveRisk": 0.076923076923
+      },
+      "threshold_0.9": {
+       "coverage": 0.692307692308,
+       "selectiveRisk": 0.0
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 1.0,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 14.921232413918,
+         "correct": 15,
+         "n": 15
+        }
+       ],
+       "brier": 0.000232796614,
+       "coverage": 1.0,
+       "ece": 0.005251172405,
+       "n": 15,
+       "nll": 0.005311535571,
+       "selectiveRisk": 0.0
+      },
+      "threshold_0.9": {
+       "coverage": 1.0,
+       "selectiveRisk": 0.0
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.997691840137,
+        0.000148148488,
+        0.002160011375
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0079",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.997575009941,
+        0.000151412793,
+        0.002273577266
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0080",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.997469631288,
+        0.000154311164,
+        0.002376057548
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0081",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.999431810188,
+        7.8962405e-05,
+        0.000489227407
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0082",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.999402133547,
+        8.0841354e-05,
+        0.000517025099
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0083",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.99947270561,
+        7.6805694e-05,
+        0.000450488696
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0084",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.999445340735,
+        7.8627796e-05,
+        0.000476031469
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0085",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.99942171664,
+        8.0174357e-05,
+        0.000498109003
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0086",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.995062930584,
+        0.000194146431,
+        0.004742922985
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0087",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.999724572552,
+        5.2713421e-05,
+        0.000222714027
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0088",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.998414747158,
+        0.000118772198,
+        0.001466480644
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0089",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.998877210828,
+        0.000102601187,
+        0.001020187985
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0090",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.997717478678,
+        0.000144307527,
+        0.002138213795
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0091",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.973368396504,
+        0.000451128952,
+        0.026180474544
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0092",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.968156889528,
+        0.000489343927,
+        0.031353766545
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0093",
+       "target": 0
+      }
+     ],
+     "holdout_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 1.0,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 14.787620285747,
+         "correct": 15,
+         "n": 15
+        }
+       ],
+       "brier": 0.001121494029,
+       "coverage": 1.0,
+       "ece": 0.014158647617,
+       "n": 15,
+       "nll": 0.014463592071,
+       "selectiveRisk": 0.0
+      },
+      "threshold_0.9": {
+       "coverage": 1.0,
+       "selectiveRisk": 0.0
+      }
+     },
+     "params": {
+      "categorical": [
+       "branch_prefix",
+       "weekday"
+      ],
+      "iters": 2000,
+      "l2": 0.01,
+      "lr": 0.5,
+      "n_inputs": 20,
+      "numeric": [
+       "author_is_bot",
+       "base_is_master",
+       "hour_utc",
+       "median_ttm_last10_min",
+       "merges_last_24h",
+       "minutes_since_last_merge",
+       "open_prs",
+       "prior_prs"
+      ],
+      "temperature": 0.777824
+     },
+     "train": {
+      "threshold_0": {
+       "accuracy": 1.0,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.682589007473,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 0.741083908757,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 0.861556872723,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 61.71489420649,
+         "correct": 62,
+         "n": 62
+        }
+       ],
+       "brier": 0.00616909679,
+       "coverage": 1.0,
+       "ece": 0.015382707762,
+       "n": 65,
+       "nll": 0.017278467476,
+       "selectiveRisk": 0.0
+      },
+      "threshold_0.9": {
+       "coverage": 0.953846153846,
+       "selectiveRisk": 0.0
+      }
+     }
+    },
+    "prior": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 1.0,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 11.279411764712,
+         "correct": 13,
+         "n": 13
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        }
+       ],
+       "brier": 0.031574394463,
+       "coverage": 1.0,
+       "ece": 0.132352941176,
+       "n": 13,
+       "nll": 0.14197026127,
+       "selectiveRisk": 0.0
+      },
+      "threshold_0.9": {
+       "coverage": 0.0,
+       "selectiveRisk": null
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 1.0,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 13.01470588236,
+         "correct": 15,
+         "n": 15
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        }
+       ],
+       "brier": 0.031574394463,
+       "coverage": 1.0,
+       "ece": 0.132352941176,
+       "n": 15,
+       "nll": 0.14197026127,
+       "selectiveRisk": 0.0
+      },
+      "threshold_0.9": {
+       "coverage": 0.0,
+       "selectiveRisk": null
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0079",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0080",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0081",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0082",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0083",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0084",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0085",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0086",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0087",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0088",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0089",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0090",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0091",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0092",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.867647058824,
+        0.014705882353,
+        0.117647058823
+       ],
+       "question_id": "wpa.pr_outcome_24h.pr0093",
+       "target": 0
+      }
+     ],
+     "params": {
+      "alpha": 1,
+      "train_probabilities": [
+       0.867647058824,
+       0.014705882353,
+       0.117647058823
+      ]
+     }
+    }
+   },
+   "n": {
+    "calibration": 13,
+    "holdout": 15,
+    "train": 65
+   },
+   "options": [
+    "merged",
+    "closed_unmerged",
+    "still_open"
+   ]
+  },
+  "pulse_next": {
+   "baselines": {
+    "logistic_ts": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.925373134328,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.555184971301,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 1.300715219159,
+         "correct": 0,
+         "n": 2
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.736059905346,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 59.020064613081,
+         "correct": 60,
+         "n": 62
+        }
+       ],
+       "brier": 0.116107756926,
+       "coverage": 1.0,
+       "ece": 0.0516645603,
+       "n": 67,
+       "nll": 0.228467238119,
+       "selectiveRisk": 0.074626865672
+      },
+      "threshold_0.9": {
+       "coverage": 0.925373134328,
+       "selectiveRisk": 0.032258064516
+      }
+     },
+     "calibration_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 0.925373134328,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.137034786181,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 0.618304035422,
+         "correct": 0,
+         "n": 1
+        },
+        {
+         "confidence": 1.582695565911,
+         "correct": 1,
+         "n": 2
+        },
+        {
+         "confidence": 35.853361135342,
+         "correct": 41,
+         "n": 41
+        },
+        {
+         "confidence": 19.617224454549,
+         "correct": 19,
+         "n": 21
+        }
+       ],
+       "brier": 0.122331919386,
+       "coverage": 1.0,
+       "ece": 0.105998473235,
+       "n": 67,
+       "nll": 0.245560888692,
+       "selectiveRisk": 0.074626865672
+      },
+      "threshold_0.9": {
+       "coverage": 0.313432835821,
+       "selectiveRisk": 0.095238095238
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 0.971014492754,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.641752303596,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 14.960926816074,
+         "correct": 17,
+         "n": 17
+        },
+        {
+         "confidence": 48.670545184691,
+         "correct": 49,
+         "n": 51
+        }
+       ],
+       "brier": 0.066666145366,
+       "coverage": 1.0,
+       "ece": 0.039518488343,
+       "n": 69,
+       "nll": 0.157789099541,
+       "selectiveRisk": 0.028985507246
+      },
+      "threshold_0.9": {
+       "coverage": 0.739130434783,
+       "selectiveRisk": 0.039215686275
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.070054640293,
+        0.929945359707
+       ],
+       "question_id": "wpa.pulse_next.cefa0ffc568dc",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.07921370293,
+        0.92078629707
+       ],
+       "question_id": "wpa.pulse_next.c52ad68490250",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.070531409135,
+        0.929468590865
+       ],
+       "question_id": "wpa.pulse_next.cd799a162f987",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.101477731839,
+        0.898522268161
+       ],
+       "question_id": "wpa.pulse_next.ce776a039db1e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.088644653011,
+        0.911355346989
+       ],
+       "question_id": "wpa.pulse_next.c0cec828624e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.081752522342,
+        0.918247477658
+       ],
+       "question_id": "wpa.pulse_next.ccff202fe7804",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.080548515338,
+        0.919451484662
+       ],
+       "question_id": "wpa.pulse_next.c667208584149",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.094966216435,
+        0.905033783565
+       ],
+       "question_id": "wpa.pulse_next.c3998c28e8845",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.099315776084,
+        0.900684223916
+       ],
+       "question_id": "wpa.pulse_next.c39876f3b99de",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.103687285698,
+        0.896312714302
+       ],
+       "question_id": "wpa.pulse_next.cc5a5ebc7de39",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.088743061169,
+        0.911256938831
+       ],
+       "question_id": "wpa.pulse_next.c1df6b8d5fc3b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.09705429567,
+        0.90294570433
+       ],
+       "question_id": "wpa.pulse_next.c8c89ec14fd3c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.101491425682,
+        0.898508574318
+       ],
+       "question_id": "wpa.pulse_next.cefaf972b5417",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.110103682572,
+        0.889896317428
+       ],
+       "question_id": "wpa.pulse_next.cce703ccc6515",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.112753613995,
+        0.887246386005
+       ],
+       "question_id": "wpa.pulse_next.cb6f5b7ed8d3e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.0891608299,
+        0.9108391701
+       ],
+       "question_id": "wpa.pulse_next.c037df59f8628",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.135529380932,
+        0.864470619068
+       ],
+       "question_id": "wpa.pulse_next.cc04c9fbbdd03",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.124431199093,
+        0.875568800907
+       ],
+       "question_id": "wpa.pulse_next.cde3274e7a89e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.118875039424,
+        0.881124960576
+       ],
+       "question_id": "wpa.pulse_next.cb3b90d7d413c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.098061097936,
+        0.901938902064
+       ],
+       "question_id": "wpa.pulse_next.cdea952c8fd6e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.124253374936,
+        0.875746625064
+       ],
+       "question_id": "wpa.pulse_next.c68482cb210dd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.09952873558,
+        0.90047126442
+       ],
+       "question_id": "wpa.pulse_next.c14a72cace7f1",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.086768999973,
+        0.913231000027
+       ],
+       "question_id": "wpa.pulse_next.cb0fe923aabdf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.089657623586,
+        0.910342376414
+       ],
+       "question_id": "wpa.pulse_next.cc551057cacff",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.113937637877,
+        0.886062362123
+       ],
+       "question_id": "wpa.pulse_next.c0f10b153db1b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.138323001197,
+        0.861676998803
+       ],
+       "question_id": "wpa.pulse_next.c22d7208de9e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.108478603646,
+        0.891521396354
+       ],
+       "question_id": "wpa.pulse_next.c02451f0b3acd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.143087127756,
+        0.856912872244
+       ],
+       "question_id": "wpa.pulse_next.c837cbe4088c4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.122989621102,
+        0.877010378898
+       ],
+       "question_id": "wpa.pulse_next.ca3bb21960043",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.11055953115,
+        0.88944046885
+       ],
+       "question_id": "wpa.pulse_next.c41753597173f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.159819713089,
+        0.840180286911
+       ],
+       "question_id": "wpa.pulse_next.c3e2df96042a2",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.109275213938,
+        0.890724786062
+       ],
+       "question_id": "wpa.pulse_next.c7fc1e164f414",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.024132175024,
+        0.975867824976
+       ],
+       "question_id": "wpa.pulse_next.c34e961927cea",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.027837259363,
+        0.972162740637
+       ],
+       "question_id": "wpa.pulse_next.c7398b4b2467c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.028189501627,
+        0.971810498373
+       ],
+       "question_id": "wpa.pulse_next.c8cd3316e0366",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.024777665958,
+        0.975222334042
+       ],
+       "question_id": "wpa.pulse_next.cc4ac1451f6df",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.031071886727,
+        0.968928113273
+       ],
+       "question_id": "wpa.pulse_next.c1c7ad860de04",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.033193370658,
+        0.966806629342
+       ],
+       "question_id": "wpa.pulse_next.c1de85adb3794",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029191435702,
+        0.970808564298
+       ],
+       "question_id": "wpa.pulse_next.c2f81f7345891",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.030955642906,
+        0.969044357094
+       ],
+       "question_id": "wpa.pulse_next.ca6f56ec0bb34",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.037585025341,
+        0.962414974659
+       ],
+       "question_id": "wpa.pulse_next.ca5b57de5e23d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.032768726751,
+        0.967231273249
+       ],
+       "question_id": "wpa.pulse_next.c6d6232c0ee85",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.023124743352,
+        0.976875256648
+       ],
+       "question_id": "wpa.pulse_next.c5445ef0a989e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.030279998271,
+        0.969720001729
+       ],
+       "question_id": "wpa.pulse_next.c6d159a7a0896",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.026047688052,
+        0.973952311948
+       ],
+       "question_id": "wpa.pulse_next.cf26ab97e43d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.022789307002,
+        0.977210692998
+       ],
+       "question_id": "wpa.pulse_next.cd14962b1cc0e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.019380083143,
+        0.980619916857
+       ],
+       "question_id": "wpa.pulse_next.c908d00f4c928",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.007873781847,
+        0.992126218153
+       ],
+       "question_id": "wpa.pulse_next.c49c3e8fc5ffb",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.022703408706,
+        0.977296591294
+       ],
+       "question_id": "wpa.pulse_next.cfbe87ffcebee",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.02629381967,
+        0.97370618033
+       ],
+       "question_id": "wpa.pulse_next.cfe811d168163",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.022705649234,
+        0.977294350766
+       ],
+       "question_id": "wpa.pulse_next.cd54d973608fe",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.031540266221,
+        0.968459733779
+       ],
+       "question_id": "wpa.pulse_next.cd5d428db35d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.026624957619,
+        0.973375042381
+       ],
+       "question_id": "wpa.pulse_next.c2fab2e81c730",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.025949955305,
+        0.974050044695
+       ],
+       "question_id": "wpa.pulse_next.c608778c37daa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.008440982773,
+        0.991559017227
+       ],
+       "question_id": "wpa.pulse_next.cc322591f1a24",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.026508360627,
+        0.973491639373
+       ],
+       "question_id": "wpa.pulse_next.ce73dd9f57683",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.022107344435,
+        0.977892655565
+       ],
+       "question_id": "wpa.pulse_next.ce055b992c8bf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029763000466,
+        0.970236999534
+       ],
+       "question_id": "wpa.pulse_next.cc0bbb779183e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029993738429,
+        0.970006261571
+       ],
+       "question_id": "wpa.pulse_next.cecbb0a63166f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.026398482286,
+        0.973601517714
+       ],
+       "question_id": "wpa.pulse_next.c9ed96e4ae9b4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.027699273189,
+        0.972300726811
+       ],
+       "question_id": "wpa.pulse_next.c674509e9d1fa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029936995079,
+        0.970063004921
+       ],
+       "question_id": "wpa.pulse_next.cfd70c0b3f2e6",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.032167118163,
+        0.967832881837
+       ],
+       "question_id": "wpa.pulse_next.cbffe8da22d68",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.028291319479,
+        0.971708680521
+       ],
+       "question_id": "wpa.pulse_next.ca801e277097d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.024623277637,
+        0.975376722363
+       ],
+       "question_id": "wpa.pulse_next.c4bcde22f211b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.031278185895,
+        0.968721814105
+       ],
+       "question_id": "wpa.pulse_next.cad4c35d2d254",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.030702668985,
+        0.969297331015
+       ],
+       "question_id": "wpa.pulse_next.c168486c6a2e8",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.641752303596,
+        0.358247696404
+       ],
+       "question_id": "wpa.pulse_next.cb0049933aba9",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.082525640005,
+        0.917474359995
+       ],
+       "question_id": "wpa.pulse_next.ce12e90112b13",
+       "target": 0
+      }
+     ],
+     "holdout_uncalibrated": {
+      "threshold_0": {
+       "accuracy": 0.971014492754,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.601694285219,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 4.715075174223,
+         "correct": 6,
+         "n": 6
+        },
+        {
+         "confidence": 22.405691199288,
+         "correct": 26,
+         "n": 27
+        },
+        {
+         "confidence": 32.474167051654,
+         "correct": 34,
+         "n": 35
+        }
+       ],
+       "brier": 0.085304178755,
+       "coverage": 1.0,
+       "ece": 0.0985995984,
+       "n": 69,
+       "nll": 0.199529065202,
+       "selectiveRisk": 0.028985507246
+      },
+      "threshold_0.9": {
+       "coverage": 0.507246376812,
+       "selectiveRisk": 0.028571428571
+      }
+     },
+     "params": {
+      "categorical": [
+       "current_class",
+       "weekday"
+      ],
+      "iters": 2000,
+      "l2": 0.01,
+      "lr": 0.5,
+      "n_inputs": 17,
+      "numeric": [
+       "hour_utc",
+       "median_ttm_last10_min",
+       "merges_last_24h",
+       "minutes_since_last_advance",
+       "minutes_since_last_merge",
+       "minutes_since_prev_labelled",
+       "open_prs",
+       "other_pulses_last_6h",
+       "prior_prs",
+       "streak_len"
+      ],
+      "temperature": 0.707625
+     },
+     "train": {
+      "threshold_0": {
+       "accuracy": 0.965408805031,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.06002022615,
+         "correct": 2,
+         "n": 2
+        },
+        {
+         "confidence": 1.878148779995,
+         "correct": 2,
+         "n": 3
+        },
+        {
+         "confidence": 0.798269894366,
+         "correct": 1,
+         "n": 1
+        },
+        {
+         "confidence": 3.493094441399,
+         "correct": 3,
+         "n": 4
+        },
+        {
+         "confidence": 305.565073946375,
+         "correct": 299,
+         "n": 308
+        }
+       ],
+       "brier": 0.067381300079,
+       "coverage": 1.0,
+       "ece": 0.026168960652,
+       "n": 318,
+       "nll": 0.145232575878,
+       "selectiveRisk": 0.034591194969
+      },
+      "threshold_0.9": {
+       "coverage": 0.968553459119,
+       "selectiveRisk": 0.029220779221
+      }
+     }
+    },
+    "markov1": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.925373134328,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 3.0,
+         "correct": 2,
+         "n": 5
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 60.182410423456,
+         "correct": 60,
+         "n": 62
+        }
+       ],
+       "brier": 0.099582702726,
+       "coverage": 1.0,
+       "ece": 0.017647916768,
+       "n": 67,
+       "nll": 0.188283961919,
+       "selectiveRisk": 0.074626865672
+      },
+      "threshold_0.9": {
+       "coverage": 0.925373134328,
+       "selectiveRisk": 0.032258064516
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 0.95652173913,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 1.2,
+         "correct": 0,
+         "n": 2
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 65.035830618896,
+         "correct": 66,
+         "n": 67
+        }
+       ],
+       "brier": 0.049824625825,
+       "coverage": 1.0,
+       "ece": 0.031364773639,
+       "n": 69,
+       "nll": 0.106173708194,
+       "selectiveRisk": 0.04347826087
+      },
+      "threshold_0.9": {
+       "coverage": 0.971014492754,
+       "selectiveRisk": 0.014925373134
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cefa0ffc568dc",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c52ad68490250",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cd799a162f987",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ce776a039db1e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c0cec828624e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ccff202fe7804",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c667208584149",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c3998c28e8845",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c39876f3b99de",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc5a5ebc7de39",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c1df6b8d5fc3b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c8c89ec14fd3c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cefaf972b5417",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cce703ccc6515",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cb6f5b7ed8d3e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c037df59f8628",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc04c9fbbdd03",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cde3274e7a89e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cb3b90d7d413c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cdea952c8fd6e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c68482cb210dd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c14a72cace7f1",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cb0fe923aabdf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc551057cacff",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c0f10b153db1b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c22d7208de9e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c02451f0b3acd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c837cbe4088c4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ca3bb21960043",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c41753597173f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c3e2df96042a2",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c7fc1e164f414",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c34e961927cea",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c7398b4b2467c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c8cd3316e0366",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc4ac1451f6df",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c1c7ad860de04",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c1de85adb3794",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c2f81f7345891",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ca6f56ec0bb34",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ca5b57de5e23d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c6d6232c0ee85",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c5445ef0a989e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c6d159a7a0896",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cf26ab97e43d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cd14962b1cc0e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c908d00f4c928",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c49c3e8fc5ffb",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cfbe87ffcebee",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cfe811d168163",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cd54d973608fe",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cd5d428db35d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c2fab2e81c730",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c608778c37daa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc322591f1a24",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ce73dd9f57683",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ce055b992c8bf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cc0bbb779183e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cecbb0a63166f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c9ed96e4ae9b4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c674509e9d1fa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cfd70c0b3f2e6",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cbffe8da22d68",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.ca801e277097d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c4bcde22f211b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.cad4c35d2d254",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.029315960912,
+        0.970684039088
+       ],
+       "question_id": "wpa.pulse_next.c168486c6a2e8",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.4,
+        0.6
+       ],
+       "question_id": "wpa.pulse_next.cb0049933aba9",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.4,
+        0.6
+       ],
+       "question_id": "wpa.pulse_next.ce12e90112b13",
+       "target": 0
+      }
+     ],
+     "params": {
+      "alpha": 1,
+      "table": {
+       "advance": [
+        0.4,
+        0.6
+       ],
+       "saisine": [
+        0.029315960912,
+        0.970684039088
+       ]
+      }
+     }
+    },
+    "prior": {
+     "calibration": {
+      "threshold_0": {
+       "accuracy": 0.925373134328,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 64.06875,
+         "correct": 62,
+         "n": 67
+        }
+       ],
+       "brier": 0.140022154851,
+       "coverage": 1.0,
+       "ece": 0.030876865672,
+       "n": 67,
+       "nll": 0.274924533568,
+       "selectiveRisk": 0.074626865672
+      },
+      "threshold_0.9": {
+       "coverage": 1.0,
+       "selectiveRisk": 0.074626865672
+      }
+     },
+     "holdout": {
+      "threshold_0": {
+       "accuracy": 0.95652173913,
+       "bins": [
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 0.0,
+         "correct": 0,
+         "n": 0
+        },
+        {
+         "confidence": 65.98125,
+         "correct": 66,
+         "n": 69
+        }
+       ],
+       "brier": 0.083175951087,
+       "coverage": 1.0,
+       "ece": 0.00027173913,
+       "n": 69,
+       "nll": 0.178845796986,
+       "selectiveRisk": 0.04347826087
+      },
+      "threshold_0.9": {
+       "coverage": 1.0,
+       "selectiveRisk": 0.04347826087
+      }
+     },
+     "holdout_rows": [
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cefa0ffc568dc",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c52ad68490250",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cd799a162f987",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ce776a039db1e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c0cec828624e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ccff202fe7804",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c667208584149",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c3998c28e8845",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c39876f3b99de",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc5a5ebc7de39",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c1df6b8d5fc3b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c8c89ec14fd3c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cefaf972b5417",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cce703ccc6515",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cb6f5b7ed8d3e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c037df59f8628",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc04c9fbbdd03",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cde3274e7a89e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cb3b90d7d413c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cdea952c8fd6e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c68482cb210dd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c14a72cace7f1",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cb0fe923aabdf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc551057cacff",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c0f10b153db1b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c22d7208de9e5",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c02451f0b3acd",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c837cbe4088c4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ca3bb21960043",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c41753597173f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c3e2df96042a2",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c7fc1e164f414",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c34e961927cea",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c7398b4b2467c",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c8cd3316e0366",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc4ac1451f6df",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c1c7ad860de04",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c1de85adb3794",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c2f81f7345891",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ca6f56ec0bb34",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ca5b57de5e23d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c6d6232c0ee85",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c5445ef0a989e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c6d159a7a0896",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cf26ab97e43d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cd14962b1cc0e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c908d00f4c928",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c49c3e8fc5ffb",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cfbe87ffcebee",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cfe811d168163",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cd54d973608fe",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cd5d428db35d3",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c2fab2e81c730",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c608778c37daa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc322591f1a24",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ce73dd9f57683",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ce055b992c8bf",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cc0bbb779183e",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cecbb0a63166f",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c9ed96e4ae9b4",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c674509e9d1fa",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cfd70c0b3f2e6",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cbffe8da22d68",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ca801e277097d",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c4bcde22f211b",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cad4c35d2d254",
+       "target": 1
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.c168486c6a2e8",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.cb0049933aba9",
+       "target": 0
+      },
+      {
+       "probabilities": [
+        0.04375,
+        0.95625
+       ],
+       "question_id": "wpa.pulse_next.ce12e90112b13",
+       "target": 0
+      }
+     ],
+     "params": {
+      "alpha": 1,
+      "train_probabilities": [
+       0.04375,
+       0.95625
+      ]
+     }
+    }
+   },
+   "n": {
+    "calibration": 67,
+    "holdout": 69,
+    "train": 318
+   },
+   "options": [
+    "advance",
+    "saisine"
+   ]
+  }
+ },
+ "manifest_sha256": {
+  "pr_merge_latency": "2b07149fb2dfe93fc483e809d126ef268068db5d2a38d42c8b972447ddfe29c0",
+  "pr_outcome_24h": "1a51371789fe160d4ead635dfe593213a311b9b21fa6f847eafd43f86916e498",
+  "pulse_next": "9850422932c7f70123177d36a42f40e75362883869c1cf76fce6b0908e7394fb"
+ },
+ "metric_definitions": "mirror of system_one/decision_eval.mjs (Brier sum of squares, NLL clip 1e-15, top-label ECE 10 fixed bins)"
+}
