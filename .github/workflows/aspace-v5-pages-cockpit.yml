@@ -3,6 +3,8 @@ name: "A'Space OS V5 — Pages & Live Factory Telemetry Artifact"
 on:
   push:
     branches: [ master ]
+    paths-ignore:
+      - "00_Memoire/WORKGRAPH-MUSE.md"  # pulses Muse : aucun code, pas de CI/deploy
   workflow_dispatch:
 
 permissions:
