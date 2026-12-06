@@ -1,0 +1,167 @@
+{
+ "synthetic": true,
+ "records": [
+  {
+   "id": "recSYNTH000000000",
+   "createdTime": "2025-01-05T22:00:00.000Z",
+   "cellValuesByFieldId": {
+    "fldjZtII9iDXkDzcR": "2025-01-05",
+    "fldiqlyPtUOW95sAC": {
+     "id": "sels0SMGnVUQLt7XC",
+     "name": "LD07 Créativité",
+     "color": "grayLight2"
+    },
+    "fldfNhAwvfOGKc8Sp": {
+     "id": "sel7mjpwfnkYTdFYD",
+     "name": "GREEN",
+     "color": "grayLight2"
+    },
+    "fldCOQCXB6HSgx9hv": {
+     "id": "selwQYVWdX4xVdibB",
+     "name": "GREEN",
+     "color": "grayLight2"
+    },
+    "fldLgnFSzl4RCaur7": 2,
+    "fldLpOqWsYjvY3Yny": {
+     "id": "selsIF3JdAefTEkNl",
+     "name": "VPM-06 Amadeus",
+     "color": "grayLight2"
+    },
+    "fldNxjVxCnG7559Q0": {
+     "id": "sel18YGQLvdCO6gP8",
+     "name": "Nouveaux outils",
+     "color": "grayLight2"
+    },
+    "fldqcz6FEjBEUTKVl": {
+     "id": "selI1e16icmkAOtoH",
+     "name": "Rien",
+     "color": "grayLight2"
+    },
+    "fldKWPzVyBMOfEO0d": {
+     "id": "seljbelQsbz0KvrPw",
+     "name": "0",
+     "color": "grayLight2"
+    },
+    "fldF0tKXvMBrx2pJO": {
+     "id": "sel3hDCVgdEejfgym",
+     "name": "50-69%",
+     "color": "grayLight2"
+    },
+    "fldBe4uDHiooNnmgu": {
+     "id": "selQJ8QPmbmwNoiqw",
+     "name": "Oui",
+     "color": "grayLight2"
+    },
+    "fldRcrHnGBcv0mOWb": "SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-05"
+   }
+  },
+  {
+   "id": "recSYNTH000000001",
+   "createdTime": "2025-01-12T22:00:00.000Z",
+   "cellValuesByFieldId": {
+    "fldjZtII9iDXkDzcR": "2025-01-12",
+    "fldiqlyPtUOW95sAC": {
+     "id": "sels0SMGnVUQLt7XC",
+     "name": "LD07 Créativité",
+     "color": "grayLight2"
+    },
+    "fldfNhAwvfOGKc8Sp": {
+     "id": "sel7D9ci3dQvNS5tT",
+     "name": "HALT_LD03",
+     "color": "grayLight2"
+    },
+    "fldCOQCXB6HSgx9hv": {
+     "id": "selwQYVWdX4xVdibB",
+     "name": "GREEN",
+     "color": "grayLight2"
+    },
+    "fldLgnFSzl4RCaur7": 2,
+    "fldLpOqWsYjvY3Yny": {
+     "id": "selsIF3JdAefTEkNl",
+     "name": "VPM-06 Amadeus",
+     "color": "grayLight2"
+    },
+    "fldNxjVxCnG7559Q0": {
+     "id": "selbCfJaiUeGtrka3",
+     "name": "Rien",
+     "color": "grayLight2"
+    },
+    "fldqcz6FEjBEUTKVl": {
+     "id": "selbwxeVHOyZigLHp",
+     "name": "Validation des merges",
+     "color": "grayLight2"
+    },
+    "fldKWPzVyBMOfEO0d": {
+     "id": "seljN4J6zCsgJ7Wjg",
+     "name": "1-3",
+     "color": "grayLight2"
+    },
+    "fldF0tKXvMBrx2pJO": {
+     "id": "selqQoV9HnqwCWfBK",
+     "name": "<50%",
+     "color": "grayLight2"
+    },
+    "fldBe4uDHiooNnmgu": {
+     "id": "selQJ8QPmbmwNoiqw",
+     "name": "Oui",
+     "color": "grayLight2"
+    },
+    "fldRcrHnGBcv0mOWb": "SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-12"
+   }
+  },
+  {
+   "id": "recSYNTH000000002",
+   "createdTime": "2025-01-19T22:00:00.000Z",
+   "cellValuesByFieldId": {
+    "fldjZtII9iDXkDzcR": "2025-01-19",
+    "fldiqlyPtUOW95sAC": {
+     "id": "sels0SMGnVUQLt7XC",
+     "name": "LD07 Créativité",
+     "color": "grayLight2"
+    },
+    "fldfNhAwvfOGKc8Sp": {
+     "id": "selrodiOUuIHQzxIJ",
+     "name": "ORANGE",
+     "color": "grayLight2"
+    },
+    "fldCOQCXB6HSgx9hv": {
+     "id": "selEe2ZmaWsAxiJty",
+     "name": "RED",
+     "color": "grayLight2"
+    },
+    "fldLgnFSzl4RCaur7": 2,
+    "fldLpOqWsYjvY3Yny": {
+     "id": "selsIF3JdAefTEkNl",
+     "name": "VPM-06 Amadeus",
+     "color": "grayLight2"
+    },
+    "fldNxjVxCnG7559Q0": {
+     "id": "selystwMfBM7xOlAP",
+     "name": "Réunions",
+     "color": "grayLight2"
+    },
+    "fldqcz6FEjBEUTKVl": {
+     "id": "sel6IerYSKrZPRKSM",
+     "name": "Suivi Airtable/ClickUp",
+     "color": "grayLight2"
+    },
+    "fldKWPzVyBMOfEO0d": {
+     "id": "sel09kJ57yH5c0o9I",
+     "name": "10+",
+     "color": "grayLight2"
+    },
+    "fldF0tKXvMBrx2pJO": {
+     "id": "selqQoV9HnqwCWfBK",
+     "name": "<50%",
+     "color": "grayLight2"
+    },
+    "fldBe4uDHiooNnmgu": {
+     "id": "selQJ8QPmbmwNoiqw",
+     "name": "Oui",
+     "color": "grayLight2"
+    },
+    "fldRcrHnGBcv0mOWb": "SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-19"
+   }
+  }
+ ]
+}

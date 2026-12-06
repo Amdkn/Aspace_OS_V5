@@ -1,0 +1,4 @@
+Semaine,Q01 Domaine prioritaire,Q02 Santé (LD03),Q03 Cognition (LD04),Q04 Énergie,Q05 Projet à pousser,Q06 Éliminer (DEAL),Q07 Automatiser (DEAL),Q08 Heures deep work prévues,Q09 Score 12WY semaine passée,Q10 V5 me sert,Note libre,Record ID
+2025-01-05,LD07 Créativité,GREEN,GREEN,2,VPM-06 Amadeus,Nouveaux outils,Rien,0,50-69%,Oui,SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-05,recSYNTH000000000
+2025-01-12,LD07 Créativité,HALT_LD03,GREEN,2,VPM-06 Amadeus,Rien,Validation des merges,1-3,<50%,Oui,SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-12,recSYNTH000000001
+2025-01-19,LD07 Créativité,ORANGE,RED,2,VPM-06 Amadeus,Réunions,Suivi Airtable/ClickUp,10+,<50%,Oui,SYNTHETIC-PRIVATE-CANARY-do-not-leak week 2025-01-19,recSYNTH000000002
