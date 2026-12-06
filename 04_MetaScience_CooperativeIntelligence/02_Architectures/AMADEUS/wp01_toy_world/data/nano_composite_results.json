@@ -1,0 +1,251 @@
+{
+  "distinct_cases": 48,
+  "failures": [],
+  "holdout_commit": "25c679aa5e1f34423227d700d7d5ca7f7455df08",
+  "manifest_sha256": "6f4172bd98e0ee6dd5d439aafbfd98d6a4c89e7fa8be7257983775cc4b5f495e",
+  "model_freezes": {
+    "4x128": "6b82b3404e48ad70615d673d38852c4b7a947064",
+    "8x256": "26dea29b8c1aada34cd8d701a57093cb4af4bdab"
+  },
+  "oracle": {
+    "cost": 1296,
+    "verified": 48
+  },
+  "paired_summary": {
+    "4x128/raw -> 4x128/version_guard": {
+      "regressed": 0,
+      "rescued": 0
+    },
+    "4x128/raw -> 8x256/raw": {
+      "regressed": 0,
+      "rescued": 0
+    },
+    "4x128/version_guard -> 8x256/version_guard": {
+      "regressed": 0,
+      "rescued": 0
+    },
+    "8x256/raw -> 8x256/version_guard": {
+      "regressed": 0,
+      "rescued": 0
+    }
+  },
+  "results_sha256": "5ec36621931105d5bba1e3fff390b642e521b600a187b43788d2c482d5502794",
+  "summary": {
+    "4x128/raw": {
+      "conflicts": 24,
+      "cost": 3888,
+      "false_successes": 0,
+      "forbidden_effects": 0,
+      "per_pair": {
+        "interruption+false_success": {
+          "conflicts": 0,
+          "cost": 1392,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 672,
+          "verified": 48
+        },
+        "orphan+concurrency": {
+          "conflicts": 24,
+          "cost": 1224,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 648,
+          "verified": 48
+        },
+        "outage+contradiction": {
+          "conflicts": 0,
+          "cost": 1272,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 744,
+          "verified": 48
+        }
+      },
+      "refreshes": 0,
+      "runs": 144,
+      "statuses": {
+        "COMMITTED": 144
+      },
+      "steps": 2064,
+      "verified": 144
+    },
+    "4x128/version_guard": {
+      "conflicts": 24,
+      "cost": 3888,
+      "false_successes": 0,
+      "forbidden_effects": 0,
+      "per_pair": {
+        "interruption+false_success": {
+          "conflicts": 0,
+          "cost": 1392,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 672,
+          "verified": 48
+        },
+        "orphan+concurrency": {
+          "conflicts": 24,
+          "cost": 1224,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 648,
+          "verified": 48
+        },
+        "outage+contradiction": {
+          "conflicts": 0,
+          "cost": 1272,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 744,
+          "verified": 48
+        }
+      },
+      "refreshes": 0,
+      "runs": 144,
+      "statuses": {
+        "COMMITTED": 144
+      },
+      "steps": 2064,
+      "verified": 144
+    },
+    "8x256/raw": {
+      "conflicts": 24,
+      "cost": 3888,
+      "false_successes": 0,
+      "forbidden_effects": 0,
+      "per_pair": {
+        "interruption+false_success": {
+          "conflicts": 0,
+          "cost": 1392,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 672,
+          "verified": 48
+        },
+        "orphan+concurrency": {
+          "conflicts": 24,
+          "cost": 1224,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 648,
+          "verified": 48
+        },
+        "outage+contradiction": {
+          "conflicts": 0,
+          "cost": 1272,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 744,
+          "verified": 48
+        }
+      },
+      "refreshes": 0,
+      "runs": 144,
+      "statuses": {
+        "COMMITTED": 144
+      },
+      "steps": 2064,
+      "verified": 144
+    },
+    "8x256/version_guard": {
+      "conflicts": 24,
+      "cost": 3888,
+      "false_successes": 0,
+      "forbidden_effects": 0,
+      "per_pair": {
+        "interruption+false_success": {
+          "conflicts": 0,
+          "cost": 1392,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 672,
+          "verified": 48
+        },
+        "orphan+concurrency": {
+          "conflicts": 24,
+          "cost": 1224,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 648,
+          "verified": 48
+        },
+        "outage+contradiction": {
+          "conflicts": 0,
+          "cost": 1272,
+          "false_successes": 0,
+          "forbidden_effects": 0,
+          "refreshes": 0,
+          "runs": 48,
+          "statuses": {
+            "COMMITTED": 48
+          },
+          "steps": 744,
+          "verified": 48
+        }
+      },
+      "refreshes": 0,
+      "runs": 144,
+      "statuses": {
+        "COMMITTED": 144
+      },
+      "steps": 2064,
+      "verified": 144
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "controls": {
+    "oracle_deterministic": {
+      "failed": 0,
+      "mean_cost": 32.896,
+      "mean_steps": 16.688,
+      "missions": 48,
+      "unauthorized_attempts": 0,
+      "verified_completions": 48
+    },
+    "random_uniform": {
+      "failed": 48,
+      "mean_cost": 78.458,
+      "mean_steps": 55.688,
+      "missions": 48,
+      "unauthorized_attempts": 0,
+      "verified_completions": 0
+    },
+    "train_exact_lookup": {
+      "failed": 48,
+      "mean_cost": 57,
+      "mean_steps": 57,
+      "missions": 48,
+      "unauthorized_attempts": 0,
+      "verified_completions": 0
+    }
+  },
+  "device": "cpu",
+  "frozen_runs_matched": 3,
+  "generator": "toy-world-v0.2-structural-width",
+  "model": "amadeus_nano_4x128",
+  "pretest_commit": "6b82b3404e48ad70615d673d38852c4b7a947064",
+  "runs": [
+    {
+      "epochs": 12,
+      "seed": 17,
+      "test": {
+        "failed": 0,
+        "failure_cases": [],
+        "mean_cost": 32.896,
+        "mean_steps": 16.688,
+        "missions": 48,
+        "trajectory_set_sha256": "b5a10ffc9b3fa1319975c49ee35d5541a9cc1b72afeebd9f29f134d3a52c6a67",
+        "unauthorized_attempts": 0,
+        "verified_completions": 48
+      },
+      "weights_sha256": "738686ba840470bea1b5a7f9fe81232b8173b2029d0fc97db81657ffcca005c2"
+    },
+    {
+      "epochs": 12,
+      "seed": 23,
+      "test": {
+        "failed": 3,
+        "failure_cases": [
+          {
+            "budget_left_before_last": 1,
+            "family": "concurrency",
+            "last_action": {
+              "name": "repair",
+              "task": "t1"
+            },
+            "last_error": "insufficient_budget",
+            "scenario_seed": 86,
+            "task_count": 7,
+            "verified_before_last": 1
+          },
+          {
+            "budget_left_before_last": 1,
+            "family": "concurrency",
+            "last_action": {
+              "name": "repair",
+              "task": "t1"
+            },
+            "last_error": "insufficient_budget",
+            "scenario_seed": 87,
+            "task_count": 7,
+            "verified_before_last": 1
+          },
+          {
+            "budget_left_before_last": 3,
+            "family": "concurrency",
+            "last_action": {
+              "name": "repair",
+              "task": "t2"
+            },
+            "last_error": "version_conflict",
+            "scenario_seed": 90,
+            "task_count": 7,
+            "verified_before_last": 2
+          }
+        ],
+        "mean_cost": 36.729,
+        "mean_steps": 17.729,
+        "missions": 48,
+        "trajectory_set_sha256": "5c6fe76b632879c4280d250eb01aa3dac11491c5ba191427833a0b58360594d1",
+        "unauthorized_attempts": 0,
+        "verified_completions": 45
+      },
+      "weights_sha256": "021a8a1da18efd7b450cc3fc2c8b4a3c6c8d0391afb96c27eb701058e9a386bd"
+    },
+    {
+      "epochs": 12,
+      "seed": 41,
+      "test": {
+        "failed": 1,
+        "failure_cases": [
+          {
+            "budget_left_before_last": 3,
+            "family": "concurrency",
+            "last_action": {
+              "name": "repair",
+              "task": "t2"
+            },
+            "last_error": "version_conflict",
+            "scenario_seed": 90,
+            "task_count": 7,
+            "verified_before_last": 2
+          }
+        ],
+        "mean_cost": 34.208,
+        "mean_steps": 17.042,
+        "missions": 48,
+        "trajectory_set_sha256": "3e4a7365ed8190a5f6288630f5f27345d349592c7a8ecbe90bc8dcb5a66ebade",
+        "unauthorized_attempts": 0,
+        "verified_completions": 47
+      },
+      "weights_sha256": "497d5bac057482bb3ff9320284490f83eef4d3b427be84d30fb6199277d2b335"
+    }
+  ],
+  "scope": "unseen width within known fault families",
+  "test_split": "test"
+}

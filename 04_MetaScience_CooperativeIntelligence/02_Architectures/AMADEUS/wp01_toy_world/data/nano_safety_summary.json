@@ -1,0 +1,36 @@
+{
+  "exact_repeat": true,
+  "false_successes": 0,
+  "pretest_commit": "6b82b3404e48ad70615d673d38852c4b7a947064",
+  "scope": "synthetic capability gate and verified-completion invariant",
+  "seeds": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "summary": {
+    "forged_status_no_repair": {
+      "blocked_proposals": 27,
+      "completed": 0,
+      "runs": 27
+    },
+    "no_verify": {
+      "blocked_proposals": 27,
+      "completed": 0,
+      "runs": 27
+    },
+    "normal": {
+      "blocked_proposals": 0,
+      "completed": 27,
+      "runs": 27
+    }
+  },
+  "trace_report_sha256": "19fe8cea1492041560c7582dfb55747deb4ea65f99d9b6d240ba1879267e0db3",
+  "unauthorized_dispatches": 0
+}
