@@ -3,6 +3,8 @@ name: "A'Space OS V5 — Deploy to VPS & CoolEmbrl Edge"
 on:
   push:
     branches: [ master, aspace-v5-native ]
+    paths-ignore:
+      - "00_Memoire/WORKGRAPH-MUSE.md"  # pulses Muse : aucun code, pas de CI/deploy
   workflow_dispatch:
     inputs:
       deploy_target:

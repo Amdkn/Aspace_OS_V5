@@ -3,6 +3,8 @@ name: "Aspace Factory · Security Triage (OWASP Top 10 × CodeQL × Reviewer-Sec
 on:
   push:
     branches: [ "master", "aspace-v5-native" ]
+    paths-ignore:
+      - "00_Memoire/WORKGRAPH-MUSE.md"  # pulses Muse : aucun code, pas de CI/deploy
   pull_request:
     branches: [ "master" ]
   schedule:
