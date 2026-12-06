@@ -52,6 +52,10 @@ Sortie déterministe pour un même `events.json` (aucune horloge hors `fetched_a
   et aucun bruit de commit (ADR-005).
 - Sondes négatives à chaque run : `forged_authority`, `stale_snapshot`, `unknown_family`,
   `malformed_event` (+ `before_cutoff`, `future_event` dans les tests) → code de rejet, aucune estimation.
+- Un rejeu ne peut pas avancer `--as-of` au-delà de `fetched_at` : un ancien instantané
+  ne permet pas de déclarer une PR toujours ouverte à 24 h. Le résumé conserve
+  `source_fetched_at`. Pour rejoindre des résultats ultérieurs, capturer un nouvel
+  instantané ; un rejeu ne date pas à lui seul une prévision prospective.
 - Anti-fuite : features recalculées depuis la vue à t ; test de réécriture du futur
   (issues inversées, PR en 2099, classes de pulses inversées) → estimations antérieures identiques ;
   contrôle négatif vérifié à la main (builder sans effacement du futur → test en échec).

@@ -213,10 +213,19 @@ class TestLeakage(Base):
                 m = c["commit"]["message"]
                 c["commit"]["message"] = (m.replace("SAISINE", "AVANCEMENT") if "SAISINE" in m
                                           else "SAISINE " + m)
-        out = self.shadow.run(ev, since=REPLAY_CUTOFF, as_of="2099-01-02T00:00:00Z", cutoff=REPLAY_CUTOFF)
+        ev["fetched_at"] = "2099-01-02T00:00:00Z"
+        out = self.shadow.run(ev, since=REPLAY_CUTOFF, as_of=ev["fetched_at"], cutoff=REPLAY_CUTOFF)
         later = {(e["question_id"], e["role"]): e for e in map(json.loads, out["estimates.jsonl"].splitlines())}
         for key, e in early.items():
             self.assertEqual(later[key], e, key)
+
+    def test_stale_snapshot_cannot_resolve_labels_beyond_capture(self):
+        ev = copy.deepcopy(self.events)
+        after = "2099-01-01T00:00:00Z"
+        self.assertLess(ev["fetched_at"], after)
+        with self.assertRaisesRegex(ValueError, "as_of cannot be later"):
+            self.shadow.run(ev, since=REPLAY_CUTOFF, as_of=after, cutoff=REPLAY_CUTOFF)
+        self.assertEqual(self.summary["source_fetched_at"], ev["fetched_at"])
 
 
 class TestNegativeProbes(Base):

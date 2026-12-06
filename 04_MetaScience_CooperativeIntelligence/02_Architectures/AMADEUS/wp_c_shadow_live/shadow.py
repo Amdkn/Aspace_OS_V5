@@ -666,10 +666,13 @@ class Shadow:
         """Pure function of (events, since, as_of, cutoff) -> dict of output name -> text."""
         cutoff = cutoff or self.frozen.cutoff
         since = since or cutoff
-        as_of = as_of or events["fetched_at"]
-        for v in (since, as_of, cutoff):
+        fetched_at = events["fetched_at"]
+        as_of = fetched_at if as_of is None else as_of
+        for v in (since, as_of, cutoff, fetched_at):
             if not is_iso(v):
                 raise ValueError(f"timestamps must be YYYY-MM-DDTHH:MM:SSZ, got {v!r}")
+        if as_of > fetched_at:
+            raise ValueError("as_of cannot be later than the source snapshot (fetched_at)")
         repo = events.get("repo", DEFAULT_REPO)
         world, rejections = build_world(events, self.frozen)
         estimates, index = [], {}
@@ -688,6 +691,7 @@ class Shadow:
         lo = max(since, cutoff)
         new_pulses = [p for p in world["pulses"] if lo < p["committed_at"] <= as_of]
         meta = {"repo": repo, "window_from": lo, "as_of": as_of, "since": since,
+                "source_fetched_at": fetched_at,
                 "events_sha256": sha256_json(events),
                 "events": {"pull_requests": len(world["prs"]),
                            "pulse_commits_fetched": len(events.get("pulse_commits", [])),
