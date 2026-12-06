@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 # D-N052 R5 (§D8) : le superviseur lance RÉELLEMENT le runtime — un seul
-# spawn réel, la fiber `fiber:a0:agent-zero-cortex`. Les 5 autres fibers
+# spawn réel, la fiber `fiber:a0:agent-zero-cortex`. Les autres fibers
 # restent des déclarations d'état (hors périmètre R5) : leur borrow ne
 # spawn rien, comme avant. Le runtime est résolu depuis la racine V5
 # (chemin relatif, pas d'absolu machine-spécifique durci) ; il tourne en
@@ -103,6 +103,21 @@ class CordisAutomatonDaemonSupervisor:
                 assigned_port_or_socket="inproc://cordis-a0-egm",
                 state="DORMANT_FIBER",
                 revertible_cleanup_steps=["snapshot_continual_harness", "discard_goldfish_context"],
+            ),
+            # D-N055 H-M5 (V5-DN055-RECON-01) : enregistrement effectif de
+            # la fiber Fondation 13→1 au superviseur. Le manifeste
+            # (fondation-13-1.manifest.json) porte l'adresse ; ce registre
+            # porte l'enregistrement. Déclaration d'état (périmètre R5,
+            # aucun spawn) : bail et disponibilité réels restent à prouver
+            # avant toute admission du canari intégré.
+            "fiber:a0:fondation-13-1": ManagedDaemonFiber(
+                fiber_id="fiber:a0:fondation-13-1",
+                submodule_path="01_Forkable/FKB00_Runtime/00_A0_Core/fondation-13-1",
+                native_daemon_entry="src/lib.rs (CLI: r10-receive, route-dispatch, judge-pr, execute-merge, recall-fact, hold-vision, validate-discover)",
+                language_runtime="rust",
+                assigned_port_or_socket="inproc://cordis-fondation-13-1",
+                state="DORMANT_FIBER",
+                revertible_cleanup_steps=["release_lease_record"],
             ),
             # F8 pas 8 : fibre herdr-core retiree — daemon unique natif ;
             # le module herdr-core (D-N053 F1) est intact, seul le processus hc est retire.
@@ -365,8 +380,43 @@ class CordisAutomatonDaemonSupervisor:
         }
 
 
+def prove_fondation_registration(sup: CordisAutomatonDaemonSupervisor) -> dict[str, Any]:
+    """Preuve d'enregistrement D-N055 H-M5 (V5-DN055-RECON-01) : la fiber
+    Fondation 13→1 est enregistrée au superviseur, son adresse égale
+    l'id du manifeste, son borrow est une déclaration d'état (aucun
+    spawn, périmètre R5) et son dispose la rend dormante. Échec = sortie
+    non nulle : la CI catégorie 01 exerce cette preuve à chaque passage.
+    Ne prouve ni bail réel ni disponibilité — admission canari gatée."""
+    fiber_id = "fiber:a0:fondation-13-1"
+    manifest_path = (sup.v5_root / "01_Forkable" / "FKB00_Runtime"
+                     / "00_A0_Core" / "fondation-13-1.manifest.json")
+    manifest_id = json.loads(manifest_path.read_text(encoding="utf-8"))["id"]
+    registered = fiber_id in sup.fibers
+    borrow = sup.borrow_fiber_rust_style(fiber_id, "A0-AMADEUS", ttl_sec=300)
+    conflict = sup.borrow_fiber_rust_style(fiber_id, "A0-OTHER", ttl_sec=300)
+    dispose = sup.release_and_dispose_fiber(fiber_id)
+    proof = {
+        "fiber_id": fiber_id,
+        "manifest_id": manifest_id,
+        "registered": registered,
+        "borrowed": borrow.get("borrowed") is True,
+        "spawned": "spawned" in borrow,
+        "ownership_conflict_refused": conflict.get("borrowed") is False,
+        "disposed_state": dispose.get("new_state"),
+        "spawn_scope_unchanged": SPAWNABLE_FIBER == "fiber:a0:agent-zero-cortex",
+    }
+    ok = (registered and manifest_id == fiber_id and proof["borrowed"]
+          and not proof["spawned"] and proof["ownership_conflict_refused"]
+          and proof["disposed_state"] == "DORMANT_FIBER"
+          and proof["spawn_scope_unchanged"])
+    if not ok:
+        raise SystemExit(f"FONDATION_REGISTRATION_PROOF_FAILED: {proof}")
+    return proof
+
+
 if __name__ == "__main__":
     sup = CordisAutomatonDaemonSupervisor()
+    fondation_proof = prove_fondation_registration(sup)
     borrow_res = sup.borrow_fiber_rust_style("fiber:a0:agent-zero-cortex", "A0-AMADEUS", ttl_sec=300)
     spawned = sup.status_report()["spawned_processes"].get("fiber:a0:agent-zero-cortex")
     dispose_res = sup.release_and_dispose_fiber("fiber:a0:agent-zero-cortex")
@@ -374,6 +424,7 @@ if __name__ == "__main__":
         json.dumps(
             {
                 "supervisor_report": sup.status_report(),
+                "fondation_registration": fondation_proof,
                 "sample_rust_borrow": borrow_res["borrowed"],
                 "spawned_pid": borrow_res.get("pid"),
                 "spawned_alive_at_borrow": bool(spawned and spawned["alive"]),
