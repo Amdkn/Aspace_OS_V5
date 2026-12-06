@@ -15,6 +15,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Barrier
 import unittest
+from unittest.mock import patch
 
 KEY = "V5-CROSSOS-CANARY-01:synthetic:v1"
 PLAN = {
@@ -55,9 +56,11 @@ def run(db, *, available=True, interrupt=False):
     })
     wanted = digest(body)
     claim = db.execute("SELECT ack FROM claims WHERE id=?", (KEY,)).fetchone()
-    if not available:
-        return "BLOCKED_DEPENDENCY"
     if claim is None:
+        # Availability is a precondition for new effects, not for reading
+        # an existing artifact or reconciling its local receipt.
+        if not available:
+            return "BLOCKED_DEPENDENCY"
         with db:
             inserted = db.execute("INSERT OR IGNORE INTO claims VALUES (?,NULL)", (KEY,))
         if inserted.rowcount != 1:
@@ -78,7 +81,16 @@ def run(db, *, available=True, interrupt=False):
         return "REJECTED_INCOHERENT_ARTIFACT"
     if verdict != "VERIFIED_NO_WRITE":
         with db:
-            db.execute("UPDATE claims SET ack=? WHERE id=? AND ack IS NULL", (wanted, KEY))
+            updated = db.execute("UPDATE claims SET ack=? WHERE id=? AND ack IS NULL", (wanted, KEY))
+            if updated.rowcount != 1:
+                # A concurrent writer may have acknowledged after our initial read.
+                # Reconcile the winner's durable value, not our attempted write.
+                current = db.execute("SELECT ack FROM claims WHERE id=?", (KEY,)).fetchone()
+                if current is None or current[0] is None:
+                    return "IN_FLIGHT_OR_UNCERTAIN"
+                if current[0] != wanted:
+                    return "REJECTED_INCOHERENT_RECEIPT"
+                return "VERIFIED_NO_WRITE"
     return verdict
 
 class Contract(unittest.TestCase):
@@ -118,6 +130,31 @@ class Contract(unittest.TestCase):
             self.assertEqual(run(db), "REJECTED_INCOHERENT_RECEIPT")
             self.assertEqual(db.total_changes, before)
             self.assertEqual(self.count(db), 1)
+
+    def test_dependency_outage_does_not_hide_verified_effect(self):
+        with self.open() as db:
+            self.assertEqual(run(db), "VERIFIED")
+        with self.open() as db:
+            self.assertEqual(run(db, available=False), "VERIFIED_NO_WRITE")
+            self.assertEqual(db.total_changes, 0)
+            self.assertEqual(self.count(db), 1)
+
+    def test_can_recover_durable_effect_while_dependency_is_unavailable(self):
+        with self.open() as db:
+            self.assertEqual(run(db, interrupt=True), "INTERRUPTED_BEFORE_ACK")
+        with self.open() as db:
+            self.assertEqual(run(db, available=False), "RECOVERED_ACK")
+            self.assertEqual(db.total_changes, 1)
+            self.assertEqual(self.count(db), 1)
+
+    def test_dependency_outage_does_not_change_uncertain_effect_into_fresh_work(self):
+        with self.open() as db:
+            with db:
+                db.execute("INSERT INTO claims VALUES (?,NULL)", (KEY,))
+            before = db.total_changes
+            self.assertEqual(run(db, available=False), "IN_FLIGHT_OR_UNCERTAIN")
+            self.assertEqual(db.total_changes, before)
+            self.assertEqual(self.count(db), 0)
 
     def test_duplicate(self):
         with self.open() as db:
@@ -166,6 +203,33 @@ class Contract(unittest.TestCase):
             self.assertEqual(run(db), "REJECTED_INCOHERENT_ARTIFACT")
             self.assertEqual(db.total_changes, before)
             self.assertEqual(self.count(db), 1)
+
+    def test_concurrent_acknowledgement_is_read_back_not_assumed(self):
+        for same in (False, True):
+            with self.subTest(same=same), self.open() as initial:
+                with initial:
+                    initial.execute("DELETE FROM claims")
+                    initial.execute("DELETE FROM artifacts")
+                self.assertEqual(run(initial, interrupt=True), "INTERRUPTED_BEFORE_ACK")
+                original = observe(initial, KEY)
+                ack = digest(original) if same else digest("different receipt")
+
+                read_original = observe
+
+                def interleave(db, key):
+                    result = read_original(db, key)
+                    with self.open() as winner:
+                        with winner:
+                            winner.execute("UPDATE claims SET ack=? WHERE id=?", (ack, KEY))
+                    return result
+
+                with self.open() as loser, patch(run.__module__ + ".observe", side_effect=interleave):
+                    self.assertEqual(run(loser), "VERIFIED_NO_WRITE" if same
+                                     else "REJECTED_INCOHERENT_RECEIPT")
+                    self.assertEqual(loser.total_changes, 0)
+                with self.open() as verified:
+                    self.assertEqual(verified.execute("SELECT ack FROM claims").fetchone()[0], ack)
+                    self.assertEqual(self.count(verified), 1)
 
     def test_interrupted_before_ack(self):
         with self.open() as db:
