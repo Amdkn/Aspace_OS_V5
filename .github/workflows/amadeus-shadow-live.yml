@@ -1,0 +1,56 @@
+name: "AMADEUS WP-C — shadow live (observation only)"
+
+# Observation-only shadow: reads PRs and pulse commits through the GitHub REST
+# API (GET only), emits DecisionEstimates and uploads them as an ARTIFACT.
+# It never commits, pushes, comments, labels, merges or dispatches anything.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: amadeus-shadow-live
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    name: "Shadow estimates on the last 7 days of Factory events"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy (only dependency)
+        run: python -m pip install --disable-pip-version-check numpy==2.5.3
+
+      - name: Run shadow (GET-only, 0 dispatch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        working-directory: 04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/wp_c_shadow_live
+        run: |
+          SINCE="$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          python shadow.py --since "$SINCE" --out "$RUNNER_TEMP/amadeus-shadow" --cache-dir "$RUNNER_TEMP/nano-cache"
+          cat "$RUNNER_TEMP/amadeus-shadow/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload shadow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: amadeus-shadow-live-${{ github.run_id }}
+          path: ${{ runner.temp }}/amadeus-shadow
+          retention-days: 30
+          if-no-files-found: error
