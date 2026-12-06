@@ -1,0 +1,216 @@
+{
+ "categorical": {
+  "branch_prefix": [
+   "a0",
+   "dependabot",
+   "docs",
+   "feat",
+   "other",
+   "ryan"
+  ],
+  "current_class": [
+   "advance",
+   "saisine"
+  ],
+  "weekday": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ]
+ },
+ "context_columns": [
+  "author_is_bot",
+  "base_is_master",
+  "median_ttm_last10_min",
+  "merges_last_24h",
+  "minutes_since_last_advance",
+  "minutes_since_last_merge",
+  "minutes_since_prev_labelled",
+  "open_prs",
+  "other_pulses_last_6h",
+  "prior_prs",
+  "streak_len",
+  "hour_utc_sin",
+  "hour_utc_cos",
+  "branch_prefix=a0",
+  "branch_prefix=dependabot",
+  "branch_prefix=docs",
+  "branch_prefix=feat",
+  "branch_prefix=other",
+  "branch_prefix=ryan",
+  "current_class=advance",
+  "current_class=saisine",
+  "weekday=0",
+  "weekday=1",
+  "weekday=2",
+  "weekday=3",
+  "weekday=4",
+  "weekday=5"
+ ],
+ "cyclic": {
+  "hour_utc": 24.0
+ },
+ "families": [
+  "pr_outcome_24h",
+  "pr_merge_latency",
+  "pulse_next"
+ ],
+ "fitted_on": {
+  "n": 448,
+  "question_ids_sha256": "970760643af2f4bef6a2fd5b16b5d598176d51fc76fd5a217e26e027a75ee2fb",
+  "source_manifest_sha256": {
+   "pr_merge_latency": "2b07149fb2dfe93fc483e809d126ef268068db5d2a38d42c8b972447ddfe29c0",
+   "pr_outcome_24h": "1a51371789fe160d4ead635dfe593213a311b9b21fa6f847eafd43f86916e498",
+   "pulse_next": "9850422932c7f70123177d36a42f40e75362883869c1cf76fce6b0908e7394fb"
+  },
+  "split": "train"
+ },
+ "max_options": 4,
+ "normalization": {
+  "pr_merge_latency": {
+   "author_is_bot": {
+    "mean": 0.042655211111,
+    "std": 0.166573924379
+   },
+   "base_is_master": {
+    "mean": 0.682483377782,
+    "std": 0.085310422223
+   },
+   "median_ttm_last10_min": {
+    "mean": 2.867942875817,
+    "std": 1.252460149123
+   },
+   "merges_last_24h": {
+    "mean": 1.960090075401,
+    "std": 1.027337006444
+   },
+   "minutes_since_last_merge": {
+    "mean": 4.476779168794,
+    "std": 2.274663904406
+   },
+   "open_prs": {
+    "mean": 0.660371349338,
+    "std": 0.464742241593
+   },
+   "prior_prs": {
+    "mean": 3.220655180808,
+    "std": 0.898584870793
+   }
+  },
+  "pr_outcome_24h": {
+   "author_is_bot": {
+    "mean": 0.042655211111,
+    "std": 0.166573924379
+   },
+   "base_is_master": {
+    "mean": 0.682483377782,
+    "std": 0.085310422223
+   },
+   "median_ttm_last10_min": {
+    "mean": 2.867942875817,
+    "std": 1.252460149123
+   },
+   "merges_last_24h": {
+    "mean": 1.960090075401,
+    "std": 1.027337006444
+   },
+   "minutes_since_last_merge": {
+    "mean": 4.476779168794,
+    "std": 2.274663904406
+   },
+   "open_prs": {
+    "mean": 0.660371349338,
+    "std": 0.464742241593
+   },
+   "prior_prs": {
+    "mean": 3.220655180808,
+    "std": 0.898584870793
+   }
+  },
+  "pulse_next": {
+   "median_ttm_last10_min": {
+    "mean": 2.73022195687,
+    "std": 0.298145663465
+   },
+   "merges_last_24h": {
+    "mean": 1.907418744023,
+    "std": 0.553312337104
+   },
+   "minutes_since_last_advance": {
+    "mean": 5.312271224929,
+    "std": 1.975641467993
+   },
+   "minutes_since_last_merge": {
+    "mean": 5.64400744085,
+    "std": 1.116061728755
+   },
+   "minutes_since_prev_labelled": {
+    "mean": 2.067632609246,
+    "std": 0.812587852703
+   },
+   "open_prs": {
+    "mean": 1.100585496675,
+    "std": 0.048284098747
+   },
+   "other_pulses_last_6h": {
+    "mean": 0.26133209226,
+    "std": 0.453791284292
+   },
+   "prior_prs": {
+    "mean": 4.26791112519,
+    "std": 0.051783875094
+   },
+   "streak_len": {
+    "mean": 2.988385355176,
+    "std": 1.058208562444
+   }
+  }
+ },
+ "numeric": [
+  "author_is_bot",
+  "base_is_master",
+  "median_ttm_last10_min",
+  "merges_last_24h",
+  "minutes_since_last_advance",
+  "minutes_since_last_merge",
+  "minutes_since_prev_labelled",
+  "open_prs",
+  "other_pulses_last_6h",
+  "prior_prs",
+  "streak_len"
+ ],
+ "numeric_transform": "signed log1p then z-score with per-family TRAIN mean/std",
+ "option_vocab": [
+  "pr_outcome_24h:merged",
+  "pr_outcome_24h:closed_unmerged",
+  "pr_outcome_24h:still_open",
+  "pr_merge_latency:lt_15m",
+  "pr_merge_latency:15m_1h",
+  "pr_merge_latency:1h_24h",
+  "pr_merge_latency:ge_24h_or_unmerged",
+  "pulse_next:advance",
+  "pulse_next:saisine"
+ ],
+ "options": {
+  "pr_merge_latency": [
+   "lt_15m",
+   "15m_1h",
+   "1h_24h",
+   "ge_24h_or_unmerged"
+  ],
+  "pr_outcome_24h": [
+   "merged",
+   "closed_unmerged",
+   "still_open"
+  ],
+  "pulse_next": [
+   "advance",
+   "saisine"
+  ]
+ },
+ "token_dim": 39,
+ "version": "amadeus.wp_a2.feature_spec.v1"
+}
