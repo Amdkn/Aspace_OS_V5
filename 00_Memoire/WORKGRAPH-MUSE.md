@@ -1,10 +1,11 @@
 # Workgraph V5 — instantané d'état courant
 
 > Pulse événementiel (D2/D3 ADR-005, ratifiées 2026-12-05) : ce fichier est un instantané d'état courant, réécrit à chaque changement d'état. L'historique des passages vit dans le Sheet Workgraph et dans l'historique Git de ce fichier.
-> Instantané du 2026-12-06 01:05 EST (contrôle 01:12:41 EST, sanctuaire 00h00–05h00 : consignation sans message, avancement et observations au digest du matin).
+> Instantané du 2026-12-06 01:25 EST (contrôle 01:26:24 EST, sanctuaire 00h00–05h00 : consignation sans message, avancement et observations au digest du matin).
 
 ## Dernier changement d'état
 
+- **2026-12-06 01:25 EST — événement de branche `fix/v5-r4-run-window-and-receipt`** : nouveau commit `c503b3f` le 2026-12-06 à 01:22:49 EST (après le dernier contrôle 01:21:20 EST) « fix(r4): schedule night race away from the top of the hour », parent `d2347fa`, 1 fichier `.github/workflows/aspace-r4-night-race.yml` +1/−1, ahead 4 / behind 87 avant cet instantané (88 après), aucune PR, 0 check-run. Consigné en sanctuaire ; entrera dans le digest du matin.
 - **2026-12-06 01:05 EST — rattrapage baseline : 4 événements de branche du 2026-12-05 consignés** (non consignés par les passages du jour ni de la nuit ; vérifiés à l'API sur les 127 branches, têtes postérieures à la fusion PR #76 comparées à l'état) :
   - `fix/v5-git-pulse-local-evidence` : tête `03b36c1` le 2026-12-05 à 14:24:22 EST « feat(v5): collect read-only pulse evidence from an exact local Git window », 2 commits ahead (`053edad` partagé avec `fix/v5-git-pulse-object-dedup`), behind 95, 4 fichiers `02_Factory` (`collect_v5_git_pulse.py` +85 nouveau, `classify_v5_git_pulse.py` +24/−14, tests +21/+56), aucune PR, 0 check-run.
   - `research/wp01-g1-causal-history-control` : tête `8769dae` le 2026-12-05 à 08:24:51 EST « research(wp01): quantify break-even cost of noisy historical evidence », ahead 26 / behind 536, 36 fichiers `wp01_toy_world`, aucune PR, 0 check-run.
@@ -16,11 +17,11 @@
 
 ## Programme
 
-- Tête programme : `abbad35` (merge PR #89) — CI re-vérifiée à l'API à 01:12:41 EST : 9 check-runs, 8 completed/success + Verify Category 02_Holons_578_QualityControl toujours in_progress avec conclusion success et completed_at 05:21:50Z, aucune failure. Tête miroir `e2575f5` : 2/2 check-runs completed/success (Elephant-Goldfish EGM + Analyze actions). Tête programme précédente `998d33a` (merge PR #88) : CI 10/10 success.
-- Tête master avant cet instantané : `e2575f5` (2026-12-06T05:30:12Z, parent `ac990c3`, miroir Pulse 00:25, ne touche que `00_Memoire/WORKGRAPH-MUSE.md`). La santé CI se juge sur la dernière tête porteuse de code (`abbad35`, `HANDOFF.md`) ; une tête miroir seule n'a pas de CI code (D1 paths-ignore).
+- Tête programme : `abbad35` (merge PR #89) — CI re-vérifiée à l'API à 01:26:24 EST : 9 check-runs, 8 completed/success + Verify Category 02_Holons_578_QualityControl toujours in_progress avec conclusion success et completed_at 05:21:50Z, aucune failure. Tête miroir `3928802` : 1/1 check-run completed/success (Analyze actions). Tête programme précédente `998d33a` (merge PR #88) : CI 10/10 success.
+- Tête master avant cet instantané : `3928802` (2026-12-06T06:12:46Z, parent `e2575f5`, miroir Pulse 01:05, ne touche que `00_Memoire/WORKGRAPH-MUSE.md`). La santé CI se juge sur la dernière tête porteuse de code (`abbad35`, `HANDOFF.md`) ; une tête miroir seule n'a pas de CI code (D1 paths-ignore).
 - Registre Nardole : 947 lignes, mtime 2026-11-13T13:32:48Z (journal 947, CORRECTION H-M5), inchangé. Pistes registre : F8 CLOSE (journal 920) ; D-N053 F1 CLOSE (928), F2 CLOSE (930) ; D-N055 COMPLET (946/947) ; D-N054 SC-2 mergé (825/826, correction 827).
 - Business-Marketplace : main `1b48e37` inchangée, 0 PR ouverte.
-- Vérificateur L00 : vivant — Run #1348 le 2026-12-06 00:17 EST en tête de `L00-ETAT.md` (âge 55 min au contrôle). Correction : l'alerte « L00 silencieux » de l'instantané 00:25 venait d'une lecture en queue de fichier (ligne 2104) ; aucun dead-man franchi.
+- Vérificateur L00 : vivant — Run #1349 le 2026-12-06 01:17 EST en tête de `L00-ETAT.md` (âge 9 min au contrôle) ; aucun dead-man franchi.
 
 ## PR ouvertes V5 (2)
 
@@ -32,8 +33,8 @@
 ## Branches pistes
 
 - `docs/v5-handoff-h0` : `f157953`, fusionnée via PR #89 le 2026-12-06 à 00:21:41 EST (branche encore présente).
-- `fix/v5-r4-run-window-and-receipt` : `d2347fa` (2026-12-05 19:22:21 EST), ahead 3 / behind 86 avant cet instantané (87 après), aucune PR, 0 check-run au contrôle — ouvrir et juger la PR.
-- `research/amadeus-mission-foundation` : `6925d91`, ahead 2 / behind 536 avant cet instantané (537 après), toujours non promue — promotion par lots en attente du choix AMADEUS.
+- `fix/v5-r4-run-window-and-receipt` : `c503b3f` (2026-12-06 01:22:49 EST, « fix(r4): schedule night race away from the top of the hour », parent `d2347fa`, 1 fichier workflow +1/−1), ahead 4 / behind 87 avant cet instantané (88 après), aucune PR, 0 check-run au contrôle — ouvrir et juger la PR.
+- `research/amadeus-mission-foundation` : `6925d91`, ahead 2 / behind 537 avant cet instantané (538 après), toujours non promue — promotion par lots en attente du choix AMADEUS.
 - `fix/v5-edge-skip-muse-journal-only` : `f3ff945`, aucune PR — ouvrir et juger la PR.
 - `fix/v5-git-pulse-local-evidence` : `03b36c1` (2026-12-05 14:24:22 EST), ahead 2 / behind 95, aucune PR, 0 check-run — ouvrir et juger la PR.
 - `fix/v5-muse-journal-append-preflight` : `45b6f50` (2026-12-05 21:23 EST), aucune PR.
@@ -80,4 +81,4 @@ Choix AMADEUS du Capitaine sur l'audit des branches (lots WP01 G1 consignés), p
 
 - Échecs consécutifs Sheet : 0. Échecs consécutifs miroir : 0.
 - Dernier digest : aucun sous le régime événementiel (premier digest au passage dès 08:00 EST le 2026-12-06 si les conditions D2 sont réunies).
-- Min sans avancement programme au contrôle : 51 (depuis 00:21:41 EST le 2026-12-06).
+- Min sans avancement programme au contrôle : 65 (depuis 00:21:41 EST le 2026-12-06).
