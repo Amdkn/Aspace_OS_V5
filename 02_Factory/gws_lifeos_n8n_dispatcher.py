@@ -170,7 +170,7 @@ class N8nFiveFamiliesEngine:
             "family": "5_Community_Node",
             "github_app": "Aspace-Factory-App",
             "scion_mode": "sparse-checkout + GraphQL createCommitOnBranch",
-            "freecompute_guard": "atomic-codespace-stop-on-exit",
+            "freecompute_guard": "report_only_no_codespace_actions",
         }
 
     def run(self) -> dict:
@@ -200,6 +200,8 @@ def main() -> None:
         "Use ipbd-cycle-preview for an offline full 12WY cycle from explicit JSON "
         "on stdin. This mode renders to stdout and never dispatches or persists."
     ))
+    parser.add_argument("--stdout-only", action="store_true",
+                        help="Emit the readiness report without writing local state.")
     args = parser.parse_args()
 
     # Parse and render this read-only action before constructing the GWS engine.
@@ -222,9 +224,11 @@ def main() -> None:
         action=args.action,
     )
     report = engine.run()
-    out_path = ROOT / "00_Memoire" / "gws_n8n_last_dispatch.json"
-    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    rendered = json.dumps(report, indent=2, ensure_ascii=False)
+    if not args.stdout_only:
+        out_path = ROOT / "00_Memoire" / "gws_n8n_last_dispatch.json"
+        out_path.write_text(rendered, encoding="utf-8")
+    print(rendered)
 
 
 if __name__ == "__main__":
