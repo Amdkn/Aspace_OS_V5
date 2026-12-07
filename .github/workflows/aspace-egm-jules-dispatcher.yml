@@ -33,3 +33,11 @@ jobs:
           python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --self-test
           python3 01_Forkable/FKB00_Runtime/00_A0_Core/a0_holon_swarm_runtime.py
           python3 02_Factory/01_Kernel_Gates/daemon_supervisor_cordis.py --self-test
+
+      - name: Record EGM self-test scope
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### EGM / RigInfinity smoke checks passed
+          - Gateway, lease sample and supervisor checks ran in this job.
+          - This green run is not a receipt for an external Goldfish/Jules dispatch or a delivered mission.
+          EOF
