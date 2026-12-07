@@ -1,0 +1,15 @@
+{
+  "baseline_predictions_unchanged": 18,
+  "dispatches": 0,
+  "github_writes": 0,
+  "npz_sha256": "505c590b9b21b23e628b5afdecc437909e118723852a3445bd4fd44fc08e76e1",
+  "reference_code": "e5ae2604d107d77e05826c974651688f49551f95",
+  "reference_digest": "b0ad0b998a399409013c7a43d3f6718d18b3cb66bc9daaf37ecf6bc39024045c",
+  "rejection": "zipfile.BadZipFile",
+  "retrained": false,
+  "schema": "amadeus.wp_c.frozen_cache.replay.v1",
+  "source_artifact_sha256": "0da14e41e1f62f2345fad5aef3b2b452d2b5161758c0eafcd2b48bb5d0df299b",
+  "source_run": 47720851100,
+  "truncated_archive_rejected": true,
+  "verified_predictions": 36
+}
