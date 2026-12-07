@@ -54,5 +54,13 @@
     "firstLink": { "endpoint": "127.0.0.1:31415", "model": "freellmapi/auto" },
     "note": "Chaîne versionnée (D-N049, D7). Re-test 15 min : si le maillon courant échoue, bascule au maillon suivant et consigne la bascule dans le reçu. Les points de terminaison et identifiants restent machine-locaux — jamais lus, jamais versionnés.",
     "retestMinutes": 15
+  },
+  "modelTiers": {
+    "note": "ADR-006 : Harnais > Modèle. Routage par palier ; escalade au palier supérieur seulement si le palier courant échoue, refuse, boucle ou régresse. Données ultra-privées (e-mails, prospects, secrets) : paliers locaux uniquement. Aucun point de terminaison ni identifiant versionné.",
+    "micro": { "size": "2B-4B", "where": "local", "use": ["classification", "résumé court", "routage", "micro-tâches"] },
+    "daily": { "size": "12B-37B", "where": "local (Amd-PC) ou VPS GPU transitoire", "use": ["dev", "architecture", "agents quotidiens"] },
+    "frontier": { "size": "frontière", "where": "API ou poids ouverts", "use": ["raisonnement complexe", "escalade", "fallback"] },
+    "escalateOn": ["refus", "boucle", "tests rouges après modification", "quota épuisé", "timeout"],
+    "judge": "AMADEUS note les sorties de tout fournisseur ; aucun fournisseur ne se note lui-même."
   }
 }
