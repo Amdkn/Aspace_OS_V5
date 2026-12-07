@@ -49,5 +49,15 @@ class CadenceTest(unittest.TestCase):
             C.delegation_gap(0, 0, 0)
 
 
+
+    def test_rejects_invalid_allocation(self):
+        for values in ((-1, 3, 8), (float("nan"), 3, 5), (float("inf"), 3, 5),
+                       (True, 3, 5), ("2", 3, 5), (1e308, 1e308, 0), (10**1000, 3, 5)):
+            with self.subTest(kind=type(values[0]).__name__):
+                with self.assertRaises(ValueError):
+                    C.delegation_gap(*values)
+        self.assertEqual(C.delegation_gap(0, 3, 7)["shares"]["tech_os"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -23,6 +23,7 @@ Stdlib only, deterministic.  CLI:
 import argparse
 import datetime as dt
 import json
+import math
 
 CYCLE_START = dt.date(2026, 10, 12)  # 12WY Curie, S01 Monday
 CYCLE_WEEKS = 12
@@ -76,11 +77,21 @@ def day_plan(day):
 def delegation_gap(tech_os, life_os, areas_os):
     """Deviation of an allocation (any unit: hours, tasks) from 20/30/50.
 
-    Returns shares and signed gaps in percentage points; raises on a zero total.
+    Returns shares and signed gaps in percentage points for a finite,
+    non-negative allocation with a positive finite total.
     """
-    total = tech_os + life_os + areas_os
-    if total <= 0:
-        raise ValueError("allocation total must be > 0")
+    values = (tech_os, life_os, areas_os)
+    try:
+        valid = all(type(value) in (int, float) and value >= 0 and math.isfinite(value)
+                    for value in values)
+        total = sum(values) if valid else 0
+        finite_total = math.isfinite(total)
+    except OverflowError:
+        raise ValueError("allocation must be finite") from None
+    if not valid:
+        raise ValueError("allocation entries must be finite non-negative numbers")
+    if total <= 0 or not finite_total:
+        raise ValueError("allocation total must be positive and finite")
     shares = {"tech_os": tech_os / total, "life_os": life_os / total, "areas_os": areas_os / total}
     gaps = {k: round((shares[k] - DELEGATION[k]) * 100, 1) for k in DELEGATION}
     return {"shares": {k: round(v, 4) for k, v in shares.items()}, "gap_points": gaps,
