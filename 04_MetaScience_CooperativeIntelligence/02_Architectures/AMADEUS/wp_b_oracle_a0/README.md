@@ -155,3 +155,5 @@ Une séance = un enregistrement : le champ « Semaine » du formulaire reçoit l
 ```
 python3 cadence.py --date 2026-12-07 --weeks 2
 ```
+
+`cadence.py` utilise la date civile du calendrier `America/New_York` par défaut. Pour un rejeu ou une saisie tardive, passer la date locale de la séance via `--date`; si la base de fuseaux manque, `--date` est requis. Cela ne change pas la règle `--as-of` de l’importeur.

@@ -16,14 +16,17 @@ A session's answers go into the Oracle form with the session DATE in the
 sessions per week are distinct records.
 
 Stdlib only, deterministic.  CLI:
-  python3 cadence.py                    # plan for today (UTC date)
+  python3 cadence.py                    # plan for today in America/New_York
   python3 cadence.py --date 2026-12-08  # plan for a given date
   python3 cadence.py --weeks 2          # next 14 days from --date/today
 """
 import argparse
 import datetime as dt
 import json
+import math
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+CALENDAR_ZONE = "America/New_York"
 CYCLE_START = dt.date(2026, 10, 12)  # 12WY Curie, S01 Monday
 CYCLE_WEEKS = 12
 WEEK_A_DAYS = (0, 2, 4)  # Mon, Wed, Fri
@@ -76,23 +79,46 @@ def day_plan(day):
 def delegation_gap(tech_os, life_os, areas_os):
     """Deviation of an allocation (any unit: hours, tasks) from 20/30/50.
 
-    Returns shares and signed gaps in percentage points; raises on a zero total.
+    Returns shares and signed gaps in percentage points for a finite,
+    non-negative allocation with a positive finite total.
     """
-    total = tech_os + life_os + areas_os
-    if total <= 0:
-        raise ValueError("allocation total must be > 0")
+    values = (tech_os, life_os, areas_os)
+    try:
+        valid = all(type(value) in (int, float) and value >= 0 and math.isfinite(value)
+                    for value in values)
+        total = sum(values) if valid else 0
+        finite_total = math.isfinite(total)
+    except OverflowError:
+        raise ValueError("allocation must be finite") from None
+    if not valid:
+        raise ValueError("allocation entries must be finite non-negative numbers")
+    if total <= 0 or not finite_total:
+        raise ValueError("allocation total must be positive and finite")
     shares = {"tech_os": tech_os / total, "life_os": life_os / total, "areas_os": areas_os / total}
     gaps = {k: round((shares[k] - DELEGATION[k]) * 100, 1) for k in DELEGATION}
     return {"shares": {k: round(v, 4) for k, v in shares.items()}, "gap_points": gaps,
             "max_abs_gap": max(abs(g) for g in gaps.values())}
 
 
+def calendar_day(now=None):
+    """Civil date in the Oracle calendar, not the machine's UTC date."""
+    instante = dt.datetime.now(dt.timezone.utc) if now is None else now
+    if instante.utcoffset() is None:
+        raise ValueError("calendar timestamps must include a time zone")
+    return instante.astimezone(ZoneInfo(CALENDAR_ZONE)).date()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--date", help="YYYY-MM-DD (default: today UTC)")
+    ap.add_argument("--date", help="YYYY-MM-DD (default: today in America/New_York)")
     ap.add_argument("--weeks", type=int, default=0, help="also list the next N weeks")
     args = ap.parse_args()
-    start = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(dt.timezone.utc).date()
+    try:
+        start = dt.date.fromisoformat(args.date) if args.date is not None else calendar_day()
+    except ZoneInfoNotFoundError:
+        ap.error("America/New_York time zone data not found; pass --date YYYY-MM-DD")
+    except ValueError as exc:
+        ap.error(str(exc))
     days = 7 * args.weeks if args.weeks > 0 else 1
     for i in range(days):
         print(json.dumps(day_plan(start + dt.timedelta(days=i)), ensure_ascii=False))

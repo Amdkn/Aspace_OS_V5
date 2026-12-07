@@ -1,8 +1,13 @@
 """WP-B cadence tests (unittest, offline)."""
 import datetime as dt
+import contextlib
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from zoneinfo import ZoneInfoNotFoundError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cadence as C  # noqa: E402
@@ -47,6 +52,46 @@ class CadenceTest(unittest.TestCase):
         self.assertEqual(off["gap_points"], {"tech_os": 30.0, "life_os": 0.0, "areas_os": -30.0})
         with self.assertRaises(ValueError):
             C.delegation_gap(0, 0, 0)
+
+
+
+    def test_rejects_invalid_allocation(self):
+        for values in ((-1, 3, 8), (float("nan"), 3, 5), (float("inf"), 3, 5),
+                       (True, 3, 5), ("2", 3, 5), (1e308, 1e308, 0), (10**1000, 3, 5)):
+            with self.subTest(kind=type(values[0]).__name__):
+                with self.assertRaises(ValueError):
+                    C.delegation_gap(*values)
+        self.assertEqual(C.delegation_gap(0, 3, 7)["shares"]["tech_os"], 0)
+
+
+
+    def test_oracle_date_uses_calendar_zone(self):
+        for value, expected, sprint in (
+            ("2026-12-08T00:30:00+00:00", "2026-12-07", True),
+            ("2026-12-20T00:30:00+00:00", "2026-12-19", True),
+            ("2026-12-13T22:00:00+00:00", "2026-12-13", False),
+            ("2027-07-02T00:15:00+00:00", "2027-07-01", None),
+        ):
+            with self.subTest(value=value):
+                day = C.calendar_day(dt.datetime.fromisoformat(value))
+                self.assertEqual(day, D(expected))
+                if sprint is not None:
+                    self.assertEqual(C.is_sprint_day(day), sprint)
+
+    def test_cli_requires_explicit_date_without_zone_data(self):
+        with patch.object(C, "ZoneInfo", side_effect=ZoneInfoNotFoundError), \
+                patch.object(sys, "argv", ["cadence.py", "--date", "2026-12-07"]):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                C.main()
+            self.assertIn("oracle_sprint", json.loads(out.getvalue())["roles"])
+        with patch.object(C, "ZoneInfo", side_effect=ZoneInfoNotFoundError), \
+                patch.object(sys, "argv", ["cadence.py"]):
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as cm:
+                C.main()
+            self.assertEqual(cm.exception.code, 2)
+            self.assertIn("pass --date YYYY-MM-DD", err.getvalue())
 
 
 if __name__ == "__main__":
