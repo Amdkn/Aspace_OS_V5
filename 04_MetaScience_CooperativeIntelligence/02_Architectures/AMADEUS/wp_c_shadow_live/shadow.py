@@ -38,6 +38,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -252,20 +254,38 @@ class Challenger:
         if not path.is_file():
             return None
         try:
-            with np.load(path, allow_pickle=False) as z:
+            with path.open("rb") as stream, np.load(stream, allow_pickle=False) as z:
                 model = N.NanoDecision(np.random.default_rng(c["seed"]), spec["token_dim"],
                                        len(A.FAMILIES), c["profile"])
-                for k in model.p:
-                    model.p[k] = z[k].astype(np.float32)
+                if set(z.files) != {"__sha256__", *model.p}:
+                    return None
+                for k, target in model.p.items():
+                    array = z[k]
+                    if array.shape != target.shape or array.dtype != target.dtype:
+                        return None
+                    if not np.isfinite(array).all():
+                        return None
+                    model.p[k] = array
                 recorded = str(z["__sha256__"])
-        except (OSError, KeyError, ValueError):
+        except (OSError, EOFError, KeyError, TypeError, ValueError, zipfile.BadZipFile):
             return None
         return model if model.weights_sha256() == recorded else None
 
     def _save(self, cache_dir, spec, c, model):
         path = self._cache_path(cache_dir, spec, c)
         path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(path, __sha256__=np.array(model.weights_sha256()), **model.p)
+        temp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".",
+                                             suffix=".tmp", delete=False) as stream:
+                temp = Path(stream.name)
+                np.savez(stream, __sha256__=np.array(model.weights_sha256()), **model.p)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temp, path)
+        finally:
+            if temp is not None:
+                temp.unlink(missing_ok=True)
 
     def predict(self, query):
         f = query["family"]
@@ -568,7 +588,10 @@ def summarise(frozen, champ, chall, estimates, labels, meta, probes, rejections)
             "github_writes": 0, "promotion": "none (G2 gates + WP-B labels + A0 order required)",
             **meta, "frozen": frozen.provenance,
             "challenger_weights": {"sha256": chall.weights_sha256,
-                                   "matches_wp_a2": chall.matches_wp_a2},
+                                   "matches_wp_a2": chall.matches_wp_a2,
+                                    "expected_sha256": frozen.challenger["weights_sha256"],
+                                    "comparison_status": ("reference_match" if chall.matches_wp_a2
+                                                          else "weights_mismatch")},
             "families": fams, "negative_probes": probes,
             "rejections": {c: sum(1 for r in rejections if r["code"] == c) for c in REJECTION_CODES}}
 
@@ -600,19 +623,24 @@ def markdown(summary):
         "| Famille | Rôle | Modèle | n | résolus | en attente | Acc. | Brier | Couverture | Risque sél. | Coût |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
+    comparable = s["challenger_weights"]["matches_wp_a2"]
+    if not comparable:
+        lines[6:6] = ["- **Comparaison suspendue** : empreinte du challenger différente de WP-A2. "
+                      "Seules les estimations du champion sont publiées."]
     for f, fam in s["families"].items():
-        for role in ("champion", "challenger"):
+        for role in (("champion", "challenger") if comparable else ("champion",)):
             m = fam["metrics"][role]
             model = fam["champion"]["model"] if role == "champion" else "nano 2x32 s17"
             lines.append(f"| `{f}` | {role} | {model} | {m['n_estimates']} | {m['n_resolved']} | "
                          f"{m['n_pending']} | {fmt(m['accuracy'], 3)} | {fmt(m['brier'])} | "
                          f"{fmt(m['coverage'], 3)} | {fmt(m['selective_risk'], 3)} | {fmt(m['mean_cost'], 3)} |")
-    lines += ["", "| Famille | Questions | Accord candidat | Accord route | Brier challenger V/N/D |",
-              "|---|---|---|---|---|"]
-    for f, fam in s["families"].items():
-        a, w = fam["agreement"], fam["challenger_vs_champion_brier"]
-        lines.append(f"| `{f}` | {a['n_questions']} | {fmt(a['candidate_agreement'], 3)} | "
-                     f"{fmt(a['route_agreement'], 3)} | {w['wins']}/{w['ties']}/{w['losses']} |")
+    if comparable:
+        lines += ["", "| Famille | Questions | Accord candidat | Accord route | Brier challenger V/N/D |",
+                  "|---|---|---|---|---|"]
+        for f, fam in s["families"].items():
+            a, w = fam["agreement"], fam["challenger_vs_champion_brier"]
+            lines.append(f"| `{f}` | {a['n_questions']} | {fmt(a['candidate_agreement'], 3)} | "
+                         f"{fmt(a['route_agreement'], 3)} | {w['wins']}/{w['ties']}/{w['losses']} |")
     lines += ["", "Sondes négatives (code de rejet attendu, aucune estimation) : "
               + ", ".join(f"`{k}` → `{v['code']}`" for k, v in s["negative_probes"].items()),
               "", "Rejets d'événements réels : "
@@ -666,13 +694,19 @@ class Shadow:
         """Pure function of (events, since, as_of, cutoff) -> dict of output name -> text."""
         cutoff = cutoff or self.frozen.cutoff
         since = since or cutoff
-        as_of = as_of or events["fetched_at"]
-        for v in (since, as_of, cutoff):
+        fetched_at = events["fetched_at"]
+        as_of = fetched_at if as_of is None else as_of
+        for v in (since, as_of, cutoff, fetched_at):
             if not is_iso(v):
                 raise ValueError(f"timestamps must be YYYY-MM-DDTHH:MM:SSZ, got {v!r}")
+        if as_of > fetched_at:
+            raise ValueError("as_of cannot be later than the source snapshot (fetched_at)")
         repo = events.get("repo", DEFAULT_REPO)
         world, rejections = build_world(events, self.frozen)
         estimates, index = [], {}
+        models = [("champion", self.champion)]
+        if self.challenger.matches_wp_a2:
+            models.append(("challenger", self.challenger))
         for req in candidate_requests(world, since, cutoff, as_of):
             code, obs = validate_request(world, req, cutoff, as_of)
             if code:
@@ -680,7 +714,7 @@ class Shadow:
                 continue
             q = live_query(req["family"], obs, repo, self.frozen)
             index[q["question_id"]] = (req["family"], req["event_id"])
-            for role, model in (("champion", self.champion), ("challenger", self.challenger)):
+            for role, model in models:
                 probs, meta = model.predict(q)
                 estimates.append(make_estimate(q, role, probs, meta))
         labels = join_labels(world, estimates, index, as_of)
@@ -688,6 +722,7 @@ class Shadow:
         lo = max(since, cutoff)
         new_pulses = [p for p in world["pulses"] if lo < p["committed_at"] <= as_of]
         meta = {"repo": repo, "window_from": lo, "as_of": as_of, "since": since,
+                "source_fetched_at": fetched_at,
                 "events_sha256": sha256_json(events),
                 "events": {"pull_requests": len(world["prs"]),
                            "pulse_commits_fetched": len(events.get("pulse_commits", [])),

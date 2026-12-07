@@ -52,6 +52,10 @@ Sortie déterministe pour un même `events.json` (aucune horloge hors `fetched_a
   et aucun bruit de commit (ADR-005).
 - Sondes négatives à chaque run : `forged_authority`, `stale_snapshot`, `unknown_family`,
   `malformed_event` (+ `before_cutoff`, `future_event` dans les tests) → code de rejet, aucune estimation.
+- Un rejeu ne peut pas avancer `--as-of` au-delà de `fetched_at` : un ancien instantané
+  ne permet pas de déclarer une PR toujours ouverte à 24 h. Le résumé conserve
+  `source_fetched_at`. Pour rejoindre des résultats ultérieurs, capturer un nouvel
+  instantané ; un rejeu ne date pas à lui seul une prévision prospective.
 - Anti-fuite : features recalculées depuis la vue à t ; test de réécriture du futur
   (issues inversées, PR en 2099, classes de pulses inversées) → estimations antérieures identiques ;
   contrôle négatif vérifié à la main (builder sans effacement du futur → test en échec).
@@ -72,7 +76,7 @@ Le shadow ne donne aucun pouvoir au modèle. Une promotion exigerait, cumulative
 - Les labels PR sont quasi constants (fusion en minutes) : un accord ou un Brier sur quelques
   cas ne mesure pas une compétence.
 - L'artefact expire après 30 jours ; pas d'agrégation longitudinale (choix de sobriété : 0 commit).
-- Le SHA des poids Nano peut différer sur un autre CPU/BLAS (signalé dans `summary.json`).
+- Le SHA des poids Nano peut différer sur un autre CPU/BLAS. Si l’empreinte diffère de WP-A2, le rapport conserve les deux empreintes et marque `comparison_status: weights_mismatch`. Le champion continue seul ; aucun seuil ni température WP-A2 n’est appliqué au challenger non vérifié.
 - Pas de mesure de latence (`latency_ms: null`).
 
 ## Commandes
