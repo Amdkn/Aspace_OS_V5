@@ -57,4 +57,5 @@ okf_version: "0.2"
 
 - [AMADEUS AMD-S06 — Calibrated System One](../../04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/06_CALIBRATED_SYSTEM_ONE.md) — Jev/Jeff, calibration, abstention et routage; extension des WP02/WP05.
 - [ADR-005 — Continuité V5 sous Anti-Burnout × Sobriété](concepts/adr-005-continuite-v5-sobriete.md) — diagnostic 2026-12-06 (pulse ~130 commits/j × 6 runs CI sans code), décisions D1–D5, feuille de route H0 signal → H1 boucle de valeur Shadow Trio/OMK → H2 socle.
+- [Passage de relais session cloud → locale (2026-12-07)](concepts/handoff-session-locale-2026-12-07.md) — à lire en premier : défiance fondée envers Anthropic (faits sourcés), travers de Claude et règles anti-travers, état exact Marketplace/Amadeus et ouverts.
 - [Stratégie V5 — Le Juge Souverain](concepts/strategie-v5-juge-souverain.md) — thèse : encoder le jugement de A0 dans Amadeus (System 1 local calibré) qui trie le flux des 3 OS ; continuité Amadeus-nano WP-A..D ; cadence 12WY S10–S12 ; accès Amd-PC souverain.
