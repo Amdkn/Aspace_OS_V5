@@ -243,6 +243,8 @@ class GoldfishInferenceRouter:
                 )
                 with urllib.request.urlopen(req, timeout=2) as resp:
                     raw = json.loads(resp.read().decode("utf-8"))
+                    if not self._is_completion(raw):
+                        raise ValueError("Upstream did not return an inference completion")
                     latency = (time.time() - t0) * 1000.0
                     self.ledger.record_outcome(pid, True, latency)
                     raw["aspace_routing"] = {"provider": pid, "latency_ms": round(latency, 1), "mode": "EGM_LIVE"}
@@ -251,30 +253,37 @@ class GoldfishInferenceRouter:
                 latency = (time.time() - t0) * 1000.0
                 self.ledger.record_outcome(pid, False, latency)
 
-        last_user = next((m.get("content", "") for m in reversed(messages) if m.get("role") == "user"), "")
         return {
-            "id": f"chatcmpl-egm-{int(time.time())}",
-            "object": "chat.completion",
-            "created": int(time.time()),
-            "model": model_requested,
-            "aspace_routing": {
-                "provider": "a0_egm_autonomous_fallback",
-                "status": "READY_FOR_SUBMODULE_DAEMONS",
-            },
-            "choices": [
-                {
-                    "index": 0,
-                    "message": {
-                        "role": "assistant",
-                        "content": (
-                            f"[A0-EGM-GATEWAY :31415 ACTIF] Requête reçue ({len(str(last_user))} car.). "
-                            f"File EGM synchronisée sur 00_Memoire/egm_missions.db."
-                        ),
-                    },
-                    "finish_reason": "stop",
-                }
-            ],
+            "error": {
+                "message": "No inference provider returned an inference completion.",
+                "type": "service_unavailable",
+                "code": "inference_unavailable",
+            }
         }
+
+    @staticmethod
+    def _is_completion(raw: Any) -> bool:
+        if not isinstance(raw, dict) or "error" in raw or raw.get("object") != "chat.completion":
+            return False
+        routing = raw.get("aspace_routing")
+        if isinstance(routing, dict) and (
+            routing.get("provider") == "a0_egm_autonomous_fallback"
+            or routing.get("status") == "READY_FOR_SUBMODULE_DAEMONS"
+        ):
+            return False
+        choices = raw.get("choices")
+        if not isinstance(choices, list) or not choices:
+            return False
+        for choice in choices:
+            message = choice.get("message") if isinstance(choice, dict) else None
+            if not isinstance(message, dict) or message.get("role") != "assistant":
+                return False
+            content = message.get("content")
+            if not (isinstance(content, str) and content.strip()) and not (
+                isinstance(message.get("tool_calls"), list) and message["tool_calls"]
+            ):
+                return False
+        return True
 
 
 # ============================================================================
@@ -333,7 +342,7 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
 
         if self.path == "/v1/chat/completions":
             result = ROUTER.dispatch_chat_completion(payload)
-            self._send_json(200, result)
+            self._send_json(503 if "error" in result else 200, result)
             return
 
         if self.path == "/v1/egm/seed-missions":
