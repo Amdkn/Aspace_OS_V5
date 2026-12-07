@@ -37,7 +37,7 @@
         "AMD-WP01"
       ],
       "status": "OPEN",
-      "evidence": [],
+      "evidence": ["wp01_toy_world/data/nano_composite_results.json", "wp01_toy_world/data/nano_safetensors_offline_replay.json", "wp01_toy_world/data/nano_windows_disk_replay.json"],
       "owner": null
     },
     {
