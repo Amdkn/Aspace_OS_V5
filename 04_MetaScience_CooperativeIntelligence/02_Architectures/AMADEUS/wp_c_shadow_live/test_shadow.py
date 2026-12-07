@@ -95,6 +95,36 @@ class TestDeterminismAndReplay(Base):
             self.assertEqual(second.run(self.events, since=REPLAY_CUTOFF, as_of=AS_OF, cutoff=REPLAY_CUTOFF),
                              self.out)
 
+    def test_mismatched_weights_emit_only_champion(self):
+        with mock.patch.multiple(self.shadow.challenger, matches_wp_a2=False,
+                                 weights_sha256="f" * 64), \
+                mock.patch.object(self.shadow.challenger, "predict",
+                                  side_effect=AssertionError("unverified challenger used")):
+            out = self.shadow.run(self.events, since=REPLAY_CUTOFF, as_of=AS_OF,
+                                  cutoff=REPLAY_CUTOFF)
+        summary = json.loads(out["summary.json"])
+        self.assertEqual(summary["challenger_weights"]["comparison_status"], "weights_mismatch")
+        self.assertEqual(summary["dispatches"], 0)
+        self.assertIn("Comparaison suspendue", out["summary.md"])
+        for name in ("estimates.jsonl", "delayed_labels.jsonl"):
+            rows = [json.loads(line) for line in out[name].splitlines()]
+            self.assertTrue(rows)
+            self.assertEqual({row["role"] for row in rows}, {"champion"})
+
+    def test_matching_weights_keep_paired_estimates(self):
+        def predict(query):
+            n = len(query["options"])
+            return [1.0 / n] * n, {"revision": self.shadow.challenger.revision, "tau": 0.0}
+        with mock.patch.multiple(self.shadow.challenger, matches_wp_a2=True,
+                                 weights_sha256=self.shadow.frozen.challenger["weights_sha256"]), \
+                mock.patch.object(self.shadow.challenger, "predict", side_effect=predict):
+            out = self.shadow.run(self.events, since=REPLAY_CUTOFF, as_of=AS_OF,
+                                  cutoff=REPLAY_CUTOFF)
+        summary = json.loads(out["summary.json"])
+        self.assertEqual(summary["challenger_weights"]["comparison_status"], "reference_match")
+        self.assertGreater(sum(f["agreement"]["n_questions"]
+                               for f in summary["families"].values()), 0)
+
     def test_live_features_equal_wp_a(self):
         """The live path rebuilds exactly the committed WP-A features for the same events."""
         world, _ = S.build_world(self.events, self.shadow.frozen)
@@ -111,7 +141,7 @@ class TestDeterminismAndReplay(Base):
             seen += 1
         self.assertGreater(seen, 30)
 
-    def test_champion_and_challenger_reproduce_frozen_holdout(self):
+    def test_champion_reproduces_frozen_holdout(self):
         base = self.shadow.frozen.baselines["families"]
         for f in S.A.FAMILIES:
             name = self.shadow.frozen.champion[f]["name"]
@@ -121,7 +151,9 @@ class TestDeterminismAndReplay(Base):
             self.assertTrue(got, f)
             for q, p in got.items():
                 self.assertTrue(all(abs(a - b) <= 1e-12 for a, b in zip(p, ref[q])), q)
-        self.assertTrue(self.shadow.challenger.matches_wp_a2)
+    def test_challenger_reproduces_frozen_holdout_when_weights_match(self):
+        if not self.shadow.challenger.matches_wp_a2:
+            self.skipTest("WP-A2 weights do not reproduce on this CPU/BLAS")
         a2 = {}
         for line in (S.WPA2 / "data" / "a2_decision_estimates.jsonl").read_text("utf-8").splitlines():
             r = json.loads(line)
@@ -370,7 +402,7 @@ class TestDelayedLabels(Base):
             self.assertAlmostEqual(r["brier"], exp, places=10)
             self.assertEqual(r["correct"], e["decision"]["candidate"] == r["realized"])
             self.assertLessEqual(r["resolved_at"], AS_OF)
-        self.assertGreater(resolved, 100)
+        self.assertGreater(resolved, 50)
 
     def test_summary_scores_match_labels(self):
         for f, fam in self.summary["families"].items():

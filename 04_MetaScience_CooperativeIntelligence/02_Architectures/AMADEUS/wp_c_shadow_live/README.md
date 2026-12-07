@@ -72,7 +72,7 @@ Le shadow ne donne aucun pouvoir au modèle. Une promotion exigerait, cumulative
 - Les labels PR sont quasi constants (fusion en minutes) : un accord ou un Brier sur quelques
   cas ne mesure pas une compétence.
 - L'artefact expire après 30 jours ; pas d'agrégation longitudinale (choix de sobriété : 0 commit).
-- Le SHA des poids Nano peut différer sur un autre CPU/BLAS (signalé dans `summary.json`).
+- Le SHA des poids Nano peut différer sur un autre CPU/BLAS. Si l’empreinte diffère de WP-A2, le rapport conserve les deux empreintes et marque `comparison_status: weights_mismatch`. Le champion continue seul ; aucun seuil ni température WP-A2 n’est appliqué au challenger non vérifié.
 - Pas de mesure de latence (`latency_ms: null`).
 
 ## Commandes

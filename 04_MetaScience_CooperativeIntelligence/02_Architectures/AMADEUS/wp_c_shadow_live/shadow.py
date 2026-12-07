@@ -568,7 +568,10 @@ def summarise(frozen, champ, chall, estimates, labels, meta, probes, rejections)
             "github_writes": 0, "promotion": "none (G2 gates + WP-B labels + A0 order required)",
             **meta, "frozen": frozen.provenance,
             "challenger_weights": {"sha256": chall.weights_sha256,
-                                   "matches_wp_a2": chall.matches_wp_a2},
+                                   "matches_wp_a2": chall.matches_wp_a2,
+                                    "expected_sha256": frozen.challenger["weights_sha256"],
+                                    "comparison_status": ("reference_match" if chall.matches_wp_a2
+                                                          else "weights_mismatch")},
             "families": fams, "negative_probes": probes,
             "rejections": {c: sum(1 for r in rejections if r["code"] == c) for c in REJECTION_CODES}}
 
@@ -600,19 +603,24 @@ def markdown(summary):
         "| Famille | Rôle | Modèle | n | résolus | en attente | Acc. | Brier | Couverture | Risque sél. | Coût |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
+    comparable = s["challenger_weights"]["matches_wp_a2"]
+    if not comparable:
+        lines[6:6] = ["- **Comparaison suspendue** : empreinte du challenger différente de WP-A2. "
+                      "Seules les estimations du champion sont publiées."]
     for f, fam in s["families"].items():
-        for role in ("champion", "challenger"):
+        for role in (("champion", "challenger") if comparable else ("champion",)):
             m = fam["metrics"][role]
             model = fam["champion"]["model"] if role == "champion" else "nano 2x32 s17"
             lines.append(f"| `{f}` | {role} | {model} | {m['n_estimates']} | {m['n_resolved']} | "
                          f"{m['n_pending']} | {fmt(m['accuracy'], 3)} | {fmt(m['brier'])} | "
                          f"{fmt(m['coverage'], 3)} | {fmt(m['selective_risk'], 3)} | {fmt(m['mean_cost'], 3)} |")
-    lines += ["", "| Famille | Questions | Accord candidat | Accord route | Brier challenger V/N/D |",
-              "|---|---|---|---|---|"]
-    for f, fam in s["families"].items():
-        a, w = fam["agreement"], fam["challenger_vs_champion_brier"]
-        lines.append(f"| `{f}` | {a['n_questions']} | {fmt(a['candidate_agreement'], 3)} | "
-                     f"{fmt(a['route_agreement'], 3)} | {w['wins']}/{w['ties']}/{w['losses']} |")
+    if comparable:
+        lines += ["", "| Famille | Questions | Accord candidat | Accord route | Brier challenger V/N/D |",
+                  "|---|---|---|---|---|"]
+        for f, fam in s["families"].items():
+            a, w = fam["agreement"], fam["challenger_vs_champion_brier"]
+            lines.append(f"| `{f}` | {a['n_questions']} | {fmt(a['candidate_agreement'], 3)} | "
+                         f"{fmt(a['route_agreement'], 3)} | {w['wins']}/{w['ties']}/{w['losses']} |")
     lines += ["", "Sondes négatives (code de rejet attendu, aucune estimation) : "
               + ", ".join(f"`{k}` → `{v['code']}`" for k, v in s["negative_probes"].items()),
               "", "Rejets d'événements réels : "
@@ -673,6 +681,9 @@ class Shadow:
         repo = events.get("repo", DEFAULT_REPO)
         world, rejections = build_world(events, self.frozen)
         estimates, index = [], {}
+        models = [("champion", self.champion)]
+        if self.challenger.matches_wp_a2:
+            models.append(("challenger", self.challenger))
         for req in candidate_requests(world, since, cutoff, as_of):
             code, obs = validate_request(world, req, cutoff, as_of)
             if code:
@@ -680,7 +691,7 @@ class Shadow:
                 continue
             q = live_query(req["family"], obs, repo, self.frozen)
             index[q["question_id"]] = (req["family"], req["event_id"])
-            for role, model in (("champion", self.champion), ("challenger", self.challenger)):
+            for role, model in models:
                 probs, meta = model.predict(q)
                 estimates.append(make_estimate(q, role, probs, meta))
         labels = join_labels(world, estimates, index, as_of)
