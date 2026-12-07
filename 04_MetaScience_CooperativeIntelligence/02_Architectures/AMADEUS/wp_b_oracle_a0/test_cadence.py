@@ -1,0 +1,53 @@
+"""WP-B cadence tests (unittest, offline)."""
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cadence as C  # noqa: E402
+
+D = dt.date.fromisoformat
+
+
+class CadenceTest(unittest.TestCase):
+    def test_week_a_starts_monday_2026_12_07(self):
+        # S09 of the Curie cycle, even week index -> A: Mon/Wed/Fri.
+        self.assertEqual(C.cycle_position(D("2026-12-07")), (1, "S09"))
+        self.assertEqual(C.week_parity(D("2026-12-07")), "A")
+        sprint = [d for d in range(7) if C.is_sprint_day(D("2026-12-07") + dt.timedelta(days=d))]
+        self.assertEqual(sprint, [0, 2, 4])
+
+    def test_week_b_is_tue_thu_sat(self):
+        start = D("2026-12-14")
+        self.assertEqual(C.week_parity(start), "B")
+        sprint = [d for d in range(7) if C.is_sprint_day(start + dt.timedelta(days=d))]
+        self.assertEqual(sprint, [1, 3, 5])
+
+    def test_three_sessions_per_week_and_sunday_is_rock(self):
+        for monday in (D("2026-12-07"), D("2026-12-14"), D("2026-12-21")):
+            plans = [C.day_plan(monday + dt.timedelta(days=i)) for i in range(7)]
+            self.assertEqual(sum("oracle_sprint" in p["roles"] for p in plans), 3)
+            self.assertEqual(plans[6]["roles"], ["pike_relay", "rock_12wy"])
+
+    def test_pike_relay_every_day(self):
+        for i in range(28):
+            self.assertIn("pike_relay", C.day_plan(D("2026-12-07") + dt.timedelta(days=i))["roles"])
+
+    def test_cycle_bounds(self):
+        self.assertEqual(C.cycle_position(D("2026-10-12")), (1, "S01"))
+        self.assertEqual(C.cycle_position(D("2027-01-03")), (1, "S12"))
+        self.assertEqual(C.cycle_position(D("2027-01-04")), (1, "S13"))
+        self.assertEqual(C.cycle_position(D("2027-01-11")), (2, "S01"))
+
+    def test_delegation_gap(self):
+        ok = C.delegation_gap(2, 3, 5)
+        self.assertEqual(ok["max_abs_gap"], 0.0)
+        off = C.delegation_gap(5, 3, 2)
+        self.assertEqual(off["gap_points"], {"tech_os": 30.0, "life_os": 0.0, "areas_os": -30.0})
+        with self.assertRaises(ValueError):
+            C.delegation_gap(0, 0, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
