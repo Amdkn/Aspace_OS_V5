@@ -21,7 +21,7 @@ réponse n'a été inventée ; les seules données de ce dossier sont des fixtur
 | Fichier | Rôle |
 |---|---|
 | `schema.json` | `amadeus.wp_b.oracle_schema.v1` : 10 gabarits `DecisionQuery` (`question_id` stable `wpb.qNN.*`, `kind` choice/ordinal, options à slug stable et `rank`), correspondance nom de choix Airtable → ID d'option, ID de champ et ID de choix Airtable (`sel…`). |
-| `import_oracle.py` | Import **hors ligne** d'un export (JSON du MCP Airtable `list_records_for_table` ou CSV) → `data/oracle_labels.jsonl`. |
+| `import_oracle.py` | Import **hors ligne** d'un export (JSON du MCP Airtable `list_records_for_table` ou CSV) → fichier de labels explicite hors Git. |
 | `predict.py` | « Amadeus suggère, A0 confirme » : une `DecisionEstimate` par question avant l'uplink → `suggestions_<semaine>.json` + `.md` (lecture 30 s). |
 | `evaluate.py` | Évaluation walk-forward (entraînement sur semaines < t, prédiction de t) ; contrôle croisé `system_one/decision_eval.mjs`. |
 | `test_oracle.py` | 21 tests unittest (données synthétiques). |
@@ -46,9 +46,9 @@ réponse n'a été inventée ; les seules données de ce dossier sont des fixtur
    `list_records_for_table` — **lecture seule**, l'agent n'écrit jamais dans Airtable.
 2. Enregistrer la réponse JSON telle quelle **hors du dépôt** (ex. `/tmp/oracle_export.json`) :
    elle contient la note libre.
-3. `python3 import_oracle.py --input /tmp/oracle_export.json` (exit 0 = écrit, 2 = refusé, rien écrit).
-4. `python3 predict.py --record-context --out /tmp/wpb` avant le dimanche suivant ;
-   `python3 evaluate.py` dès 2 semaines réelles.
+3. `python3 import_oracle.py --input /tmp/oracle_export.json --out "$HOME/.aspace-private/oracle_labels.jsonl"` (exit 0 = écrit, 2 = refusé, rien écrit).
+4. `python3 predict.py --labels "$HOME/.aspace-private/oracle_labels.jsonl" --context-log "$HOME/.aspace-private/context.jsonl" --record-context --out "$HOME/.aspace-private/wpb"` avant le dimanche suivant ;
+   dès 2 semaines réelles, utiliser `evaluate.py` avec les mêmes labels et un `--out` privé.
 
 Règles de l'import (toute violation → exit 2, aucun fichier écrit) :
 - choix inconnu, ID de choix `sel…` incohérent avec le nom, note hors 1..5 → refus ;
@@ -57,9 +57,9 @@ Règles de l'import (toute violation → exit 2, aucun fichier écrit) :
 - semaines en double → on garde l'enregistrement au `createdTime` le plus récent ; à défaut
   (ou égalité), le dernier dans l'export ; signalé dans le rapport (`duplicates`) ;
 - réponse vide → ignorée et signalée (`missing_answers`), jamais imputée ;
-- un export synthétique ne peut pas être écrit dans `data/`.
+- le chemin de sortie est obligatoire et hors de tout checkout Git. Le fichier source ne peut pas être la sortie ; le remplacement est atomique.
 
-Chaque ligne de `data/oracle_labels.jsonl` : `week`, `question_id`, `code`, `kind`,
+Chaque ligne du fichier de labels : `week`, `question_id`, `code`, `kind`,
 `label {option_id, target}`, `provenance {base_id, table_id, record_id, field_id, export_sha256}`,
 `schema_version`, `synthetic`.
 
@@ -68,8 +68,7 @@ Chaque ligne de `data/oracle_labels.jsonl` : `week`, `question_id`, `code`, `kin
 - **Note libre** (`fldRcrHnGBcv0mOWb`) : supprimée à la lecture, avant toute validation.
   Jamais feature, jamais label, jamais écrite ni affichée (testé par chaîne témoin).
 - **Santé LD03 / cognition LD04 (Q02/Q03)** : ce sont des **données personnelles de santé**.
-  C'est A0 qui décide si elles sont commitées. Défaut : `--exclude-health` **actif** — Q02/Q03
-  ne sont pas écrites dans le fichier commité sauf `--include-health`. Sans elles, Amadeus
+  Défaut : `--exclude-health` **actif**. Q02/Q03 ne sont écrites dans la destination privée qu’avec `--include-health` après choix d’A0. Sans elles, Amadeus
   n'émet aucune suggestion santé (« réponds »).
 - Le fichier de labels ne contient que des réponses typées ; `data/context_log.jsonl`
   (optionnel, `--record-context`) ne contient que des **comptes** (commits, merges, compteurs WP-C).
@@ -118,9 +117,9 @@ fixture synthétique (marquée comme telle partout, jamais écrite dans `data/`)
 
 ```bash
 cd 04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/wp_b_oracle_a0
-python3 import_oracle.py --input /tmp/oracle_export.json        # + --include-health si A0 le décide
-python3 predict.py --week 2026-12-13 --out /tmp/wpb             # suggestions_<semaine>.json/.md
-python3 evaluate.py                                             # no_real_weeks tant que < 2 semaines
+python3 import_oracle.py --input /tmp/oracle_export.json --out "$HOME/.aspace-private/oracle_labels.jsonl"
+python3 predict.py --labels "$HOME/.aspace-private/oracle_labels.jsonl" --week 2026-12-13 --out "$HOME/.aspace-private/wpb"
+python3 evaluate.py --labels "$HOME/.aspace-private/oracle_labels.jsonl" --out "$HOME/.aspace-private/results.json" # rien de réel sous 2 semaines
 python3 evaluate.py --synthetic                                 # tuyauterie, données synthétiques
 python3 -m unittest -v test_oracle.py
 ```

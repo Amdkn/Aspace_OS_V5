@@ -9,7 +9,7 @@ Input: an export of Airtable table tblBp6UzI6FxstkvS ("Oracle A0"), either
     objects (a plain string name is also accepted); rating is a number; or
   * CSV export with the Airtable field names as header (Semaine, Q01 ..., Note libre).
 
-Output: data/oracle_labels.jsonl, one labelled record per (week, question):
+Output: an explicitly selected file outside Git, one labelled record per (week, question):
   {"schema", "schema_version", "week", "question_id", "code", "kind",
    "label": {"option_id", "target"}, "provenance": {...}, "synthetic"}
 
@@ -32,10 +32,13 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[3]
 SCHEMA_PATH = HERE / "schema.json"
 DEFAULT_OUT = HERE / "data" / "oracle_labels.jsonl"
 LABEL_SCHEMA = "amadeus.wp_b.oracle_label.v1"
@@ -220,10 +223,41 @@ def load_labels(path=DEFAULT_OUT):
     return [json.loads(x) for x in p.read_text("utf-8").splitlines() if x.strip()]
 
 
+def explicit_private_destination(source, requested):
+    """Avoid accidental checkout publication or replacing the source export."""
+    if not requested:
+        raise ValueError("pass --out with an explicit destination outside Git")
+    out = Path(requested).resolve()
+    if out == Path(source).resolve():
+        raise ValueError("label output cannot overwrite the source export")
+    markers = (parent / ".git" for parent in out.parents)
+    if (out.is_relative_to(REPO_ROOT.resolve())
+            or any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers)):
+        raise ValueError("Oracle labels must be written outside Git")
+    return out
+
+
+def write_private_labels(out, labels):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    scratch = None
+    try:
+        # NamedTemporaryFile creates a private file before any label is written.
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=out.parent,
+                                         prefix=".oracle-labels-", delete=False) as stream:
+            scratch = Path(stream.name)
+            stream.write(dumps_jsonl(labels))
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(scratch, out)
+    finally:
+        if scratch is not None:
+            scratch.unlink(missing_ok=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--input", required=True, help="MCP JSON or CSV export of table Oracle A0")
-    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--out", help="explicit path outside Git for private labels")
     ap.add_argument("--as-of", default=None, help="YYYY-MM-DD; weeks after it are refused (default: today UTC)")
     ap.add_argument("--include-health", action="store_true",
                     help="also write Q02/Q03 (personal health data; owner decision)")
@@ -231,6 +265,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.include_health and args.exclude_health:
         ap.error("--include-health and --exclude-health are exclusive")
+    try:
+        out = explicit_private_destination(args.input, args.out)
+    except ValueError as exc:
+        print(json.dumps({"status": "REFUSED", "problems": [str(exc)]}))
+        return 2
     as_of = parse_week(args.as_of) if args.as_of else dt.datetime.now(dt.timezone.utc).date()
     schema = load_schema()
     try:
@@ -244,12 +283,11 @@ def main(argv=None):
     except ImportRefused as exc:
         print(json.dumps({"status": "REFUSED", "problems": exc.problems}, ensure_ascii=False, indent=1))
         return 2
-    out = Path(args.out)
-    if source["synthetic"] and out.resolve() == DEFAULT_OUT.resolve():
-        print(json.dumps({"status": "REFUSED", "problems": ["synthetic export may not be written to data/"]}))
+    try:
+        write_private_labels(out, labels)
+    except OSError:
+        print(json.dumps({"status": "REFUSED", "problems": ["could not save the private labels"]}))
         return 2
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(dumps_jsonl(labels), encoding="utf-8")
     print(json.dumps({"status": "OK", "out": str(out), **report}, ensure_ascii=False, indent=1))
     return 0
 

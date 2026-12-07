@@ -6,10 +6,12 @@ import copy
 import io
 import json
 import math
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -188,11 +190,48 @@ class TestImporter(unittest.TestCase):
             self.assertNotIn(sentinel, report)
             self.assertEqual(out.read_bytes(), before)
 
-    def test_synthetic_never_written_to_data(self):
+    def test_import_requires_explicit_output(self):
         code, out = run_cli(IO.main, ["--input", str(FIX / "synthetic_mcp_export.json"), "--as-of", "2026-12-06"])
         self.assertEqual(code, 2)
-        self.assertIn("synthetic", out)
+        self.assertIn("pass --out", out)
         self.assertFalse(IO.DEFAULT_OUT.exists() and "recSYNTH" in IO.DEFAULT_OUT.read_text("utf-8"))
+
+    def test_git_output_and_source_overwrite_are_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            source = root / "export.json"
+            source.write_bytes((FIX / "synthetic_mcp_export.json").read_bytes())
+            original = source.read_bytes()
+            worktree = root / "worktree"
+            worktree.mkdir()
+            (worktree / ".git").write_text("gitdir: mock", "utf-8")
+            outputs = [(worktree / "labels.jsonl", "outside Git"),
+                       (source, "cannot overwrite")]
+            if os.name != "nt":
+                link = root / "checkout-link"
+                link.symlink_to(worktree, target_is_directory=True)
+                outputs.append((link / "labels.jsonl", "outside Git"))
+            for out, reason in outputs:
+                with self.subTest(out=out):
+                    code, report = run_cli(IO.main, ["--input", str(source), "--out", str(out)])
+                    self.assertEqual(code, 2)
+                    self.assertIn(reason, report)
+            self.assertFalse((worktree / "labels.jsonl").exists())
+            self.assertEqual(source.read_bytes(), original)
+
+    def test_private_output_replacement_preserves_previous_on_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            out = root / "labels.jsonl"
+            IO.write_private_labels(out, [{"fixture": "original"}])
+            first = out.read_bytes()
+            if os.name == "posix":
+                self.assertEqual(out.stat().st_mode & 0o777, 0o600)
+            with mock.patch.object(IO.os, "replace", side_effect=OSError("write failed")):
+                with self.assertRaises(OSError):
+                    IO.write_private_labels(out, [{"fixture": "next"}])
+            self.assertEqual(out.read_bytes(), first)
+            self.assertEqual(list(root.iterdir()), [out])
 
     def test_duplicate_weeks_keep_latest_and_report(self):
         doc, _ = S.generate(n_weeks=2)
