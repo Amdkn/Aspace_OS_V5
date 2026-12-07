@@ -138,3 +138,20 @@ Dépendances : Python 3 + NumPy (Nano), `node` pour le contrôle croisé (sinon 
 - Q09 (score de la semaine passée) est une mesure rétrospective : on la prédit quand même
   comme les autres, sans l'utiliser comme vérité de Q08.
 - Pas de latence mesurée (`latency_ms: null`).
+
+## Cadence (décision du propriétaire, 2026-12-07)
+
+`cadence.py` (stdlib, testé par `test_cadence.py`) fixe le rythme dans le 12 Week Year, ancré sur le lundi 2026-10-12 (S01 Curie) :
+
+| Jour | Rôle |
+|---|---|
+| Semaine A (indice pair) : lundi, mercredi, vendredi | Séance Oracle « sprint » (Million Dollar Weekend · 100M Offers) |
+| Semaine B (indice impair) : mardi, jeudi, samedi | Séance Oracle « sprint » |
+| Dimanche | Rock 12WY : revue des 3 séances, score de la semaine |
+| Tous les jours | Relais Pike → Una, délégation aux Holons 20 % Tech OS · 30 % Life OS · 50 % Areas OS (`delegation_gap`) |
+
+Une séance = un enregistrement : le champ « Semaine » du formulaire reçoit la **date de la séance**. `import_oracle.py` indexe déjà par date ISO, donc trois séances par semaine sont trois enregistrements distincts, sans changement d'import ni d'évaluation. Rappels : agenda Google « 12WY Curie » (séances 19:30 heure de l'Est, Pike 07:00 tous les jours, Rock dimanche 17:00).
+
+```
+python3 cadence.py --date 2026-12-07 --weeks 2
+```
