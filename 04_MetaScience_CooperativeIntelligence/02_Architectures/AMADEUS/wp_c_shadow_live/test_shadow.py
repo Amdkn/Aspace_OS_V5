@@ -95,6 +95,54 @@ class TestDeterminismAndReplay(Base):
             self.assertEqual(second.run(self.events, since=REPLAY_CUTOFF, as_of=AS_OF, cutoff=REPLAY_CUTOFF),
                              self.out)
 
+    def test_rejects_truncated_and_invalid_tensor_cache(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            c = self.shadow.challenger
+            ref = self.shadow.frozen.challenger
+            path = c._cache_path(temp, self.shadow.spec, ref)
+            c._save(temp, self.shadow.spec, ref, c.model)
+            good = path.read_bytes()
+            path.write_bytes(good[:128])
+            with self.subTest(case="truncated"):
+                self.assertIsNone(c._load(temp, self.shadow.spec, ref))
+            sample = next(k for k, array in c.model.p.items() if array.size > 1)
+            for label, array in (
+                ("shape", S.np.zeros(1, dtype=S.np.float32)),
+                ("dtype", c.model.p[sample].astype(S.np.float64)),
+                ("nonfinite", S.np.full_like(c.model.p[sample], S.np.nan)),
+            ):
+                with self.subTest(case=label):
+                    weights = dict(c.model.p)
+                    weights[sample] = array
+                    S.np.savez(path, __sha256__=S.np.array(c.weights_sha256), **weights)
+                    self.assertIsNone(c._load(temp, self.shadow.spec, ref))
+            path.write_bytes(good)
+            self.assertEqual(c._load(temp, self.shadow.spec, ref).weights_sha256(),
+                             c.weights_sha256)
+
+    def test_interrupted_cache_write_preserves_previous_checkpoint(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            c = self.shadow.challenger
+            ref = self.shadow.frozen.challenger
+            path = c._cache_path(temp, self.shadow.spec, ref)
+            c._save(temp, self.shadow.spec, ref, c.model)
+            before = path.read_bytes()
+
+            def interrupted(destination, **_kwargs):
+                if hasattr(destination, "write"):
+                    destination.write(b"partial")
+                else:
+                    destination.write_bytes(b"partial")
+                raise OSError("simulated interrupted write")
+
+            with mock.patch.object(S.np, "savez", side_effect=interrupted):
+                with self.assertRaisesRegex(OSError, "interrupted"):
+                    c._save(temp, self.shadow.spec, ref, c.model)
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
     def test_mismatched_weights_emit_only_champion(self):
         with mock.patch.multiple(self.shadow.challenger, matches_wp_a2=False,
                                  weights_sha256="f" * 64), \

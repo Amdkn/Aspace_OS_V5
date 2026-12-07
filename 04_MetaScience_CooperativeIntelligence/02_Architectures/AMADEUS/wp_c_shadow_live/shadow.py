@@ -38,6 +38,8 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -252,20 +254,38 @@ class Challenger:
         if not path.is_file():
             return None
         try:
-            with np.load(path, allow_pickle=False) as z:
+            with path.open("rb") as stream, np.load(stream, allow_pickle=False) as z:
                 model = N.NanoDecision(np.random.default_rng(c["seed"]), spec["token_dim"],
                                        len(A.FAMILIES), c["profile"])
-                for k in model.p:
-                    model.p[k] = z[k].astype(np.float32)
+                if set(z.files) != {"__sha256__", *model.p}:
+                    return None
+                for k, target in model.p.items():
+                    array = z[k]
+                    if array.shape != target.shape or array.dtype != target.dtype:
+                        return None
+                    if not np.isfinite(array).all():
+                        return None
+                    model.p[k] = array
                 recorded = str(z["__sha256__"])
-        except (OSError, KeyError, ValueError):
+        except (OSError, EOFError, KeyError, TypeError, ValueError, zipfile.BadZipFile):
             return None
         return model if model.weights_sha256() == recorded else None
 
     def _save(self, cache_dir, spec, c, model):
         path = self._cache_path(cache_dir, spec, c)
         path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(path, __sha256__=np.array(model.weights_sha256()), **model.p)
+        temp = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".",
+                                             suffix=".tmp", delete=False) as stream:
+                temp = Path(stream.name)
+                np.savez(stream, __sha256__=np.array(model.weights_sha256()), **model.p)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temp, path)
+        finally:
+            if temp is not None:
+                temp.unlink(missing_ok=True)
 
     def predict(self, query):
         f = query["family"]
