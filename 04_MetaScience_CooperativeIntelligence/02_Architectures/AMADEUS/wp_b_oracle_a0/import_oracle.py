@@ -60,13 +60,13 @@ def load_schema(path=SCHEMA_PATH):
 
 def parse_week(value):
     if not isinstance(value, str):
-        raise ValueError(f"week is not a string: {value!r}")
+        raise ValueError("week is not a string")
     try:
         day = dt.date.fromisoformat(value.strip())
-    except ValueError as exc:
-        raise ValueError(f"week not ISO YYYY-MM-DD: {value!r}") from exc
+    except ValueError:
+        raise ValueError("week not ISO YYYY-MM-DD") from None
     if day.isoformat() != value.strip():
-        raise ValueError(f"week not ISO YYYY-MM-DD: {value!r}")
+        raise ValueError("week not ISO YYYY-MM-DD")
     return day
 
 
@@ -126,11 +126,15 @@ def resolve_option(question, value):
     if question["field_type"] == "rating":
         if isinstance(value, str):
             value = value.strip()
-            if not value.isdigit():
-                raise ValueError(f"{question['code']}: rating not an integer: {value!r}")
-            value = int(value)
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or int(value) != value:
-            raise ValueError(f"{question['code']}: rating not an integer: {value!r}")
+            if not value.isdecimal():
+                raise ValueError(f"{question['code']}: rating not an integer")
+            try:
+                value = int(value)
+            except ValueError:
+                raise ValueError(f"{question['code']}: rating not an integer") from None
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or (isinstance(value, float) and not value.is_integer())):
+            raise ValueError(f"{question['code']}: rating not an integer")
         name = str(int(value))
         choice_id = None
     elif isinstance(value, dict):
@@ -142,22 +146,23 @@ def resolve_option(question, value):
     for opt in question["options"]:
         if opt["airtable_name"] == name:
             if choice_id and opt["airtable_choice_id"] and choice_id != opt["airtable_choice_id"]:
-                raise ValueError(f"{question['code']}: choice id {choice_id} does not match {name!r}")
+                raise ValueError(f"{question['code']}: choice id does not match its option")
             return opt
-    raise ValueError(f"{question['code']}: unknown choice {name!r}")
+    raise ValueError(f"{question['code']}: unknown choice")
 
 
 def build_labels(records, schema, *, as_of, include_health=False, source=None):
     source = source or {}
     problems, weekly = [], {}
-    for rec in records:
+    for position, rec in enumerate(records, start=1):
+        location = f"row {position}"
         try:
             week = parse_week(rec["week_raw"])
         except ValueError as exc:
-            problems.append(f"{rec['record_id']}: {exc}")
+            problems.append(f"{location}: {exc}")
             continue
         if week > as_of:
-            problems.append(f"{rec['record_id']}: future week {week.isoformat()} > as_of {as_of.isoformat()}")
+            problems.append(f"{location}: future week exceeds as_of")
             continue
         resolved = {}
         for q in schema["questions"]:
@@ -167,7 +172,7 @@ def build_labels(records, schema, *, as_of, include_health=False, source=None):
                 resolved[q["code"]] = resolve_option(q, rec["answers"].get(q["field_id"]))
             except ValueError as exc:
                 reason = f"{q['code']}: invalid health answer" if q["health"] else str(exc)
-                problems.append(f"{rec['record_id']}: {reason}")
+                problems.append(f"{location}: {reason}")
         weekly.setdefault(week.isoformat(), []).append((rec, resolved))
     if problems:
         raise ImportRefused(problems)
@@ -228,7 +233,11 @@ def main(argv=None):
         ap.error("--include-health and --exclude-health are exclusive")
     as_of = parse_week(args.as_of) if args.as_of else dt.datetime.now(dt.timezone.utc).date()
     schema = load_schema()
-    records, source = read_export(args.input, schema)
+    try:
+        records, source = read_export(args.input, schema)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, csv.Error):
+        print(json.dumps({"status": "REFUSED", "problems": ["unreadable or malformed export"]}))
+        return 2
     try:
         labels, report = build_labels(records, schema, as_of=as_of,
                                       include_health=args.include_health, source=source)

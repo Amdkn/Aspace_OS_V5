@@ -109,6 +109,35 @@ class TestImporter(unittest.TestCase):
         self.assertTrue(any("future week" in p for p in problems))
         self.assertTrue(any("not ISO" in p for p in problems))
 
+    def test_refusal_never_echoes_misplaced_private_text(self):
+        doc, _ = S.generate(n_weeks=2)
+        sentinel = "SYNTHETIC_PRIVATE_TEXT_WRONG_COLUMN"
+        doc["records"][0]["id"] = sentinel
+        doc["records"][0]["cellValuesByFieldId"]["fldjZtII9iDXkDzcR"] = sentinel
+        doc["records"][1]["cellValuesByFieldId"]["fldiqlyPtUOW95sAC"] = sentinel
+        doc["records"][1]["cellValuesByFieldId"]["fldLgnFSzl4RCaur7"] = sentinel
+        problems = self._refused(doc)
+        self.assertTrue(any("row 1: week not ISO" in p for p in problems))
+        self.assertTrue(any("row 2: Q04" in p for p in problems))
+        self.assertNotIn(sentinel, "\n".join(problems))
+
+    def test_non_finite_rating_is_refused_as_invalid(self):
+        doc, _ = S.generate(n_weeks=2)
+        doc["records"][0]["cellValuesByFieldId"]["fldLgnFSzl4RCaur7"] = float("inf")
+        self.assertTrue(any("Q04: rating not an integer" in p for p in self._refused(doc)))
+
+    def test_invalid_export_shape_returns_refusal_without_raw_text(self):
+        sentinel = "SYNTHETIC_PRIVATE_VALUE_IN_BAD_EXPORT"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            src, out = root / "bad.json", root / "labels.jsonl"
+            src.write_text(json.dumps({"records": [sentinel]}), "utf-8")
+            code, report = run_cli(IO.main, ["--input", str(src), "--out", str(out)])
+            self.assertEqual(code, 2)
+            self.assertIn("malformed export", report)
+            self.assertNotIn(sentinel, report)
+            self.assertFalse(out.exists())
+
     def test_refusal_writes_nothing(self):
         doc, _ = S.generate(n_weeks=2)
         doc["records"][0]["cellValuesByFieldId"]["fldjZtII9iDXkDzcR"] = "2099-01-04"

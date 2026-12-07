@@ -53,6 +53,7 @@ réponse n'a été inventée ; les seules données de ce dossier sont des fixtur
 Règles de l'import (toute violation → exit 2, aucun fichier écrit) :
 - choix inconnu, ID de choix `sel…` incohérent avec le nom, note hors 1..5 → refus ;
 - date non ISO `YYYY-MM-DD` ou postérieure à `--as-of` (défaut : aujourd'hui UTC) → refus ;
+- les diagnostics de refus contiennent le numéro de ligne et le code de la question, jamais les valeurs brutes ou les identifiants source ;
 - semaines en double → on garde l'enregistrement au `createdTime` le plus récent ; à défaut
   (ou égalité), le dernier dans l'export ; signalé dans le rapport (`duplicates`) ;
 - réponse vide → ignorée et signalée (`missing_answers`), jamais imputée ;
