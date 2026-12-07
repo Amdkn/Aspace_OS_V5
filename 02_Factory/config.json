@@ -60,7 +60,8 @@
     "micro": { "size": "2B-4B", "where": "local", "use": ["classification", "résumé court", "routage", "micro-tâches"] },
     "daily": { "size": "12B-37B", "where": "local (Amd-PC) ou VPS GPU transitoire", "use": ["dev", "architecture", "agents quotidiens"] },
     "frontier": { "size": "frontière", "where": "API ou poids ouverts", "use": ["raisonnement complexe", "escalade", "fallback"] },
-    "escalateOn": ["refus", "boucle", "tests rouges après modification", "quota épuisé", "timeout"],
+    "escalateOn": ["boucle confirmée", "tests rouges après modification", "indisponibilité technique", "timeout"],
+    "denyEscalationOn": ["refus de sécurité", "refus d’autorisation", "restriction de données", "refus ambigu"],
     "judge": "AMADEUS note les sorties de tout fournisseur ; aucun fournisseur ne se note lui-même."
   }
 }
