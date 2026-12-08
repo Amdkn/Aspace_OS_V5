@@ -1,4 +1,13 @@
 {
-  "status": "INTERRUPTED",
-  "night": "2026-11-11"
+  "dream_selected": "incumbent",
+  "night": "2026-12-08",
+  "promoted": "v-regress",
+  "r_best": 1.0,
+  "reference_time": "2026-12-08T01:06:19.632485-05:00",
+  "report_path": "evidence/D-N052/r4/night/cycle-2026-12-08/cycle-report.json",
+  "report_sha256": "328af7ab557cc2acdf24da5dad4d6effc5bf5d99982f705fa9672c9f76343be9",
+  "rrsi_winner": "v-regress",
+  "snapshot_sha256": "305c5a28ec0b1076bcd636efe6d158119d404cae093dcb6c5f663ac06cba3595",
+  "snapshot_size_o": 61440,
+  "status": "DONE"
 }
