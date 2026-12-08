@@ -1,0 +1,120 @@
+{
+ "family": "pulse_next",
+ "model": "jepa_world_v0 (encoder 32d + EMA target + predictor + probe)",
+ "runs": [
+  {
+   "seed": 17,
+   "temperature": 5.0,
+   "holdout_n": 69,
+   "holdout_accuracy": 0.029,
+   "holdout_brier": 1.8095,
+   "holdout_nll": 7.3122,
+   "jepa_latent_mse_final": 0.0603,
+   "history": [
+    {
+     "epoch": 0,
+     "jepa": 0.0492,
+     "var": 0.8309
+    },
+    {
+     "epoch": 100,
+     "jepa": 0.0461,
+     "var": 0.0042
+    },
+    {
+     "epoch": 200,
+     "jepa": 0.0585,
+     "var": 0.0013
+    },
+    {
+     "epoch": 300,
+     "jepa": 0.0613,
+     "var": 0.0008
+    },
+    {
+     "epoch": 399,
+     "jepa": 0.0603,
+     "var": 0.0004
+    }
+   ]
+  },
+  {
+   "seed": 23,
+   "temperature": 5.0,
+   "holdout_n": 69,
+   "holdout_accuracy": 0.029,
+   "holdout_brier": 1.7868,
+   "holdout_nll": 5.4052,
+   "jepa_latent_mse_final": 0.064,
+   "history": [
+    {
+     "epoch": 0,
+     "jepa": 0.0424,
+     "var": 0.8486
+    },
+    {
+     "epoch": 100,
+     "jepa": 0.0409,
+     "var": 0.0039
+    },
+    {
+     "epoch": 200,
+     "jepa": 0.0614,
+     "var": 0.0008
+    },
+    {
+     "epoch": 300,
+     "jepa": 0.0645,
+     "var": 0.0007
+    },
+    {
+     "epoch": 399,
+     "jepa": 0.064,
+     "var": 0.0007
+    }
+   ]
+  },
+  {
+   "seed": 41,
+   "temperature": 5.0,
+   "holdout_n": 69,
+   "holdout_accuracy": 0.0145,
+   "holdout_brier": 1.8108,
+   "holdout_nll": 6.8765,
+   "jepa_latent_mse_final": 0.0829,
+   "history": [
+    {
+     "epoch": 0,
+     "jepa": 0.0455,
+     "var": 0.8365
+    },
+    {
+     "epoch": 100,
+     "jepa": 0.0456,
+     "var": 0.0026
+    },
+    {
+     "epoch": 200,
+     "jepa": 0.0686,
+     "var": 0.0012
+    },
+    {
+     "epoch": 300,
+     "jepa": 0.0788,
+     "var": 0.0008
+    },
+    {
+     "epoch": 399,
+     "jepa": 0.0829,
+     "var": 0.0008
+    }
+   ]
+  }
+ ],
+ "mean_holdout_brier": 1.8024,
+ "baselines_holdout_brier": {
+  "logistic_ts": 0.066666145366,
+  "markov1": 0.049824625825,
+  "prior": 0.083175951087
+ }
+}
