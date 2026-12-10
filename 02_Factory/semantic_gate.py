@@ -12,7 +12,10 @@ import ast
 from pathlib import Path
 
 FORKABLE_DIRS = {"01_Forkable", "graphify-out"}
-EXCLUDE_DIRS = {".git", ".github", ".venv", "node_modules", ".gemini", ".dsh", ".hermes", "01_Forkable", "graphify-out"}
+# 01_Forkable n'est plus exclu : le code des outils est scanné comme le reste (aucun arbre vendored
+# volumineux hors node_modules ; ~4 Mo au total).
+EXCLUDE_DIRS = {".git", ".github", ".venv", "node_modules", ".gemini", ".dsh", ".hermes", "graphify-out"}
+MAX_AGENT_DOC_LINES = 60  # anti-dérive : CLAUDE.md / GEMINI.md restent de courts pointeurs vers AGENTS.md
 BINARY_EXTS = {
     ".png", ".jpg", ".jpeg", ".gif", ".ico", ".sqlite", ".sqlite3",
     ".db", ".lock", ".exe", ".dll", ".bin", ".safetensors", ".pt",
@@ -26,9 +29,27 @@ STRICT_SECRET_PATTERNS = [
     re.compile(r"-----BEGIN (?:RSA|OPENSSH|EC) PRIVATE KEY-----"),
 ]
 
-MOCK_OR_SAMPLE_INDICATORS = [
-    "example", "sample", "dummy", "placeholder", "test", "fake", "xxx", "your_", "mock"
-]
+PLACEHOLDER_MARKERS = ("xxx", "example", "dummy", "changeme", "placeholder", "your_", "sample", "fake")
+SECRET_PREFIX = re.compile(r"^(?:ghp_|sk-ant-|AIza|-----BEGIN (?:RSA|OPENSSH|EC) PRIVATE KEY-----)")
+
+
+def looks_like_placeholder(value: str) -> bool:
+    """Exempte uniquement si la VALEUR détectée est factice (pas si la ligne contient « test »)."""
+    low = value.lower()
+    if any(m in low for m in PLACEHOLDER_MARKERS):
+        return True
+    if "<" in value and ">" in value:
+        return True
+    body = SECRET_PREFIX.sub("", value)
+    return len(body) > 0 and len(set(body)) == 1
+
+
+def real_secret_in(text: str) -> bool:
+    for pat in STRICT_SECRET_PATTERNS:
+        for m in pat.finditer(text):
+            if not looks_like_placeholder(m.group(0)):
+                return True
+    return False
 
 
 def verify_okf_frontmatter(path: Path) -> list:
@@ -77,9 +98,8 @@ def analyze_code_for_live_secrets(path: Path) -> list:
                         if any(k in target_id for k in ("token", "secret", "key", "password")):
                             if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
                                 val = node.value.value
-                                for pat in STRICT_SECRET_PATTERNS:
-                                    if pat.search(val) and not any(m in val.lower() for m in MOCK_OR_SAMPLE_INDICATORS):
-                                        errors.append(f"{path}:{node.lineno}: Secret actif détecté dans la variable '{target_id}'.")
+                                if real_secret_in(val):
+                                    errors.append(f"{path}:{node.lineno}: Secret actif détecté dans la variable '{target_id}'.")
             return errors
         except SyntaxError:
             pass
@@ -89,11 +109,8 @@ def analyze_code_for_live_secrets(path: Path) -> list:
         stripped = line.strip()
         if stripped.startswith(("#", "//", "/*", "*")):
             continue
-        for pat in STRICT_SECRET_PATTERNS:
-            match = pat.search(line)
-            if match:
-                if not any(m in line.lower() for m in MOCK_OR_SAMPLE_INDICATORS):
-                    errors.append(f"{path}:{idx}: Token authentique non masqué détecté hors Holon.")
+        if real_secret_in(line):
+            errors.append(f"{path}:{idx}: Token authentique non masqué détecté hors Holon.")
     return errors
 
 
@@ -114,6 +131,14 @@ def run_gate(root_dir: Path) -> bool:
     for rf in required_files:
         if not rf.exists():
             violations.append(f"Structure: Fichier requis absent : {rf.relative_to(root_dir)}")
+
+    # Anti-dérive : AGENTS.md est la source unique ; CLAUDE.md / GEMINI.md restent courts.
+    for name in ("CLAUDE.md", "GEMINI.md"):
+        doc = root_dir / name
+        if doc.exists():
+            n_lines = len(doc.read_text(encoding="utf-8", errors="ignore").splitlines())
+            if n_lines > MAX_AGENT_DOC_LINES:
+                violations.append(f"Anti-dérive: {name} fait {n_lines} lignes (> {MAX_AGENT_DOC_LINES}) ; la source unique est AGENTS.md.")
 
     concepts_dir = root_dir / "00_Memoire/bundle/concepts"
     if concepts_dir.is_dir():

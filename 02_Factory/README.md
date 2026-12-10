@@ -40,3 +40,12 @@ Ce répertoire contient l'usine logicielle autonome d'**A'Space OS V5**, organis
 
 ### 7. [`07_Edge_CoolEmbrl_VPS/`](./07_Edge_CoolEmbrl_VPS) — Synchronisation CoolEmbrl (WSL2) & VPS via GitHub Actions
 * [`sync_coolembrl_and_vps.py`](./07_Edge_CoolEmbrl_VPS/sync_coolembrl_and_vps.py) — Orchestrateur de synchronisation et d'audit des 5 catégories de workflows GitHub Actions vers CoolEmbrl WSL et le VPS distant.
+
+---
+
+## État réel de `factory.ps1 subagents` (honnêteté)
+
+* `run`, `chain`, `send`, `resume` **n'exécutent rien** : aucun exécuteur n'est branché. `run`/`chain` enregistrent des étapes `queued` dans `factory.sqlite` (`{previous}` reste non résolu) ; `send` stocke seulement le message (`queued: true`, `delivered: false`) ; `resume` liste les étapes en attente sans changer leurs statuts.
+* `run -Writer` pose un verrou dans `writer_locks` ; `release -Worktree <chemin> [-Wid <wid>]` le libère, et un verrou plus vieux que `-LockTtlHours` (6 h par défaut) est considéré périmé et remplacé.
+* Reçu commun : [`schemas/receipt.schema.json`](./schemas/receipt.schema.json) (JSON Schema 2020-12) + [`receipt.py`](./receipt.py) (`validate(receipt) -> list[str]`, stdlib seule). Règle : `verdict: "verified"` exige au moins un check et tous les `exit_code == 0`.
+* Tests : `python -m unittest discover -s 02_Factory/tests` (lancés aussi par l'étape 8 de `checks.ps1`).

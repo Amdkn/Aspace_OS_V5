@@ -233,7 +233,7 @@ Lorsque **Gemini 3.8 Flash** prend le relais (ou opère en mode rapide), il comp
 - `GEMINI.md` : contrat natif Gemini / Antigravity (`agy`) incluant la distillation Argon × Fable 5 pour Gemini 3.8 Flash.
 - `00_Memoire/AGENTS.md` : contrat détaillé de la mémoire évolutive V5 (WikiLLM + OKF v0.2 + Graphify + DOX).
 - `01_Forkable/AGENTS.md` : contrat du Jumeau Numérique CEO 24/7 (`01_Forkable/FKB00_Runtime/automaton`) et de Cube Farm 3 Étages OS (`01_Forkable/FKB03_3DWorlds/cubefarm`).
-- `CLAUDE.md` : miroir opérationnel pour les outils qui chargent `CLAUDE.md` en priorité.
+- `CLAUDE.md` : pointeur (`@AGENTS.md`) pour les outils qui chargent `CLAUDE.md` en priorité ; aucune duplication du contrat.
 - `02_Factory/config.json` & `02_Factory/factory.ps1` : colonne vertébrale ADW & Durable Subagents de l'Aspace Software Factory.
 - `00_Memoire/bundle/index.md` : point d'entrée de toutes les pages de concepts V5 (`aspace-factory.md`, `pi-durable-subagents.md`, `fable5-traces.md`, `vscode-antifragile.md`, `herdr.md`, `outils-memoire.md`, `regles-utilisateur.md`, `contexte-v5.md`, `ambition-modo-de-volar.md`, `aspace-3os-holons.md`, `ceo-automaton-cubefarm.md`, `argon-flash38-distillation.md`).
 - `00_Memoire/bundle/templates/ambition-mission-template.md` : template canonique de compilation d’intention en mission experte continue.
