@@ -1,7 +1,8 @@
 import hashlib
+import json
 import unittest
 
-from admission import preflight
+from admission import preflight, preflight_bundle
 
 
 def sha(label):
@@ -74,6 +75,47 @@ class AdmissionTests(unittest.TestCase):
     def test_no_missing_split_or_boolean_timestamp(self):
         self.rows[-1]["target_observed_at"] = True
         self.assertIn("missing valid rows in a required split", self.run_check())
+
+
+class BundleTests(unittest.TestCase):
+    def setUp(self):
+        demo = AdmissionTests()
+        demo.setUp()
+        self.payload = b"synthetic fixture bytes only"
+        self.artifact = hashlib.sha256(self.payload).hexdigest()
+        self.blobs = {self.artifact: self.payload}
+        self.receipts = {self.artifact: dict(demo.receipts[demo.key],
+                                            artifact_sha256=self.artifact)}
+        for row in demo.rows:
+            row["artifact_sha256"] = self.artifact
+        self.manifest = json.dumps(demo.rows).encode("utf-8")
+        self.approval = hashlib.sha256(self.manifest).hexdigest()
+
+    def bundle(self):
+        return preflight_bundle(self.manifest, self.approval, self.blobs,
+                                self.receipts, mode="training")
+
+    def test_matching_metadata_and_artifact_bytes(self):
+        self.assertEqual(self.bundle(), [])
+
+    def test_changed_manifest_even_if_equivalent_rejected(self):
+        self.manifest += b"\n"
+        self.assertEqual(self.bundle(), ["manifest bytes do not match the approved digest"])
+
+    def test_missing_or_changed_artifact_rejected_without_echo(self):
+        for blobs in ({}, {self.artifact: b"synthetic substituted payload"}):
+            with self.subTest(present=bool(blobs)):
+                self.blobs = blobs
+                self.assertEqual(self.bundle(), ["artifact[0]: missing or byte digest mismatch"])
+
+    def test_duplicate_json_members_rejected_even_if_digest_matches(self):
+        self.manifest = b'[{"split":"train","split":"test"}]'
+        self.approval = hashlib.sha256(self.manifest).hexdigest()
+        self.assertEqual(self.bundle(), ["invalid manifest JSON"])
+
+    def test_approved_hash_does_not_override_provenance(self):
+        self.receipts[self.artifact]["source_kind"] = "agent_trace"
+        self.assertIn("row[0]: source not admitted for training", self.bundle())
 
 
 if __name__ == "__main__":

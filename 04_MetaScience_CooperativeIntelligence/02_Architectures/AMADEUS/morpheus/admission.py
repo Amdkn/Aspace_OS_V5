@@ -6,6 +6,8 @@ verify privacy, load payloads, or confer authority to export or train.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 
 _SPLITS = ("train", "validation", "test")
@@ -83,4 +85,54 @@ def preflight(rows, reviewed_receipts, *, mode):
     for left, right in zip(_SPLITS, _SPLITS[1:]):
         if spans[left] and spans[right] and max(t for _, t in spans[left]) >= min(f for f, _ in spans[right]):
             errors.append(f"temporal overlap: {left}/{right}")
+    return errors
+
+
+_MAX_MANIFEST_BYTES = 8 * 1024 * 1024
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON member")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(_):
+    raise ValueError("non-finite JSON constant")
+
+
+def preflight_bundle(manifest, approved_manifest_sha256, artifact_bytes,
+                     reviewed_receipts, *, mode):
+    """Bind preflight to approved manifest bytes and each referenced artifact.
+
+    The caller must obtain the manifest digest and receipts from its independent
+    review channel, not from the bundle being checked. The trusted manifest
+    carries the row-to-artifact mapping; artifacts are hashed without decoding.
+    This verifies integrity, not authorship or permission to use the data.
+    """
+    if not isinstance(manifest, bytes) or len(manifest) > _MAX_MANIFEST_BYTES:
+        return ["expected bounded manifest bytes"]
+    if not _digest(approved_manifest_sha256):
+        return ["missing approved manifest digest"]
+    if hashlib.sha256(manifest).hexdigest() != approved_manifest_sha256:
+        return ["manifest bytes do not match the approved digest"]
+    try:
+        rows = json.loads(manifest.decode("utf-8"), object_pairs_hook=_unique_object,
+                          parse_constant=_invalid_constant)
+    except (ValueError, RecursionError):
+        return ["invalid manifest JSON"]
+    errors = preflight(rows, reviewed_receipts, mode=mode)
+    if errors:
+        return errors
+    if not isinstance(artifact_bytes, dict):
+        return ["expected artifact byte mapping"]
+    # Dict preserves first occurrence; each artifact is hashed once.
+    needed = dict.fromkeys(row["artifact_sha256"] for row in rows)
+    for idx, digest in enumerate(needed):
+        payload = artifact_bytes.get(digest)
+        if not isinstance(payload, bytes) or hashlib.sha256(payload).hexdigest() != digest:
+            errors.append(f"artifact[{idx}]: missing or byte digest mismatch")
     return errors
