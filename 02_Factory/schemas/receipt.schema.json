@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aspace.local/schemas/receipt.schema.json",
+  "title": "Reçu d'exécution commun (Factory)",
+  "description": "Format commun de reçu pour tous les harnais. Règle hors schéma (appliquée par receipt.py) : verdict 'verified' exige au moins un check et tous les exit_code == 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "request_id", "agent", "harness", "model", "inputs_sha256", "diff_sha256", "checks", "verdict", "cost", "created_at"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "request_id": { "type": "string", "minLength": 1 },
+    "agent": { "type": "string", "minLength": 1 },
+    "harness": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "inputs_sha256": { "$ref": "#/$defs/sha256" },
+    "diff_sha256": { "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "command", "exit_code", "output_sha256"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "command": { "type": "string", "minLength": 1 },
+          "exit_code": { "type": "integer" },
+          "output_sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "verdict": { "enum": ["pending", "verified", "rejected"] },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["usd", "tokens"],
+      "properties": {
+        "usd": { "type": ["number", "null"], "minimum": 0 },
+        "tokens": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

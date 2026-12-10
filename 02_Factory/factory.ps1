@@ -21,6 +21,7 @@ param(
   [string]$RequestId = "",
   [string]$Worktree = "",
   [bool]$Writer = $true,
+  [int]$LockTtlHours = 6,
   [int]$Tail = 0,
   [string]$Grep = "",
   [string]$Note = "",
@@ -212,37 +213,61 @@ con.commit()
         $w = if ($Wid) { $Wid } else { "wid-" + (Get-Date -Format "yyyyMMdd-HHmmss") }
         $reqId = if ($RequestId) { $RequestId } else { "req-$w" }
         $wrInt = if ($Writer) { 1 } else { 0 }
+        # py:run — HONNÊTE : enregistre l'intention (statut « queued »), ne lance AUCUN processus.
         @'
-import sqlite3, sys, json
-db, wid, req_id, agent, harness, task, writer, wt, now, pool_chain, pool_first = sys.argv[1:12]
+import sqlite3, sys, json, re
+from datetime import datetime, timezone, timedelta
+db, wid, req_id, agent, harness, task, writer, wt, now, pool_chain, pool_first, ttl_h = sys.argv[1:13]
 writer = int(writer)
+ttl_h = float(ttl_h)
+
+def parse_ts(s):
+    # PowerShell "o" : 7 décimales + offset ; Python ne garantit que 6 décimales.
+    s = re.sub(r"(\.\d{6})\d+", r"\1", s)
+    d = datetime.fromisoformat(s)
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
 con = sqlite3.connect(db)
 cur = con.cursor()
 existing = cur.execute("SELECT wid, status FROM durable_workflows WHERE request_id = ?", (req_id,)).fetchone()
 if existing:
     print(json.dumps({"wid": existing[0], "status": existing[1], "idempotentReplay": True}))
     sys.exit(0)
-lock_holder = cur.execute("SELECT holder_wid, holder_key FROM writer_locks WHERE worktree = ?", (wt,)).fetchone()
-step_status = "running"
+lock_holder = cur.execute("SELECT holder_wid, holder_key, acquired_at FROM writer_locks WHERE worktree = ?", (wt,)).fetchone()
+stale_replaced = None
 if writer and lock_holder and lock_holder[0] != wid:
-    step_status = f"waiting for writer lock: {wt} held by {lock_holder[0]}/{lock_holder[1]}"
-else:
-    if writer:
-        cur.execute("INSERT OR REPLACE INTO writer_locks VALUES (?,?,?,?)", (wt, wid, "step-1", now))
+    try:
+        age = parse_ts(now) - parse_ts(lock_holder[2])
+        stale = age > timedelta(hours=ttl_h)
+    except Exception:
+        stale = True  # horodatage illisible : verrou considéré périmé
+    if stale:
+        stale_replaced = f"{lock_holder[0]}/{lock_holder[1]}"
+        lock_holder = None
+step_status = "queued"
+step_output = "Enregistré, non exécuté : aucun exécuteur n'est branché."
+lock_acquired = False
+if writer and lock_holder and lock_holder[0] != wid:
+    step_output += f" Verrou writer {wt} détenu par {lock_holder[0]}/{lock_holder[1]}."
+elif writer:
+    cur.execute("INSERT OR REPLACE INTO writer_locks VALUES (?,?,?,?)", (wt, wid, "step-1", now))
+    lock_acquired = True
 cur.execute("INSERT INTO durable_workflows VALUES (?,?,?,?,?,?,?,?,?,?,?)",
   (wid, req_id, "conversation", "main", "single", step_status, pool_chain, pool_first, task[:60], now, now))
 cur.execute("INSERT INTO durable_steps VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-  (wid, "step-1", 1, agent, harness, task, writer, wt, "", step_status, "safe", "Checkpoint committed before execution.", "[]", 1, now))
+  (wid, "step-1", 1, agent, harness, task, writer, wt, "", step_status, "safe", step_output, "[]", 1, now))
 cur.execute("INSERT INTO events (ticket_id, phase, actor, verdict, detail, ts) VALUES (?,?,?,?,?,?)",
   (wid, "durable_subagent", f"{harness}:{agent}", step_status.upper(), task[:80], now))
 con.commit()
-print(json.dumps({"wid": wid, "key": "step-1", "agent": agent, "harness": harness, "status": step_status, "writerLock": bool(writer)}))
-'@ | python - $dbPath $w $reqId $Agent $Harness $Task $wrInt $Worktree $now $poolChain $poolFirst
+print(json.dumps({"wid": wid, "key": "step-1", "agent": agent, "harness": harness, "status": step_status,
+                  "executed": False, "note": step_output, "writerLock": lock_acquired, "staleLockReplaced": stale_replaced}))
+'@ | python - $dbPath $w $reqId $Agent $Harness $Task $wrInt $Worktree $now $poolChain $poolFirst $LockTtlHours
       }
       "chain" {
         if (-not $ChainJson) { throw "Usage: factory.ps1 subagents -Action chain -ChainJson '[...]'" }
         $w = if ($Wid) { $Wid } else { "wid-" + (Get-Date -Format "yyyyMMdd-HHmmss") }
         $reqId = if ($RequestId) { $RequestId } else { "req-$w" }
+        # py:chain — HONNÊTE : aucune sortie d'étape n'existe ; {previous} reste non résolu, tout est « queued ».
         @'
 import sqlite3, sys, json
 db, wid, req_id, chain_raw, harness, wt, now, pool_chain, pool_first = sys.argv[1:10]
@@ -250,23 +275,27 @@ steps = json.loads(chain_raw)
 con = sqlite3.connect(db)
 cur = con.cursor()
 cur.execute("INSERT OR IGNORE INTO durable_workflows VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-  (wid, req_id, "conversation", "main", "chain", "running", pool_chain, pool_first, f"chain({len(steps)} steps)", now, now))
-prev_out = "Initial context"
+  (wid, req_id, "conversation", "main", "chain", "queued", pool_chain, pool_first, f"chain({len(steps)} steps)", now, now))
+prev_key = None
 for idx, s in enumerate(steps, 1):
     ag = s.get("agent", "worker")
-    tk = s.get("task", "").replace("{previous}", prev_out)
+    tk = s.get("task", "")  # {previous} laissé tel quel : aucune sortie réelle à injecter
     wr = 1 if s.get("writer", ag not in ["reviewer", "scout", "reviewer-code", "reviewer-security", "reviewer-ux-ui", "reviewer-drift"]) else 0
     key = s.get("key", f"step-{idx}")
-    st = "running" if idx == 1 else "queued"
+    out = "Enregistré, non exécuté : aucun exécuteur n'est branché."
+    if prev_key:
+        out += f" En attente de l'étape précédente ({prev_key}) ; {{previous}} non résolu."
     cur.execute("INSERT OR REPLACE INTO durable_steps VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      (wid, key, idx, ag, harness, tk, wr, wt, "", st, "safe", f"Checkpoint {key} ready", "[]", 1, now))
-    prev_out = f"[Output of {key} ({ag})]"
+      (wid, key, idx, ag, harness, tk, wr, wt, "", "queued", "safe", out, "[]", 1, now))
+    prev_key = key
 con.commit()
-print(json.dumps({"wid": wid, "mode": "chain", "steps": len(steps), "status": "running"}))
+print(json.dumps({"wid": wid, "mode": "chain", "steps": len(steps), "status": "queued", "executed": False,
+                  "note": "Enregistré, non exécuté : aucun exécuteur n'est branché ; {previous} non résolu."}))
 '@ | python - $dbPath $w $reqId $ChainJson $Harness $Worktree $now $poolChain $poolFirst
       }
       "send" {
         if (-not $To -or -not $Message) { throw "Usage: factory.ps1 subagents -Action send -To <wid/key> -Kind steer|notify -Message <msg>" }
+        # py:send — HONNÊTE : le message est seulement stocké (steers_json), jamais délivré à un processus.
         @'
 import sqlite3, sys, json
 db, to_ref, kind, msg, now = sys.argv[1:6]
@@ -276,7 +305,10 @@ key = parts[1] if len(parts) > 1 else "step-1"
 con = sqlite3.connect(db)
 cur = con.cursor()
 row = cur.execute("SELECT steers_json FROM durable_steps WHERE wid=? AND step_key=?", (wid, key)).fetchone()
-steers = json.loads(row[0]) if row and row[0] else []
+if not row:
+    print(json.dumps({"to": f"{wid}/{key}", "kind": kind, "queued": False, "delivered": False, "error": "étape introuvable"}))
+    sys.exit(1)
+steers = json.loads(row[0]) if row[0] else []
 if kind == "steer":
     # Latest steer replaces pending unapplied steers (pi-durable-subagents out-of-order steer rule)
     steers = [s for s in steers if s.get("kind") != "steer"]
@@ -284,24 +316,41 @@ steers.append({"kind": kind, "message": msg, "ts": now})
 cur.execute("UPDATE durable_steps SET steers_json=?, updated_at=? WHERE wid=? AND step_key=?", (json.dumps(steers), now, wid, key))
 cur.execute("UPDATE durable_workflows SET updated_at=? WHERE wid=?", (now, wid))
 con.commit()
-print(json.dumps({"to": f"{wid}/{key}", "kind": kind, "delivered": True, "activeQueueLength": len(steers)}))
+print(json.dumps({"to": f"{wid}/{key}", "kind": kind, "queued": True, "delivered": False,
+                  "note": "Stocké seulement ; aucun processus ne le lit.", "activeQueueLength": len(steers)}))
 '@ | python - $dbPath $To $Kind $Message $now
       }
       "resume" {
+        # py:resume — HONNÊTE : ne relance rien et ne bascule aucun statut ; liste ce qui est en attente.
         @'
 import sqlite3, sys, json
 db, wid, now = sys.argv[1:4]
 con = sqlite3.connect(db)
 cur = con.cursor()
-if wid:
-    cur.execute("UPDATE durable_workflows SET status='running', updated_at=? WHERE wid=?", (now, wid))
-    cur.execute("UPDATE durable_steps SET status='running', updated_at=? WHERE wid=? AND status IN ('paused','interrupted','asking')", (now, wid))
-else:
-    cur.execute("UPDATE durable_workflows SET status='running', updated_at=? WHERE status IN ('paused','interrupted')", (now,))
-con.commit()
-rows = cur.execute("SELECT wid, status, labels FROM durable_workflows WHERE status='running'").fetchall()
-print(json.dumps({"resumed": [{"wid": r[0], "status": r[1], "labels": r[2]} for r in rows]}))
+q = "SELECT wid, step_key, agent, status FROM durable_steps WHERE status IN ('queued','paused','interrupted','asking')"
+rows = cur.execute(q + (" AND wid=?" if wid else "") + " ORDER BY wid, seq", (wid,) if wid else ()).fetchall()
+print(json.dumps({"resumed": False, "note": "Aucun exécuteur branché : rien n'a été relancé, statuts inchangés.",
+                  "pendingSteps": [{"wid": r[0], "key": r[1], "agent": r[2], "status": r[3]} for r in rows]}))
 '@ | python - $dbPath $Wid $now
+      }
+      "release" {
+        # py:release — libère le verrou writer d'un worktree (et de ce wid si -Wid est donné).
+        @'
+import sqlite3, sys, json
+db, wt, wid, now = sys.argv[1:5]
+con = sqlite3.connect(db)
+cur = con.cursor()
+if wid:
+    cur.execute("DELETE FROM writer_locks WHERE worktree=? AND holder_wid=?", (wt, wid))
+else:
+    cur.execute("DELETE FROM writer_locks WHERE worktree=?", (wt,))
+n = cur.rowcount
+if n:
+    cur.execute("INSERT INTO events (ticket_id, phase, actor, verdict, detail, ts) VALUES (?,?,?,?,?,?)",
+      (wid or "-", "writer_lock", "factory", "RELEASED", wt[:80], now))
+con.commit()
+print(json.dumps({"worktree": wt, "wid": wid or None, "released": n > 0}))
+'@ | python - $dbPath $Worktree $Wid $now
       }
       "handoff" {
         @'
