@@ -114,7 +114,20 @@ class Ledger:
             con.execute("UPDATE durable_steps SET status=?, output=?, updated_at=? WHERE wid=? AND step_key=?",
                         (status, output, n, self.wid, agent))
             if self.has_wf:
-                con.execute("UPDATE durable_workflows SET status=?, updated_at=? WHERE wid=?", (status, n, self.wid))
+                statuses = {row[0] for row in con.execute(
+                    "SELECT DISTINCT status FROM durable_steps WHERE wid=?", (self.wid,)
+                )}
+                # Aggregate in the same SQLite transaction as the step update.
+                if statuses == {"done"}:
+                    workflow_status = "done"
+                elif statuses == {"queued"}:
+                    workflow_status = "queued"
+                elif statuses and statuses <= {"done", "failed"}:
+                    workflow_status = "failed"
+                else:
+                    workflow_status = "running"
+                con.execute("UPDATE durable_workflows SET status=?, updated_at=? WHERE wid=?",
+                            (workflow_status, n, self.wid))
         self._run(f)
 
 
