@@ -55,6 +55,36 @@ class ReceiptTests(unittest.TestCase):
             self.assertTrue(validate(r), copy.deepcopy(r))
         self.assertTrue(validate([]))
 
+    def test_timestamp_requires_explicit_timezone_and_valid_clock(self):
+        for stamp in ("2026-12-10", "2026-12-10T10:00:00",
+                      "2026-12-10 10:00:00Z", "2026-12-10T10:00:00+01:99",
+                      "2026-02-30T10:00:00Z", "2026-12-10T10:00:00Z\n"):
+            with self.subTest(stamp=stamp):
+                self.assertTrue(any(e.startswith("created_at:") for e in
+                                    validate(dict(good(), created_at=stamp))))
+        for stamp in ("2026-12-10T10:00:00Z", "2026-12-10t10:00:00z",
+                      "2026-12-10T10:00:00.123456789-05:00"):
+            with self.subTest(stamp=stamp):
+                self.assertEqual(validate(dict(good(), created_at=stamp)), [])
+
+    def test_cost_rejects_non_finite_floats(self):
+        for usd in (float("inf"), float("-inf"), float("nan")):
+            with self.subTest(usd=usd):
+                r = good()
+                r["cost"]["usd"] = usd
+                self.assertTrue(any(e.startswith("cost.usd:") for e in validate(r)))
+        r = good()
+        r["cost"]["usd"] = 10**400
+        self.assertEqual(validate(r), [])
+
+    def test_hashes_reject_terminal_newline(self):
+        for field in ("inputs_sha256", "diff_sha256", "output_sha256"):
+            with self.subTest(field=field):
+                r = good()
+                target = r["checks"][0] if field == "output_sha256" else r
+                target[field] = H + "\n"
+                self.assertTrue(any(field in e for e in validate(r)))
+
     def test_schema_file_is_valid_json_and_aligned(self):
         schema = json.loads((Path(__file__).resolve().parent.parent / "schemas" / "receipt.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")

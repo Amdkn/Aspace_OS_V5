@@ -51,3 +51,8 @@ jobs:
         if: matrix.category == '01_Kernel_Gates'
         working-directory: 04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/neo_replay
         run: python3 -m unittest -v test_replay test_fiber_fixture
+
+      - name: Verify Morpheus fixture admission and reject it for training
+        if: matrix.category == '01_Kernel_Gates'
+        working-directory: 04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/morpheus
+        run: python3 -m unittest -v test_admission test_wp01_fixture

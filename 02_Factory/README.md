@@ -49,3 +49,27 @@ Ce répertoire contient l'usine logicielle autonome d'**A'Space OS V5**, organis
 * `run -Writer` pose un verrou dans `writer_locks` ; `release -Worktree <chemin> [-Wid <wid>]` le libère, et un verrou plus vieux que `-LockTtlHours` (6 h par défaut) est considéré périmé et remplacé.
 * Reçu commun : [`schemas/receipt.schema.json`](./schemas/receipt.schema.json) (JSON Schema 2020-12) + [`receipt.py`](./receipt.py) (`validate(receipt) -> list[str]`, stdlib seule). Règle : `verdict: "verified"` exige au moins un check et tous les `exit_code == 0`.
 * Tests : `python -m unittest discover -s 02_Factory/tests` (lancés aussi par l'étape 8 de `checks.ps1`).
+
+## Dispatch réel (`dispatch.py`)
+
+Contrairement à `factory.ps1 subagents` (qui n'enregistre que des étapes `queued`), `dispatch.py` **lance vraiment** des agents CLI, chacun dans son worktree git (`.worktrees/<wid>-<agent>`, branche `dispatch/<wid>-<agent>`), en parallèle, puis juge le résultat par des vérifications indépendantes.
+
+Commandes (Windows, depuis la racine du dépôt) :
+
+```powershell
+# Voir ce qui serait lancé, sans rien créer
+python 02_Factory/dispatch.py --agent codex --agent gemini --task "..." --verify "python -m unittest discover -s 02_Factory/tests" --dry-run
+# Lancer pour de vrai
+python 02_Factory/dispatch.py --agent codex --agent gemini --task "..." --verify "python -m unittest discover -s 02_Factory/tests"
+# Options : --repo <chemin> --base <ref> --timeout 1800 --keep-worktree (--verify est répétable et obligatoire hors --dry-run)
+```
+
+Exécuteurs : section `executors` de `config.json` (`cmd` avec `{prompt}` / `{worktree}`, `cwd`, `timeout_s`, `env`). Défauts, flags vérifiés dans la doc officielle (via Context7, 2026-12-10) :
+* `codex exec --sandbox workspace-write --cd {worktree} {prompt}` — source : `openai/codex` (`shared_options.rs`) ; `--full-auto` n'existe plus dans les sources courantes.
+* `gemini --approval-mode yolo --skip-trust -p {prompt}` — source : `google-gemini/gemini-cli` (`docs/cli/cli-reference.md`) ; `--yolo` est déprécié.
+
+Sorties par agent dans `02_Factory/jobs/<wid>/<agent>/` : `agent.log`, `diff.patch`, `check-N.log`, `receipt.json` (schéma commun, validé par `receipt.py`) et `result.json` (raison du verdict, PID, code de sortie). Si `factory.sqlite` et la table `durable_steps` existent, l'intention (`queued`), le PID réel (`running`) puis `done`/`failed` y sont consignés ; sinon le journal est ignoré sans erreur.
+
+**Vérifié par le code** : le processus agent a réellement été lancé (PID, code de sortie, timeout avec arrêt forcé) ; le diff (fichiers nouveaux inclus) est capturé et hashé ; chaque `--verify` s'exécute dans le worktree et son code de sortie est celui du reçu. `verified` = code agent 0 + diff non vide + au moins 1 check + tous les checks à 0 ; sinon `rejected` avec la raison. Binaire absent : aucun lancement, `rejected` « exécuteur introuvable ». Les worktrees des agents rejetés sont retirés (branche et `diff.patch` conservés) ; ceux des agents vérifiés restent pour relecture/fusion par le propriétaire.
+
+**Non vérifié** : la qualité du diff au-delà de vos `--verify` ; le modèle réellement utilisé et le coût (`null` / « inconnu » dans le reçu) ; la sécurité du sandbox de l'agent (c'est celui du CLI). Les flags Codex/Gemini viennent de la doc, non d'un essai sur les vrais binaires. Les commandes `--verify` s'exécutent avec `shell=True` : elles viennent du propriétaire, jamais de l'agent. Rien n'est fusionné automatiquement.
