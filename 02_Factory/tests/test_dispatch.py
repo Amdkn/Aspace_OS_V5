@@ -158,6 +158,32 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(r["verdict"], "rejected")
         self.assertIn("timeout", r["reason"])
 
+    def test_workflow_status_aggregates_all_steps_in_any_completion_order(self):
+        with sqlite3.connect(self.db) as con:
+            con.executescript(DDL)
+            cases = (
+                (("failed", "done"), "failed"),
+                (("done", "failed"), "failed"),
+                (("done", "done"), "done"),
+                (("failed", "failed"), "failed"),
+            )
+            for index, (step_states, expected) in enumerate(cases):
+                with self.subTest(step_states=step_states):
+                    wid = f"aggregate-{index}"
+                    led = dispatch.Ledger(self.db, wid, "synthetic test")
+                    led.queued(1, "first", "test-wt-1")
+                    led.queued(2, "second", "test-wt-2")
+                    def workflow_status():
+                        return con.execute("SELECT status FROM durable_workflows WHERE wid=?",
+                                           (wid,)).fetchone()[0]
+                    self.assertEqual(workflow_status(), "queued")
+                    led.update("first", "running", "started")
+                    self.assertEqual(workflow_status(), "running")
+                    led.update("first", step_states[0], "first finished")
+                    intermediate = workflow_status()
+                    led.update("second", step_states[1], "second finished")
+                    self.assertEqual((intermediate, workflow_status()), ("running", expected))
+
     def test_default_config_executors(self):
         ex = dispatch.load_executors()
         for name in ("codex", "gemini"):
