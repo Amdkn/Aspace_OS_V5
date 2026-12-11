@@ -1,10 +1,10 @@
-name: "Aspace n8n Primitive & GWS Life-OS Orchestrator (Scion Sparse)"
+name: "Aspace Life OS · Workspace readiness report"
 
 on:
   workflow_dispatch:
     inputs:
       life_os_vessel:
-        description: "Vaisseau Life OS à synchroniser via Google Workspace CLI (gws)"
+        description: "Vaisseau Life OS dont le plan est à examiner"
         required: true
         default: "ALL_6_VESSELS"
         type: choice
@@ -17,14 +17,17 @@ on:
           - 25_GTD_Cerritos
           - 26_DEAL_Protostar
       action_type:
-        description: "Action n8n à exécuter"
+        description: "Mode du rapport (compatibilité : sync-cockpit produit un plan)"
         required: true
         default: "sync-cockpit"
   repository_dispatch:
     types: [gws_webhook_trigger, supabase_event, make_activepieces_bridge]
   schedule:
-    # Synchronisation Matinale (06h00 UTC) & Soirée (21h00 UTC — hors sanctuaire nocturne Beth 00h00-05h00)
+    # Rapports planifiés à 06h00 et 21h00 UTC ; aucune synchronisation.
     - cron: "0 6,21 * * *"
+
+permissions:
+  contents: read
 
 concurrency:
   group: aspace-n8n-gws-${{ github.ref }}
@@ -43,6 +46,7 @@ jobs:
       - name: "Scion Sparse Checkout (00_Memoire, 01_Forkable/FKB00_Runtime/00_A0_Core & 02_Factory uniquement)"
         uses: actions/checkout@v7
         with:
+          persist-credentials: false
           sparse-checkout: |
             00_Memoire
             01_Forkable/FKB00_Runtime/00_A0_Core
@@ -54,27 +58,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: "Core Node : Audit FreeComputeAPI & Quotas"
+      - name: "Render FreeCompute plan (no provider calls)"
         run: |
-          python 01_Forkable/FKB00_Runtime/00_A0_Core/aspace_freecompute_router.py webhook 30
+          python - <<'PY'
+          import json
+          import runpy
 
-      - name: "App & AI Cluster Nodes : Dispatch Life OS Vessels via GWS CLI"
+          router = runpy.run_path("01_Forkable/FKB00_Runtime/00_A0_Core/aspace_freecompute_router.py",
+                                  run_name="v5_freecompute_plan")
+          decision = router["select_compute"]("webhook", 30)
+          decision.pop("atomic_teardown_contract", None)
+          print(json.dumps({"mode": "plan_only", "dispatch_decision": decision,
+                            "codespace_effects": "NOT_ATTEMPTED"}, indent=2))
+          PY
+
+      - name: "Render Life OS readiness report (no Workspace sync)"
         env:
-          GWS_CREDENTIALS_JSON: ${{ secrets.GWS_CREDENTIALS_JSON }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          V5_EVENT: ${{ github.event_name }}
+          V5_VESSEL: ${{ inputs.life_os_vessel || 'ALL_6_VESSELS' }}
+          V5_ACTION: ${{ inputs.action_type || 'sync-cockpit' }}
         run: |
           python 02_Factory/gws_lifeos_n8n_dispatcher.py \
-            --event "${{ github.event_name }}" \
-            --vessel "${{ inputs.life_os_vessel || 'ALL_6_VESSELS' }}" \
-            --action "${{ inputs.action_type || 'sync-cockpit' }}"
-
-      - name: "Stop Hook Atomique : Extinction Garantie des Codespaces Oubliés"
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          echo "Vérification et arrêt atomique des Codespaces inactifs..."
-          gh codespace stop --all || true
+            --event "$V5_EVENT" \
+            --vessel "$V5_VESSEL" \
+            --action "$V5_ACTION" --stdout-only
+          printf '%s\n' '### Life OS readiness' \
+            'This run reports a plan or local CLI availability. Google Workspace authentication and synchronization were not performed.' \
+            'This job does not create or stop any Codespaces.' >> "$GITHUB_STEP_SUMMARY"
