@@ -49,6 +49,24 @@ jobs:
           python3 02_Factory/07_Edge_CoolEmbrl_VPS/sync_coolembrl_and_vps.py --self-test
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
+      - name: Resolve Edge deployment target
+        id: edge-target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          TARGET_INPUT: ${{ inputs.deploy_target }}
+        run: |
+          case "$EVENT_NAME" in
+            push) target=all ;;
+            workflow_dispatch) target="$TARGET_INPUT" ;;
+            *) printf '%s\n' 'Unsupported Edge deployment event.' >&2; exit 1 ;;
+          esac
+          case "$target" in
+            all) printf '%s\n' 'ssh=true' 'coolify=true' 'coolembrl=true' ;;
+            vps_ssh) printf '%s\n' 'ssh=true' 'coolify=false' 'coolembrl=false' ;;
+            coolembrl_webhook) printf '%s\n' 'ssh=false' 'coolify=false' 'coolembrl=true' ;;
+            *) printf '%s\n' 'Invalid Edge deployment target.' >&2; exit 1 ;;
+          esac >> "$GITHUB_OUTPUT"
+
       - name: Sync to VPS / CoolEmbrl Edge via SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -56,7 +74,7 @@ jobs:
           VPS_USER: ${{ secrets.VPS_USER }}
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
           COOLEMBRL_WEBHOOK_URL: ${{ secrets.COOLEMBRL_WEBHOOK_URL }}
-        if: env.VPS_HOST != '' && env.SSH_PRIVATE_KEY != ''
+        if: steps.edge-target.outputs.ssh == 'true' && env.VPS_HOST != '' && env.SSH_PRIVATE_KEY != ''
         run: |
           mkdir -p ~/.ssh
           echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
@@ -69,14 +87,17 @@ jobs:
           echo "Vérification du démon EGM Gateway (:31415) & Superviseur Cordis sur le VPS..."
           ssh "$VPS_USER@$VPS_HOST" "cd ~/Aspace_OS_V5 && python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --self-test && python3 02_Factory/01_Kernel_Gates/daemon_supervisor_cordis.py"
 
-      - name: Trigger CoolEmbrl / Coolify Edge Webhooks (if configured)
+      - name: Trigger CoolEmbrl / Coolify Edge Webhooks (if selected and configured)
+        if: steps.edge-target.outputs.coolify == 'true' || steps.edge-target.outputs.coolembrl == 'true'
         env:
+          ENABLE_COOLIFY: ${{ steps.edge-target.outputs.coolify }}
+          ENABLE_COOLEMBRL: ${{ steps.edge-target.outputs.coolembrl }}
           COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
           COOLEMBRL_WEBHOOK_URL: ${{ secrets.COOLEMBRL_WEBHOOK_URL }}
         run: |
-          if [ -n "$COOLIFY_WEBHOOK_URL" ]; then
+          if [ "$ENABLE_COOLIFY" = true ] && [ -n "$COOLIFY_WEBHOOK_URL" ]; then
             curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL" || true
           fi
-          if [ -n "$COOLEMBRL_WEBHOOK_URL" ]; then
+          if [ "$ENABLE_COOLEMBRL" = true ] && [ -n "$COOLEMBRL_WEBHOOK_URL" ]; then
             curl -fsSL -X POST "$COOLEMBRL_WEBHOOK_URL" || true
           fi
