@@ -59,6 +59,7 @@ pwsh -NoProfile -File 02_Factory/factory.ps1 subagents -Action status -Wid "<wid
 pwsh -NoProfile -File 02_Factory/factory.ps1 subagents -Action resume
 pwsh -NoProfile -File 02_Factory/factory.ps1 subagents -Action handoff -Note "<note de handoff>"
 pwsh -NoProfile -File 02_Factory/factory.ps1 subagents -Action search-history -Query "<mot-clé>"
+python 02_Factory/dispatch.py --agent codex --agent gemini --task "<mandat>" --verify "<cmd>"   # exécution RÉELLE : worktree isolé par agent, diff + checks indépendants, reçu validé (voir 02_Factory/README.md « Dispatch réel »)
 ```
 
 ---

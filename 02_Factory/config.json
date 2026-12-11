@@ -49,6 +49,11 @@
     "pi": { "cmd": ["pi", "--approve"], "orchestrators": ["herdr", "orca", "vscode"], "config": ".pi/settings.json" },
     "antigravity": { "cmd": ["agy", "--dangerously-skip-permissions"], "orchestrators": ["herdr", "vscode"] }
   },
+  "executors": {
+    "_source": "Flags vérifiés via la doc Context7 le 2026-12-10. Codex: github.com/openai/codex (codex-rs/utils/cli/src/shared_options.rs) : `codex exec` non interactif ; --sandbox/-s workspace-write ; --cd/-C <DIR> ; --full-auto n'existe plus dans les sources courantes. Gemini: github.com/google-gemini/gemini-cli (docs/cli/cli-reference.md) : -p/--prompt = mode non interactif, --approval-mode yolo (--yolo déprécié), --skip-trust. Non testés sur les vrais binaires (absents du bac à sable de développement).",
+    "codex": { "cmd": ["codex", "exec", "--sandbox", "workspace-write", "--cd", "{worktree}", "{prompt}"], "cwd": "{worktree}", "timeout_s": 1800, "env": {} },
+    "gemini": { "cmd": ["gemini", "--approval-mode", "yolo", "--skip-trust", "-p", "{prompt}"], "cwd": "{worktree}", "timeout_s": 1800, "env": {} }
+  },
   "modelPool": {
     "chain": ["freellmapi/auto", "claude-sonnet-4-5", "qwen3.8-max", "gemini-3.8-flash", "deepseek-v4-flash"],
     "firstLink": { "endpoint": "127.0.0.1:31415", "model": "freellmapi/auto" },
