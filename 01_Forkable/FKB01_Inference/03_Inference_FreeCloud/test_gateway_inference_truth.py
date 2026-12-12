@@ -17,7 +17,7 @@ def completion(content):
 
 
 class InferenceTruth(unittest.TestCase):
-    def request(self, upstream, payload=None, expect_calls=1):
+    def request(self, upstream, payload=None, expect_calls=1, raw=None, headers=None):
         ledger = Mock()
         ledger.select_healthy_provider.return_value = {
             "provider_id": "fixture", "endpoint": "http://127.0.0.1:1/test"}
@@ -34,9 +34,10 @@ class InferenceTruth(unittest.TestCase):
                 try:
                     client = http.client.HTTPConnection(*server.server_address, timeout=3)
                     try:
-                        client.request("POST", "/v1/chat/completions", json.dumps(
+                        body = raw if raw is not None else json.dumps(
                             {"messages": [{"role": "user", "content": "synthetic"}]}
-                            if payload is None else payload))
+                            if payload is None else payload)
+                        client.request("POST", "/v1/chat/completions", body, headers=headers or {})
                         response = client.getresponse()
                         result = response.status, json.load(response)
                     finally:
@@ -47,6 +48,21 @@ class InferenceTruth(unittest.TestCase):
         self.assertEqual(source.call_count, expect_calls)
         return (*result, ledger.record_outcome.call_args.args[1]
                 if ledger.record_outcome.called else None, source)
+
+    def test_malformed_chat_json_is_rejected_before_routing(self):
+        for raw in ("", "{", "null", "[]", '{"messages":[false]}', b'\xff'):
+            with self.subTest(raw=raw):
+                status, body, outcome, _ = self.request(None, raw=raw, expect_calls=0)
+                self.assertEqual(status, 400)
+                self.assertEqual(body["error"]["code"], "invalid_chat_request")
+                self.assertIsNone(outcome)
+
+    def test_rejects_oversize_before_reading_the_body(self):
+        status, body, outcome, _ = self.request(
+            None, raw="", headers={"Content-Length":"1048577"}, expect_calls=0)
+        self.assertEqual(status, 413)
+        self.assertEqual(body["error"]["code"], "chat_body_too_large")
+        self.assertIsNone(outcome)
 
     def test_fiber_envelope_preserves_prompt_without_forwarding_lease(self):
         payload = {"model": "test-model", "messages": [{"role": "user", "content": "hello"}]}

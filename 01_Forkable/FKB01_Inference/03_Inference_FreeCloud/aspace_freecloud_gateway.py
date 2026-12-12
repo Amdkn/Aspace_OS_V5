@@ -338,11 +338,23 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
-        length = int(self.headers.get("Content-Length", "0"))
-        raw_body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
-        payload = json.loads(raw_body) if raw_body else {}
-
         if self.path == "/v1/chat/completions":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 0:
+                    raise ValueError("negative body length")
+                if length > 1024 * 1024:
+                    self._send_json(413, {"error": {"code": "chat_body_too_large"}})
+                    return
+                raw_body = self.rfile.read(length)
+                if len(raw_body) != length:
+                    raise ValueError("truncated body")
+                payload = json.loads(raw_body)
+                if not isinstance(payload, dict):
+                    raise ValueError("chat body must be an object")
+            except (ValueError, UnicodeError):
+                self._send_json(400, {"error": {"code": "invalid_chat_request"}})
+                return
             # Fiber sends a transport envelope; only the nested inference input
             # belongs upstream. Routing and lease metadata stay on loopback.
             if isinstance(payload, dict) and ("fiber_id" in payload or "lease_token" in payload):
@@ -353,6 +365,10 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
                     self._send_json(400, {"error": {"code": "invalid_chat_envelope"}})
                     return
                 payload = request
+            messages = payload.get("messages")
+            if not isinstance(messages, list) or not all(isinstance(message, dict) for message in messages):
+                self._send_json(400, {"error": {"code": "invalid_chat_request"}})
+                return
             result = ROUTER.dispatch_chat_completion(payload)
             self._send_json(503 if "error" in result else 200, result)
             return
