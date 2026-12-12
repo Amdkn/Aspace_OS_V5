@@ -1,0 +1,497 @@
+[
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 28,
+      "expected_refreshes": 0,
+      "initial_sha256": "e692a6b4605d1945dc2d79a150d220afe3431b60af89fc4c00002d43d0c733e4",
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 28,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 32,
+      "expected_refreshes": 1,
+      "initial_sha256": "d60fd793b057b7b95a7abaf85378235f48411ebd9519e872598ff830ed048fdf",
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 29,
+      "expected_refreshes": 1,
+      "initial_sha256": "22be131b6f624afce5a0e2ddd8b5e0c66090d4750b67e93ff333793954b05024",
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 28,
+      "expected_refreshes": 0,
+      "initial_sha256": "83bc14164b05f5b316205936d64acc59cbbe3887f2b250bd1f7000a6724be61f",
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 28,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 32,
+      "expected_refreshes": 1,
+      "initial_sha256": "041e1f587497823621b090a2481c4056d539dd2b80b21a3f80fbccb53333b66c",
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 29,
+      "expected_refreshes": 1,
+      "initial_sha256": "3305f6548f166498674277530b9e19d3f863df80134bd15c7ff94e43730525ab",
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 28,
+      "expected_refreshes": 0,
+      "initial_sha256": "d160bb53a4caa6b7c407da6ae8ab3163ebd5e48339d86f834c9011a61dac57fd",
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 28,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 32,
+      "expected_refreshes": 1,
+      "initial_sha256": "7ce67b380bef6f8f3e41b67bb49a9178857606a80babfca1c8c33869f0325e3c",
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 29,
+      "expected_refreshes": 1,
+      "initial_sha256": "6780a46e88cb37ef864011c11f8405d140d644f134d72032c3e6d103d35c5154",
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 32,
+      "expected_refreshes": 0,
+      "initial_sha256": "e7ee5fa67aa50942226290352009f7f4dd86ef6f177dbbbcd516dc7daa8c1435",
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 36,
+      "expected_refreshes": 1,
+      "initial_sha256": "bcf86d00d27fd0e838cc3ebd7231c6a2be5ac30e7a59649bb671afbd8b0208d0",
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 36,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 33,
+      "expected_refreshes": 1,
+      "initial_sha256": "967bfd5205b4844aaf16fa4a1e344caf31b62d297acf13553036f7b90d8d56f5",
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 32,
+      "expected_refreshes": 0,
+      "initial_sha256": "b8f91b2c19b570bfe64e068a548dfbffc656064b349b0082ab3fed512c803359",
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 36,
+      "expected_refreshes": 1,
+      "initial_sha256": "abc884a1994ea7dcd13a6edcce98c107312e8246432c81c08f2b5c4e771dfab8",
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 36,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 33,
+      "expected_refreshes": 1,
+      "initial_sha256": "1b59d07470f45d95c46a7391414eb5d7f857c5f8f82e345f60bc12aa9b914566",
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": null,
+      "expected_conflicts": 0,
+      "expected_cost": 32,
+      "expected_refreshes": 0,
+      "initial_sha256": "66e8d8e76472c982f7163cf27e0550e92ac80598bd369ab24258e1226d53bbc4",
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 32,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 0,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 1,
+      "expected_conflicts": 1,
+      "expected_cost": 36,
+      "expected_refreshes": 1,
+      "initial_sha256": "cac158e26ac4b3ac069c329fcd9ae21001d8412ee79aa1bac465f59366505a30",
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 1,
+      "cost": 36,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "bump_at": 2,
+      "expected_conflicts": 0,
+      "expected_cost": 33,
+      "expected_refreshes": 1,
+      "initial_sha256": "000dbe79c4c84688ebeef45e1161abd718d8921eeae796582f2232acbd1b81c2",
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "conflicts": 0,
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "refreshes": 1,
+      "status": "COMMITTED"
+    }
+  }
+]

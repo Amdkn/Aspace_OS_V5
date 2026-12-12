@@ -11,6 +11,7 @@ import cyclic_world_holdout as cyclic
 import false_success_world_holdout as false_success
 import interruption_world_holdout as interruption
 import orphan_world_holdout as orphan
+import version_conflict_world_holdout as version_conflict
 
 HERE = Path(__file__).resolve().parent
 SUITES = (
@@ -18,6 +19,7 @@ SUITES = (
     ("interruption_world", interruption.manifest, 90, 36),
     ("false_success_world", false_success.freeze, 90, 36),
     ("cyclic_world", cyclic.freeze, 90, 36),
+    ("version_conflict_world", version_conflict.freeze, 45, 18),
 )
 
 
