@@ -178,15 +178,18 @@ def run_agent(job: dict) -> dict:
             "timed_out": timed_out, "error": None, "argv": argv}
 
 
-def collect_diff(wt: Path, base_sha: str, outdir: Path):
+def snapshot_diff(wt: Path, base_sha: str) -> bytes:
     git(wt, "add", "-A", "-N")
-    r = git(wt, "diff", "--binary", base_sha, text=False)
-    data = r.stdout
+    return git(wt, "diff", "--binary", base_sha, text=False).stdout
+
+
+def collect_diff(wt: Path, base_sha: str, outdir: Path):
+    data = snapshot_diff(wt, base_sha)
     (outdir / "diff.patch").write_bytes(data)
     return len(data), (sha256_bytes(data) if data else None)
 
 
-def run_checks(verifies, wt: Path, outdir: Path, timeout):
+def run_checks(verifies, wt: Path, outdir: Path, timeout, base_sha: str, expected_sha):
     checks = []
     for i, cmd in enumerate(verifies, 1):
         try:
@@ -197,17 +200,21 @@ def run_checks(verifies, wt: Path, outdir: Path, timeout):
             code, out = 124, (e.stdout or b"") + b"\n[dispatch] timeout du check\n"
         (outdir / f"check-{i}.log").write_bytes(out)
         checks.append({"name": f"verify-{i}", "command": cmd, "exit_code": code, "output_sha256": sha256_bytes(out)})
-    return checks
+        post = snapshot_diff(wt, base_sha)
+        if (sha256_bytes(post) if post else None) != expected_sha:
+            (outdir / "diff.after-check.patch").write_bytes(post)
+            return checks, f"diff modifié pendant verify-{i} : le reçu ne peut pas vérifier ce résultat"
+    return checks, None
 
 
 def process_agent(job: dict) -> dict:
     agent, wt, outdir = job["agent"], job["worktree"], job["outdir"]
     led = job["ledger"]
     res = run_agent(job)
-    diff_size, diff_sha, checks = 0, None, []
+    diff_size, diff_sha, checks, check_drift = 0, None, [], None
     if res["launched"]:
         diff_size, diff_sha = collect_diff(wt, job["base_sha"], outdir)
-        checks = run_checks(job["verify"], wt, outdir, job["timeout"])
+        checks, check_drift = run_checks(job["verify"], wt, outdir, job["timeout"], job["base_sha"], diff_sha)
     # Verdict : jamais « verified » sans preuve.
     reason = None
     if not res["launched"]:
@@ -216,6 +223,8 @@ def process_agent(job: dict) -> dict:
         reason = f"timeout après {job['timeout']}s (processus tué)"
     elif res["exit_code"] != 0:
         reason = f"l'agent a quitté avec le code {res['exit_code']}"
+    elif check_drift:
+        reason = check_drift
     elif diff_sha is None:
         reason = "diff vide : l'agent n'a rien modifié"
     elif not checks:
