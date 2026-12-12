@@ -91,6 +91,31 @@ class DispatchTests(unittest.TestCase):
         self.assertTrue((Path(r["job_dir"]) / "diff.patch").exists())  # diff conservé
         self.assertTrue(subprocess.run(["git", "-C", str(self.repo), "rev-parse", "--verify", r["branch"]], capture_output=True).returncode == 0)
 
+    def test_worktree_drift_before_next_check_rejects_and_preserves_both_diffs(self):
+        sqlite3.connect(self.db).executescript(DDL)
+        out = self.run_d(["fake"], {"fake": self.ex()}, verify=[
+            "python -c \"import pathlib; pathlib.Path('hello.txt').write_text('check changed output')\"",
+            "python -c \"import pathlib; pathlib.Path('second-check-ran').touch()\"",
+        ], keep_worktree=True)
+        result = out["results"][0]
+        self.assertEqual(result["verdict"], "rejected")
+        self.assertEqual(out["acceptable"], [])
+        self.assertIn("diff modifié", result["reason"])
+        self.assertEqual(result["checks_run"], 1)
+        worktree = Path(result["worktree"])
+        self.assertFalse((worktree / "second-check-ran").exists())
+        job_dir = Path(result["job_dir"])
+        initial = (job_dir / "diff.patch").read_bytes()
+        changed = (job_dir / "diff.after-check.patch").read_bytes()
+        self.assertIn(b"check changed output", changed)
+        self.assertNotIn(b"check changed output", initial)
+        recorded = json.loads((job_dir / "receipt.json").read_text(encoding="utf-8"))
+        self.assertEqual(recorded["diff_sha256"], dispatch.sha256_bytes(initial))
+        self.assertEqual(recorded["checks"][0]["exit_code"], 0)
+        self.assertEqual(receipt.validate(recorded), [])
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("select status from durable_workflows").fetchone()[0], "failed")
+
     def test_keep_worktree_on_rejected(self):
         out = self.run_d(["fake"], {"fake": self.ex()}, verify=["python -c \"import sys; sys.exit(1)\""], keep_worktree=True)
         self.assertTrue(Path(out["results"][0]["worktree"]).exists())

@@ -5,7 +5,7 @@
 Orchestrateur GitHub-as-n8n Primitive × Google Workspace CLI (gws) pour Life OS 2026.
 Implémente explicitement les 5 Familles de Nœuds n8n (YouTube oYiIB8GGadQ) :
   1. Trigger Nodes    (Webhooks GitHub, Cron, GWS Push Notifications)
-  2. Core Nodes       (Code, HTTP Request, If/Switch, Merge, Crypto HMAC-SHA256)
+  2. Core Nodes       (Code, HTTP Request, If/Switch, Merge, empreinte SHA-256 non signée)
   3. App Nodes        (Google Workspace CLI : Slides, Sheets, Calendar, Drive, Docs, Tasks, Chat + Supabase + Slack/Discord)
   4. AI Cluster Nodes (Root Agent A0 + Memory MCP + Tools via FreeLLMAPI :31415)
   5. Community Nodes  (Aspace-Factory-App Scion Sparse-Checkout & FreeComputeAPI Router)
@@ -72,10 +72,18 @@ LIFE_OS_GWS_MAP = {
 }
 
 
+VESSEL_CHOICES = ("ALL_6_VESSELS", *LIFE_OS_GWS_MAP)
+REPORT_ACTIONS = ("sync-cockpit", "live-probe")
+
+
 class N8nFiveFamiliesEngine:
     """Exécute un workflow selon la topologie exacte des 5 familles de nœuds n8n."""
 
     def __init__(self, event_source: str, vessel: str, action: str) -> None:
+        if vessel not in VESSEL_CHOICES:
+            raise ValueError("unknown Life OS vessel")
+        if action not in REPORT_ACTIONS:
+            raise ValueError("unsupported Life OS report action")
         self.event_source = event_source
         self.vessel = vessel
         self.action = action
@@ -99,12 +107,13 @@ class N8nFiveFamiliesEngine:
         )
         digest = hashlib.sha256(
             json.dumps(trigger_payload, sort_keys=True).encode("utf-8")
-        ).hexdigest()[:16]
+        ).hexdigest()
         return {
             "family": "2_Core_Node",
-            "logic": "Switch_By_LifeOS_Vessel + HMAC_Receipt",
+            "logic": "Switch_By_LifeOS_Vessel",
             "resolved_vessels": vessels,
-            "canary_receipt_r10": f"R10-N8N-{digest}",
+            "evidence_kind": "PLAN_ONLY",
+            "unsigned_trigger_sha256": digest,
         }
 
     # 3. APP NODES (Google Workspace CLI + Supabase + Slack/Discord)
@@ -195,8 +204,9 @@ class N8nFiveFamiliesEngine:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Aspace GitHub-as-n8n GWS Dispatcher")
     parser.add_argument("--event", default="manual_or_ci_trigger")
-    parser.add_argument("--vessel", default="ALL_6_VESSELS")
-    parser.add_argument("--action", default="sync-cockpit", help=(
+    parser.add_argument("--vessel", default="ALL_6_VESSELS", choices=VESSEL_CHOICES)
+    parser.add_argument("--action", default="sync-cockpit",
+                        choices=(*REPORT_ACTIONS, "ipbd-cycle-preview"), help=(
         "Use ipbd-cycle-preview for an offline full 12WY cycle from explicit JSON "
         "on stdin. This mode renders to stdout and never dispatches or persists."
     ))
