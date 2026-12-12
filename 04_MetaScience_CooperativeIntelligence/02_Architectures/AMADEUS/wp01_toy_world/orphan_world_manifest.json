@@ -1,0 +1,467 @@
+[
+  {
+    "initial_sha256": "c129dd3bb9b818e15d5bab68de6fd968cb4cf75e70c4f8174b3d1fe4448bd686",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "4801395a741380ce165dfccdf30a663984910fe40812b5c0a0ebe09ef54b7f6a",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      3
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "b86c72f527ec9c48bde3e4495a3362dbf2a138b18be226e5d3559e6c9d962c5e",
+    "minimal_cost": 18,
+    "orphan_indices": [
+      1,
+      3
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "37a1f21258498a7c6646596316eb337143cab57e6d13245bfd1cb7917a1ac50b",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "a8394c3b01e91360c56f03c2cc7116d3a21f39ff5a30eb560d6786b230794218",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      3
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "cdb367aad6e340a3994bf4f55d1635683328ce9d0ee43892bcf4a2ab825f73f3",
+    "minimal_cost": 18,
+    "orphan_indices": [
+      1,
+      3
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "25839cf5caaeaea0e0673768dc96d5745173d47d1ede098a5157b1c4b0996b21",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "977120a7ec503db8c9630c5800d55811ee90a23427e979f7379d7d965860008d",
+    "minimal_cost": 17,
+    "orphan_indices": [
+      3
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "1f524cf20e1999b3a07c4e9ad878555b3eececde6ba895cb2828b4e6f9cb66fe",
+    "minimal_cost": 18,
+    "orphan_indices": [
+      1,
+      3
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 4
+  },
+  {
+    "initial_sha256": "be1b6e5df4e587d24fb60a5e7b5979b3db248c4dd7afcedd625450b71f6a5f54",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "132b5c68b5e78115a99a0a4a2917ae12833f651c8b68219d5cd5b83854ca0b75",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      4
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "4109029e058f4c2ac4d26d01c9ab1d0a5e8ef550486edd4794d8e00d15a9d47f",
+    "minimal_cost": 22,
+    "orphan_indices": [
+      1,
+      4
+    ],
+    "shape": "chain",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "03aaa7507efb3be0aa23de44866163fd58f9cc7736544a216236389781a8e8d8",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "4bba24ea4c2b4172773888eaca9b99a95a9802df6c1a34685416f25a561b2101",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      4
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "c1af8103bc32110ff62ef85d30b917d677b905c1f6ceb45647e23b31688f4d14",
+    "minimal_cost": 22,
+    "orphan_indices": [
+      1,
+      4
+    ],
+    "shape": "join",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "f3b532ebb68a2e85c9164a3b074c8bcb1bb14fb294a58109f7393d0588fcbdd0",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "300d4b6844adecc5e4fbcb567bd14cda4a65825a889ac7560c3f200645222420",
+    "minimal_cost": 21,
+    "orphan_indices": [
+      4
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "92a2a3a052d510eed993127d39b45504b5d429bc9e0255715f8acb4584abb487",
+    "minimal_cost": 22,
+    "orphan_indices": [
+      1,
+      4
+    ],
+    "shape": "parallel",
+    "split": "train",
+    "width": 5
+  },
+  {
+    "initial_sha256": "2bd916366e93c2b840411e024f93e1a0f10601f91f6492e9286ca6f388482e3d",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "chain",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "725ef6d47d75154f2ee15c61aacea3f58b2c2edbf5edf90f0be431c1331fc79a",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      5
+    ],
+    "shape": "chain",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "06d23c237a0b123fc4fc7dbfb5dafaeadabcb2fe1a15322d3c778f4de76bce4b",
+    "minimal_cost": 26,
+    "orphan_indices": [
+      1,
+      5
+    ],
+    "shape": "chain",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "e444c4ef741f4f6940e55d55a73cdb81663414dc790196646d1a2ba2a087e661",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "join",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "8378d25cf41f5ba7c58611b936ce5ea887ec3b0c448ea51c965c3af16b0e4fe0",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      5
+    ],
+    "shape": "join",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "f04c8f2d7a785ce9988d9dc4bc8f1ccfff7a0ddeb34b91380e5b2369579d9bdd",
+    "minimal_cost": 26,
+    "orphan_indices": [
+      1,
+      5
+    ],
+    "shape": "join",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "82d2a07da3f7a4925e032d5e006a78e8651de200968ba09336aa935b811e9036",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "parallel",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "6fe740d579827c78f82bdfd95753a77af6340cf673e2d8d34a3d7bdc6496758b",
+    "minimal_cost": 25,
+    "orphan_indices": [
+      5
+    ],
+    "shape": "parallel",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "21d8a699c2674822fc1f63394d0dacaf25b555ee02da2351517df835f8dc6694",
+    "minimal_cost": 26,
+    "orphan_indices": [
+      1,
+      5
+    ],
+    "shape": "parallel",
+    "split": "validation",
+    "width": 6
+  },
+  {
+    "initial_sha256": "bdcc3ce0657aff3439955f072475f6f94c319e82f624f1c7a2c70c794e7ced0f",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "90cfaeb263c23c6fd84eaac92fa5bbe75437b1097bd582258bf3dfceb41fa588",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      6
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "5a730bad21a4861e4f40bb0b055e03c1f68a911bdb55c2462ce76e4390ad4372",
+    "minimal_cost": 30,
+    "orphan_indices": [
+      1,
+      6
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "0c4be8bac9caeeb4608d76c9604bf44fa9b94973c4690181fef78e4fe72e25aa",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "82daaf3788a5453f19bbb1f6e2d4c1f97dd32ebe50b3a882e8d43d723ce71ab1",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      6
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "7a0ab15bb5539ca7c4d76626ab77bff915cd9ed87d3b1d52e93615a55cd0cffd",
+    "minimal_cost": 30,
+    "orphan_indices": [
+      1,
+      6
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "f12065e2da1ebf4f761ff8c3e7e7520bb9af23c3459ff92fd9f8458763155c77",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "fe83044f2ef0753fa97d81d05f2e0ac876ac368ec6b8c6d731587b46dc99276d",
+    "minimal_cost": 29,
+    "orphan_indices": [
+      6
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "e89d43f16313e8ac6f7d18c3c1fd1fdb0c050690451531426285d784adb77346",
+    "minimal_cost": 30,
+    "orphan_indices": [
+      1,
+      6
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 7
+  },
+  {
+    "initial_sha256": "a736fe6ec5cefcfe5a5471663a36160a484eb953769c795e51763ed8bac9c324",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "1dd0f7f073a6e66d5cd73335694005cf0ba028726e7a55b9f5c1affeb97d0519",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      7
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "4cc9cab3d8b08fb5758c8541d9fc4a34acce908cf352ffa3051245626872e341",
+    "minimal_cost": 34,
+    "orphan_indices": [
+      1,
+      7
+    ],
+    "shape": "chain",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "2d1a98c3a0dae819c58e3f750e5a5b4b770a0ec9f2b9a4466ea7e96f691bf75f",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "669f8c5a06d928d4807dac42015fa2aaf9f27e280f0c183cc44cc14bbe489389",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      7
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "89d32f85cf3f7d2fc7d78ecdb81e14d9b61940c787f668f9d7ca8bed1e537143",
+    "minimal_cost": 34,
+    "orphan_indices": [
+      1,
+      7
+    ],
+    "shape": "join",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "48fe7eae88e83ba4fa8704632ca032cf70cf3158edbf491ef61355d3131e98f4",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      0
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "4fb9134fa568a6bfb653040304da79058da95722b84050c8a95970e99cd6dd9c",
+    "minimal_cost": 33,
+    "orphan_indices": [
+      7
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 8
+  },
+  {
+    "initial_sha256": "1154c1d902c6c613a91314d3e253b2fd74896f29d5bc9de4af287779eab1e7ba",
+    "minimal_cost": 34,
+    "orphan_indices": [
+      1,
+      7
+    ],
+    "shape": "parallel",
+    "split": "test",
+    "width": 8
+  }
+]

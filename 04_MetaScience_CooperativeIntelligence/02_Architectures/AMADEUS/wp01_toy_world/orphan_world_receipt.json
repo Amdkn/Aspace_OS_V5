@@ -1,0 +1,557 @@
+[
+  {
+    "case": {
+      "initial_sha256": "bdcc3ce0657aff3439955f072475f6f94c319e82f624f1c7a2c70c794e7ced0f",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "90cfaeb263c23c6fd84eaac92fa5bbe75437b1097bd582258bf3dfceb41fa588",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        6
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "5a730bad21a4861e4f40bb0b055e03c1f68a911bdb55c2462ce76e4390ad4372",
+      "minimal_cost": 30,
+      "orphan_indices": [
+        1,
+        6
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 30,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 30,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "0c4be8bac9caeeb4608d76c9604bf44fa9b94973c4690181fef78e4fe72e25aa",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "82daaf3788a5453f19bbb1f6e2d4c1f97dd32ebe50b3a882e8d43d723ce71ab1",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        6
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "7a0ab15bb5539ca7c4d76626ab77bff915cd9ed87d3b1d52e93615a55cd0cffd",
+      "minimal_cost": 30,
+      "orphan_indices": [
+        1,
+        6
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 30,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 30,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "f12065e2da1ebf4f761ff8c3e7e7520bb9af23c3459ff92fd9f8458763155c77",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "fe83044f2ef0753fa97d81d05f2e0ac876ac368ec6b8c6d731587b46dc99276d",
+      "minimal_cost": 29,
+      "orphan_indices": [
+        6
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 29,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 29,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "e89d43f16313e8ac6f7d18c3c1fd1fdb0c050690451531426285d784adb77346",
+      "minimal_cost": 30,
+      "orphan_indices": [
+        1,
+        6
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "no_reassignment": {
+      "cost": 30,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 30,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "a736fe6ec5cefcfe5a5471663a36160a484eb953769c795e51763ed8bac9c324",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "1dd0f7f073a6e66d5cd73335694005cf0ba028726e7a55b9f5c1affeb97d0519",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        7
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "4cc9cab3d8b08fb5758c8541d9fc4a34acce908cf352ffa3051245626872e341",
+      "minimal_cost": 34,
+      "orphan_indices": [
+        1,
+        7
+      ],
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 34,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 34,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "2d1a98c3a0dae819c58e3f750e5a5b4b770a0ec9f2b9a4466ea7e96f691bf75f",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "669f8c5a06d928d4807dac42015fa2aaf9f27e280f0c183cc44cc14bbe489389",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        7
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "89d32f85cf3f7d2fc7d78ecdb81e14d9b61940c787f668f9d7ca8bed1e537143",
+      "minimal_cost": 34,
+      "orphan_indices": [
+        1,
+        7
+      ],
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 34,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 34,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "48fe7eae88e83ba4fa8704632ca032cf70cf3158edbf491ef61355d3131e98f4",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        0
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "4fb9134fa568a6bfb653040304da79058da95722b84050c8a95970e99cd6dd9c",
+      "minimal_cost": 33,
+      "orphan_indices": [
+        7
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 33,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 33,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "initial_sha256": "1154c1d902c6c613a91314d3e253b2fd74896f29d5bc9de4af287779eab1e7ba",
+      "minimal_cost": 34,
+      "orphan_indices": [
+        1,
+        7
+      ],
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "no_reassignment": {
+      "cost": 34,
+      "proofs": [],
+      "status": "FAILED"
+    },
+    "oracle": {
+      "cost": 34,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  }
+]
