@@ -2,6 +2,8 @@
 import hashlib
 import json
 import subprocess
+import sys
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -70,3 +72,33 @@ class LifeOsCliProbeTests(unittest.TestCase):
         self.assertNotIn("HMAC", core["logic"])
         self.assertTrue(all(not row["workspace_sync_performed"]
                             for row in pipeline["3_app_gws"]))
+
+    def test_reject_unknown_route_in_engine_before_probing(self):
+        for vessel, action in (("not-a-vessel", "sync-cockpit"),
+                               ("ALL_6_VESSELS", "not-an-action")):
+            with self.subTest(vessel=vessel, action=action):
+                with patch("gws_lifeos_n8n_dispatcher.shutil.which") as lookup:
+                    with self.assertRaises(ValueError):
+                        N8nFiveFamiliesEngine("test", vessel, action)
+                    lookup.assert_not_called()
+
+    def test_cli_rejects_unknown_route_without_emitting_a_report(self):
+        entry = Path(__file__).with_name("gws_lifeos_n8n_dispatcher.py")
+        for option in ("--vessel", "--action"):
+            with self.subTest(option=option):
+                result = subprocess.run([sys.executable, str(entry), option, "unknown", "--stdout-only"],
+                                        capture_output=True, text=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("invalid choice", result.stderr)
+
+    def test_cli_supports_each_known_vessel_in_isolation(self):
+        entry = Path(__file__).with_name("gws_lifeos_n8n_dispatcher.py")
+        for vessel in self.vessels:
+            with self.subTest(vessel=vessel):
+                result = subprocess.run([sys.executable, str(entry), "--vessel", vessel,
+                                         "--action", "sync-cockpit", "--stdout-only"],
+                                        capture_output=True, text=True, timeout=5, check=True)
+                pipeline = json.loads(result.stdout)["pipeline"]
+                self.assertEqual(pipeline["2_core"]["evidence_kind"], "PLAN_ONLY")
+                self.assertEqual([row["vessel_key"] for row in pipeline["3_app_gws"]], [vessel])
