@@ -1,4 +1,5 @@
 """Local contract tests for honest gateway outcomes; no upstream network."""
+from concurrent.futures import ThreadPoolExecutor
 import http.client
 import json
 from pathlib import Path
@@ -126,6 +127,50 @@ class InferenceTruth(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body["choices"], sample["choices"])
         self.assertTrue(upstream_ok)
+
+    def test_queue_claims_are_unique_and_committed_before_http_response(self):
+        class TestServer(ThreadingHTTPServer):
+            request_queue_size = 40
+        with TemporaryDirectory() as directory:
+            ledger = g.ElephantStateLedger(Path(directory) / "claim.db")
+            now = 100
+            with ledger._connect() as db:
+                db.executemany("""INSERT INTO goldfish_missions (
+                    mission_id,target_submodule,holon_owner,area_code,runner_target,
+                    goldfish_prompt,validation_cmd,created_at) VALUES (?,?,?,?,?,?,?,?)""",
+                    [(f"fixture-{i}","local","test","test","local","not executed","unused",now)
+                     for i in range(3)])
+            with patch.object(g,"LEDGER",ledger), patch.object(g.urllib.request,"urlopen") as upstream:
+                with TestServer(("127.0.0.1",0),g.AspaceGatewayHandler) as server:
+                    thread=threading.Thread(target=server.serve_forever,
+                        kwargs={"poll_interval":.01},daemon=True)
+                    thread.start()
+                    try:
+                        def consume(_):
+                            client=http.client.HTTPConnection(*server.server_address,timeout=10)
+                            try:
+                                client.request("GET","/v1/egm/next-mission")
+                                response=client.getresponse()
+                                self.assertEqual(response.status,200)
+                                row=json.load(response)["mission"]
+                                if row is not None:
+                                    with ledger._connect() as other:
+                                        persisted=other.execute("select status from goldfish_missions where mission_id=?",
+                                            (row["mission_id"],)).fetchone()[0]
+                                    return row["mission_id"], row["status"], persisted
+                                return None
+                            finally:
+                                client.close()
+                        with ThreadPoolExecutor(max_workers=12) as pool:
+                            results=list(pool.map(consume,range(24)))
+                    finally:
+                        server.shutdown()
+                        thread.join()
+                upstream.assert_not_called()
+            claimed=[x for x in results if x]
+            self.assertEqual([x[0] for x in sorted(claimed)],[f"fixture-{i}" for i in range(3)])
+            self.assertEqual({x[1:] for x in claimed},{("DISPATCHED","DISPATCHED")})
+            self.assertEqual(results.count(None),21)
 
 
 if __name__ == "__main__":

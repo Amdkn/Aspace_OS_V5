@@ -132,6 +132,22 @@ class ElephantStateLedger:
                     (now, provider_id),
                 )
 
+    def claim_next_mission(self) -> dict[str, Any] | None:
+        """Reserve one queue row and commit before exposing it to a consumer."""
+        with self._connect() as conn:
+            # A short write transaction serializes selection and transition.
+            # Do not hold the transaction open while replying over HTTP.
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM goldfish_missions WHERE status='QUEUED' "
+                "ORDER BY created_at ASC, mission_id ASC LIMIT 1"
+            ).fetchone()
+            if row is None:
+                return None
+            conn.execute("UPDATE goldfish_missions SET status='DISPATCHED' WHERE mission_id=?",
+                         (row["mission_id"],))
+            return {**dict(row), "status": "DISPATCHED"}
+
     def enqueue_submodule_evolution_missions(self) -> int:
         """
         Scanne .gitmodules et génère des missions Goldfish
@@ -324,15 +340,7 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
             return
 
         if self.path == "/v1/egm/next-mission":
-            with LEDGER._connect() as conn:
-                row = conn.execute(
-                    "SELECT * FROM goldfish_missions WHERE status='QUEUED' ORDER BY created_at ASC LIMIT 1"
-                ).fetchone()
-                if not row:
-                    self._send_json(200, {"mission": None})
-                    return
-                conn.execute("UPDATE goldfish_missions SET status='DISPATCHED' WHERE mission_id=?", (row["mission_id"],))
-                self._send_json(200, {"mission": dict(row)})
+            self._send_json(200, {"mission": LEDGER.claim_next_mission()})
             return
 
         self._send_json(404, {"error": "Not found"})
