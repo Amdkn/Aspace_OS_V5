@@ -1,19 +1,12 @@
-name: "Aspace Factory · Autonomous EGM Goldfish & RigInfinity Dispatcher"
+name: "Aspace Factory · EGM & RigInfinity smoke checks"
 
 on:
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
-    inputs:
-      batch_size:
-        description: "Number of Goldfish missions to dispatch"
-        required: false
-        default: "10"
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
+  contents: read
 
 jobs:
   dispatch-goldfish-swarm:
@@ -22,15 +15,17 @@ jobs:
     steps:
       - name: Checkout A'Space OS V5
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Python 3.12
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Seed & Audit EGM Missions + RigInfinity Deterministic State
+      - name: Check disposable EGM inventory and local lease lifecycle
         run: |
-          python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --self-test
+          python3 02_Factory/01_Kernel_Gates/egm_gateway_inventory_smoke.py
           python3 01_Forkable/FKB00_Runtime/00_A0_Core/a0_holon_swarm_runtime.py
           python3 02_Factory/01_Kernel_Gates/daemon_supervisor_cordis.py --self-test
 
@@ -38,6 +33,6 @@ jobs:
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           ### EGM / RigInfinity smoke checks passed
-          - Gateway, lease sample and supervisor checks ran in this job.
+          - Gateway inventory was replayed in disposable SQLite without calling an inference provider. Local lease and supervisor smoke checks ran separately.
           - This green run is not a receipt for an external Goldfish/Jules dispatch or a delivered mission.
           EOF
