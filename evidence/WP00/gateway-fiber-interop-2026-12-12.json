@@ -1,0 +1,27 @@
+{
+  "schema": "aspace.wp00.gateway-fiber-interop.v1",
+  "source_commit": "54a3c95b34d01ad7ef10210a445ae535aaffc88c",
+  "scope": "Actual Node HttpLoopbackTransport over TCP loopback to actual Python AspaceGatewayHandler. Provider call is replaced with a local Python fixture; no live inference.",
+  "node_version": "24.24.0",
+  "cases": [
+    {
+      "label": "chat",
+      "http": 200,
+      "observed": "ok; expected completion and exact model/messages seen by fixture"
+    },
+    {
+      "label": "provider_timeout",
+      "http": 503,
+      "observed": "error; inference_unavailable; no choices"
+    },
+    {
+      "label": "non_chat_fiber_operation",
+      "http": 400,
+      "observed": "error; invalid_chat_envelope; no provider call"
+    }
+  ],
+  "provider_fixture_calls": 2,
+  "live_provider_calls": 0,
+  "lease_forwarded": false,
+  "status": "PASS"
+}
