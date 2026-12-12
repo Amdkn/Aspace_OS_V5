@@ -1,0 +1,31 @@
+{
+  "byte_identical_replays": 2,
+  "episodes": 48,
+  "limits": "Three new hand-designed DAGs; identical observations within each pair. Frozen hand policy, not Nano. No acquisition cost included.",
+  "result_sha256": "e05025ff8783e59406a5f0097f26bf1df68823cf4d18cf11742eb99e98c2450e",
+  "results": {
+    "alternate_version": {
+      "all_committed": true,
+      "totals": {
+        "frozen_history": 134,
+        "inspect": 137,
+        "reassign": 137,
+        "repair": 131,
+        "wait": 137
+      }
+    },
+    "primary_version": {
+      "all_committed": true,
+      "totals": {
+        "frozen_history": 131,
+        "inspect": 134,
+        "reassign": 137,
+        "repair": 140,
+        "wait": 137
+      }
+    }
+  },
+  "schema": "aspace.wp01.structural-cue-receipt.v1",
+  "script_commit": "88a361ce3bfe3ee02db506a9458c6226cd754a4f",
+  "worlds": 12
+}
