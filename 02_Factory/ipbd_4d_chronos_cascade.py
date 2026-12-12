@@ -10,6 +10,7 @@ Google Workspace, writes operational state, or enables a DEAL delegation.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -282,6 +283,21 @@ def preview_12wy_cycle(payload: object) -> dict:
         details = "; ".join(f"S{w:02d}: {', '.join(gaps)}" for w, gaps in missing)
         raise ValueError(f"calendar missing {sum(len(gaps) for _, gaps in missing)} cell(s): {details}")
 
+    # Canonicalize only validated data. Distinguish snapshot identity from an
+    # authorization, a signature or proof of freshness in Google Workspace.
+    canonical = {
+        "scores": {area: float(scores[area]) + 0.0 for area in areas},
+        "calendar": [
+            {**asdict(weeks[w][area]),
+             "planning_una_timeblocks_hours": float(weeks[w][area].planning_una_timeblocks_hours) + 0.0,
+             "planned_execution_rate": float(weeks[w][area].planned_execution_rate) + 0.0}
+            for w in weeks for area in areas
+        ],
+    }
+    encoded = json.dumps(canonical, ensure_ascii=False, sort_keys=True,
+                         separators=(",", ":"), allow_nan=False).encode("utf-8")
+    snapshot_sha256 = hashlib.sha256(b"aspace.lifeos.ipbd.12wy-input.v1\0" + encoded).hexdigest()
+
     output = []
     for w, entries in weeks.items():
         rows = engine.project_3d_sheets_to_4d_calendar(scores, list(entries.values()))
@@ -297,6 +313,7 @@ def preview_12wy_cycle(payload: object) -> dict:
     return {
         "schema": "aspace.lifeos.ipbd.12wy-preview.v1",
         "input_kind": "CALLER_SUPPLIED_SNAPSHOT",
+        "unsigned_snapshot_sha256": snapshot_sha256,
         "calculation_kind": "INDEPENDENT_WEEKLY_HEURISTIC_FROM_FIXED_BASELINE",
         "workspace_synced": False,
         "delegations_dispatched": 0,
@@ -310,7 +327,10 @@ def read_cycle_preview(stream) -> dict:
     raw = stream.read(65537)
     if len(raw) > 65536:
         raise ValueError("cycle input exceeds 64 KiB")
-    payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_fields)
+    try:
+        payload = json.loads(raw.decode("utf-8"), object_pairs_hook=_no_duplicate_fields)
+    except RecursionError as exc:
+        raise ValueError("cycle JSON nesting is too deep") from exc
     return preview_12wy_cycle(payload)
 
 

@@ -42,6 +42,39 @@ class CycleContractTests(unittest.TestCase):
         self.assertTrue(all(not d["muse_liberation_unlocked"]
                             for w in expected["weeks"] for d in w["domains"]))
 
+    def test_snapshot_identity_is_order_invariant_but_binds_each_input(self):
+        baseline = cycle_fixture()
+        baseline["scores"]["LD01"] = 0
+        digest = preview_12wy_cycle(baseline)["unsigned_snapshot_sha256"]
+        self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        reordered = deepcopy(baseline)
+        reordered["scores"] = dict(reversed(list(reordered["scores"].items())))
+        reordered["scores"]["LD01"] = -0.0
+        reordered["calendar"].reverse()
+        for row in reordered["calendar"]:
+            row["planning_una_timeblocks_hours"] = float(row["planning_una_timeblocks_hours"])
+        self.assertEqual(preview_12wy_cycle(reordered)["unsigned_snapshot_sha256"], digest)
+        for kind in ("score", "calendar"):
+            changed = deepcopy(baseline)
+            if kind == "score":
+                changed["scores"]["LD08"] = 0.71
+            else:
+                changed["calendar"][-1]["planned_execution_rate"] = 0.951
+            self.assertNotEqual(preview_12wy_cycle(changed)["unsigned_snapshot_sha256"], digest)
+
+    def test_cli_declines_nested_input_without_traceback_or_output(self):
+        script = Path(__file__).with_name("ipbd_4d_chronos_cascade.py")
+        run_with_small_stack = (
+            "import runpy, sys; sys.setrecursionlimit(250); "
+            "script = sys.argv.pop(1); runpy.run_path(script, run_name='__main__')"
+        )
+        proc = subprocess.run([sys.executable, "-c", run_with_small_stack, str(script), "--cycle-stdin"],
+                              input="[" * 1000 + "]" * 1000, text=True, capture_output=True)
+        self.assertEqual(proc.returncode, 2)
+        self.assertEqual(proc.stdout, "")
+        self.assertRegex(proc.stderr, "cycle JSON nesting is too deep|expected scores and calendar")
+        self.assertNotIn("Traceback", proc.stderr)
+
     def test_rejects_gaps_and_duplicate_cells(self):
         payload = cycle_fixture()
         for replacement in (None, deepcopy(payload["calendar"][1])):
