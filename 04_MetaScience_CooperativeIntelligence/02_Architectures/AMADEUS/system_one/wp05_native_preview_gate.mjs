@@ -8,14 +8,34 @@ const block = reason => ({ status: "NO_DISPATCH", reason });
 // Observation and proposal come from an untrusted caller. Only the adapter
 // installed by the runtime can provide the attestation bundle. An absent,
 // read-only, or failed adapter is never replaced by caller-supplied flags.
-export async function previewContinuation(input, { authenticate, now = Date.now } = {}) {
+export async function previewContinuation(input, { authenticate, now = Date.now, timeoutMs = 1000 } = {}) {
   if (!input || typeof authenticate !== "function") return block("NO_NATIVE_ATTESTATION");
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 5000) {
+    return block("INVALID_ATTESTATION_DEADLINE");
+  }
   const { missionId, version, verb } = input;
-  let bundle;
+  let bundle, timer;
+  const timeout = Symbol("attestation timeout");
+  const controller = new AbortController();
+  const deadline = performance.now() + timeoutMs;
   try {
-    bundle = await authenticate({ missionId, version });
+    bundle = await Promise.race([
+      new Promise(resolve => {
+        timer = setTimeout(() => {
+          resolve(timeout);
+          controller.abort();
+        }, timeoutMs);
+      }),
+      Promise.resolve().then(() => authenticate({ missionId, version, signal: controller.signal })),
+    ]);
   } catch {
     return block("NATIVE_ATTESTATION_UNAVAILABLE");
+  } finally {
+    clearTimeout(timer);
+  }
+  if (bundle === timeout || performance.now() >= deadline) {
+    controller.abort();
+    return block("NATIVE_ATTESTATION_TIMEOUT");
   }
   if (!bundle || !["NATIVE_RUNTIME", "OFFLINE_FIXTURE"].includes(bundle.scope)) {
     return block("NO_NATIVE_ATTESTATION");
@@ -66,7 +86,31 @@ export async function selfTest() {
   assert.equal((await attempt({ ...fixture, scope: "GITHUB_ARCHIVE" })).reason, "NO_NATIVE_ATTESTATION");
   assert.equal((await previewContinuation(request, { authenticate() { throw Error("offline"); } })).reason,
     "NATIVE_ATTESTATION_UNAVAILABLE");
-  return { public_replay_rows_denied: inputs.length, offline_assertions: 9,
+  let release, observed;
+  const held = new Promise(resolve => { release = resolve; });
+  const delayed = await previewContinuation(request, {
+    timeoutMs: 10, now: () => 100, authenticate({ signal }) {
+      observed = signal;
+      return held;
+    },
+  });
+  assert.deepEqual(delayed, block("NATIVE_ATTESTATION_TIMEOUT"));
+  assert.equal(observed.aborted, true);
+  release({ ...fixture, scope: "NATIVE_RUNTIME" }); // a late success must not reopen the attempt
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(delayed, block("NATIVE_ATTESTATION_TIMEOUT"));
+  assert.equal((await attempt(fixture)).status, "OFFLINE_TEST_ONLY");
+  assert.equal((await previewContinuation(request, { authenticate: () => fixture, timeoutMs: 0 })).reason,
+    "INVALID_ATTESTATION_DEADLINE");
+  const synchronousLate = await previewContinuation(request, {
+    timeoutMs: 1, now: () => 100, authenticate() {
+      const until = performance.now() + 5;
+      while (performance.now() < until) { /* delay the event loop in this fixture only */ }
+      return { ...fixture, scope: "NATIVE_RUNTIME" };
+    },
+  });
+  assert.deepEqual(synchronousLate, block("NATIVE_ATTESTATION_TIMEOUT"));
+  return { public_replay_rows_denied: inputs.length, offline_assertions: 15,
     native_adapter_provisioned: false, live_positive_controls: 0, live_dispatches: 0 };
 }
 if (process.argv.includes("--self-test")) console.log(JSON.stringify(await selfTest()));
