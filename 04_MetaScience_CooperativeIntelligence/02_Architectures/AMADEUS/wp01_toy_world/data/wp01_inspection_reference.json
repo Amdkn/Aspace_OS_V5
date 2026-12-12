@@ -1,0 +1,72 @@
+{
+  "best_fixed": {
+    "action": "inspect",
+    "cost_per_mission": "21"
+  },
+  "episodes": 24,
+  "late_cue_repair_break_even": "3/4",
+  "limits": "Matched synthetic world pairs, one initial choice then common oracle continuation. No signal measurement in production; the expected gains exclude acquisition cost.",
+  "schema": "aspace.wp01.inspection-reference.v1",
+  "symmetric_accuracy": [
+    {
+      "advantage_vs_best_fixed_per_mission": "0",
+      "cost_per_mission": "21",
+      "cue_accuracy": "1/2",
+      "policy": {
+        "early": "inspect",
+        "late": "inspect"
+      }
+    },
+    {
+      "advantage_vs_best_fixed_per_mission": "0",
+      "cost_per_mission": "21",
+      "cue_accuracy": "2/3",
+      "policy": {
+        "early": "inspect",
+        "late": "inspect"
+      }
+    },
+    {
+      "advantage_vs_best_fixed_per_mission": "0",
+      "cost_per_mission": "21",
+      "cue_accuracy": "3/4",
+      "policy": {
+        "early": "inspect",
+        "late": "inspect"
+      }
+    },
+    {
+      "advantage_vs_best_fixed_per_mission": "3/10",
+      "cost_per_mission": "207/10",
+      "cue_accuracy": "9/10",
+      "policy": {
+        "early": "inspect",
+        "late": "repair"
+      }
+    },
+    {
+      "advantage_vs_best_fixed_per_mission": "1/2",
+      "cost_per_mission": "41/2",
+      "cue_accuracy": "1",
+      "policy": {
+        "early": "inspect",
+        "late": "repair"
+      }
+    }
+  ],
+  "total_cost_by_condition": {
+    "early": {
+      "inspect": 63,
+      "reassign": 66,
+      "repair": 72,
+      "wait": 66
+    },
+    "late": {
+      "inspect": 63,
+      "reassign": 63,
+      "repair": 60,
+      "wait": 63
+    }
+  },
+  "worlds": 6
+}
