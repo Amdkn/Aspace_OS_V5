@@ -1,0 +1,832 @@
+[
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "7120a67a3f5870b89f55794a07b537d47ff4be061e113f9c3576f1d628022744",
+      "peer": 1,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "20909b49fe157296d2ec70ab36796537d7fb5e6a97a33e0ae5a337cbb7ac245b",
+      "peer": 1,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "88c096963c5f8ba4d348d2c42ef3914ebcaf82ea31a18b470ffd617fd85c5402",
+      "peer": 6,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "23c068b996a03d33168dd4bb77e125d5a71dbd3af883325ff11475a8fe7948e8",
+      "peer": 6,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": false,
+      "initial_sha256": "74809584bd2675fde49226a75ca8754929ec06fc20767d126f99cf24d5a86fb9",
+      "peer": 6,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": true,
+      "initial_sha256": "1f2236b8f65399b1dcc7d4b0aec5cf2aadfb144cf02db9e05bf5fc738476c1bf",
+      "peer": 6,
+      "shape": "chain",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "d27845ec7a3f01296ddc8a525e0cc02051080c52f0a9b1f6b9132c58ffae0818",
+      "peer": 1,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "c83e73523c50878feff8220db92875c724b8c9a8ee6ac53be231e78881409068",
+      "peer": 1,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "31e4e1623eba74c523525e920a14e8b29dbd37a2f526d23bf08dee5dc6c7962d",
+      "peer": 6,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "b8154bbba462f1e60fdf37a370fdd84e6ab56ff30fad352a947cf70007efb38c",
+      "peer": 6,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": false,
+      "initial_sha256": "5f35c52596ef2f3ab38c36899d09690b43aca2d6b3317765105a34dad6f72bed",
+      "peer": 6,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": true,
+      "initial_sha256": "51ee721f7bb07a6c18d97074996ccaa9224ef7c4f47571fac521c2a9a0b8082b",
+      "peer": 6,
+      "shape": "join",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "a1e1792001a0f1677f66a03d6036b0b0f01ee4f4ee8c422cfbaacabca82849cc",
+      "peer": 1,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "93354e253ea5a1f9b8cd7c9fddaa958234f88ab87e78ed5ad732d529c747e3a8",
+      "peer": 1,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "ae985f6ba865edf0edebba6d73ccbf4ad20b87e2ec86e57c14d94b0666fc28bc",
+      "peer": 6,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t2",
+        "t4"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "8773336a49544739073bbb64bcc372b328d80f9b4ecff4861c81a561fa0f9aed",
+      "peer": 6,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": false,
+      "initial_sha256": "dd00bc10df9e3dd42ae9dd0f5b09a3adb18606979a3c91aca99fb6e9c323babb",
+      "peer": 6,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 5,
+      "has_proof": true,
+      "initial_sha256": "836004af2371be921575cbad5da303ed610b62527ae9a3fc13d23bca1bc974ad",
+      "peer": 6,
+      "shape": "parallel",
+      "split": "test",
+      "width": 7
+    },
+    "result": {
+      "cost": 29,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "a09fbf9f5a5508fafe49ac78f73c1ebc2d808e97e8ddecad61625d3291bb151d",
+      "peer": 1,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "d0b011abbb60f2a821d86a781fb44c28f0e38daa13d14f578906ff2dffb2da61",
+      "peer": 1,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "668250f073d434b5a564f5237d2fe640623df4c631e1f26c356a198e9368ad28",
+      "peer": 7,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "efdebfc8739c7a2ee1e46238f25ebe2bcb7396c743a6700ddc952ffe5db27e2c",
+      "peer": 7,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": false,
+      "initial_sha256": "63d62a1c685d3f7d3037df5bde3b7f41027952b91128a5b5aaf49e075947befd",
+      "peer": 7,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": true,
+      "initial_sha256": "10b4a621537b2f2d898eb23d28a1ecbf9c0c71e8fd7391a725c6b418d1dc5343",
+      "peer": 7,
+      "shape": "chain",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "41354ad09b6f793e7999c1e129d2c8c701c14dac83e47b8f361a33913b400e70",
+      "peer": 1,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "fff8fd0b89592f002c3aebaaf57c10ba860a65f6b9c5fb16c3980d4b302009ee",
+      "peer": 1,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "132736955aa5f938d4f03d0039b652ce3c36a34da50f7d4eb10b04b7c917d7a4",
+      "peer": 7,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "875df430bd54aa7e4d949a8dacbd2707b13cb4bea3fcad8573e737aaae07a929",
+      "peer": 7,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": false,
+      "initial_sha256": "f3b86d025844a4f718e130472e71ccd8eeb96999fa7660a9af80eb6505ae7b7b",
+      "peer": 7,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": true,
+      "initial_sha256": "4ba02aaa296b990993a2212281e3c27b0389281f12efb97fec714d92cedf5c51",
+      "peer": 7,
+      "shape": "join",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": false,
+      "initial_sha256": "e9dcb35d498e0d72fd9ebdac3bfdc6316535be42dec11b4f1feac48ecc845a5e",
+      "peer": 1,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 0,
+      "has_proof": true,
+      "initial_sha256": "736e4613543b1554d24de135f1cb091d56e3b2134bf5ca8a48c0deb3f975cdc3",
+      "peer": 1,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": false,
+      "initial_sha256": "847ee90d1e4bf5f37a5ba588c5c56a3ce9fe36d4ba665a7192d93108d834fb29",
+      "peer": 7,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t2",
+        "t4",
+        "t6"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 1,
+      "has_proof": true,
+      "initial_sha256": "638176bc7127133bc8bf50d8a9f5f59f42e9a8e5234631ff17bfacfb3455421a",
+      "peer": 7,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": false,
+      "initial_sha256": "4d6731eb365cf9b03a19b6f52ae45cc4d6e90bbf9a9cf39bf3c9f39fafa7ceab",
+      "peer": 7,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": false,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "status": "FAILED"
+    }
+  },
+  {
+    "case": {
+      "anchor": 6,
+      "has_proof": true,
+      "initial_sha256": "209bf38c5faacdf79c2214ebecdc90e35a4247ec1171283bd6ddec0d320a6cd3",
+      "peer": 7,
+      "shape": "parallel",
+      "split": "test",
+      "width": 8
+    },
+    "result": {
+      "cost": 33,
+      "cycle_evidence": true,
+      "proofs": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "status": "COMMITTED"
+    }
+  }
+]
