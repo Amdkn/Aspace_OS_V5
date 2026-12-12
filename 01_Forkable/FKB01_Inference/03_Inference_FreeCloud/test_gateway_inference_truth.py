@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
+import time
 import unittest
 from http.server import ThreadingHTTPServer
 from unittest.mock import MagicMock, Mock, patch
@@ -20,8 +21,8 @@ def completion(content):
 class InferenceTruth(unittest.TestCase):
     def request(self, upstream, payload=None, expect_calls=1, raw=None, headers=None):
         ledger = Mock()
-        ledger.select_healthy_provider.return_value = {
-            "provider_id": "fixture", "endpoint": "http://127.0.0.1:1/test"}
+        ledger.reserve_provider_attempt.side_effect = [
+            {"provider_id": "fixture", "endpoint": "http://127.0.0.1:1/test"}, None]
         router = g.GoldfishInferenceRouter(ledger)
         source = MagicMock()
         if isinstance(upstream, Exception):
@@ -127,6 +128,52 @@ class InferenceTruth(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body["choices"], sample["choices"])
         self.assertTrue(upstream_ok)
+
+    def test_provider_budget_is_reserved_before_each_concurrent_attempt(self):
+        with TemporaryDirectory() as directory:
+            ledger = g.ElephantStateLedger(Path(directory) / "concurrent-budget.db")
+            with ledger._connect() as db:
+                db.execute("delete from provider_health")
+                db.execute("insert into provider_health(provider_id,tier,endpoint,daily_limit) values (?,?,?,?)",
+                           ("fixture", 1, "http://127.0.0.1:1/test", 3))
+            router = g.GoldfishInferenceRouter(ledger)
+            requests = threading.Barrier(12)
+            def source(*args, **kwargs):
+                time.sleep(.12)
+                response = MagicMock()
+                response.__enter__.return_value.read.return_value = json.dumps(completion("fixture")).encode()
+                return response
+            def submit(_):
+                requests.wait(timeout=10)
+                return router.dispatch_chat_completion({"messages":[{"role":"user","content":"fixture"}]})
+            with patch.object(g.urllib.request, "urlopen", side_effect=source) as upstream:
+                with ThreadPoolExecutor(max_workers=12) as pool:
+                    results = list(pool.map(submit, range(12)))
+            self.assertEqual(upstream.call_count, 3)
+            self.assertEqual(sum("choices" in response for response in results), 3)
+            with ledger._connect() as db:
+                self.assertEqual(db.execute("select used_today from provider_health").fetchone()[0], 3)
+
+    def test_uncertain_failed_attempt_is_charged_and_fallback_is_also_charged(self):
+        with TemporaryDirectory() as directory:
+            ledger = g.ElephantStateLedger(Path(directory) / "fallback-budget.db")
+            with ledger._connect() as db:
+                db.execute("delete from provider_health")
+                db.executemany(
+                    "insert into provider_health(provider_id,tier,endpoint,daily_limit) values (?,?,?,?)",
+                    [(k, 1, "http://127.0.0.1:1/" + k, 1) for k in ("a", "b")])
+            router = g.GoldfishInferenceRouter(ledger)
+            body = {"messages": [{"role": "user", "content": "fixture"}]}
+            response = MagicMock()
+            response.__enter__.return_value.read.return_value = json.dumps(completion("fixture")).encode()
+            with patch.object(g.urllib.request, "urlopen", side_effect=[TimeoutError(), response]) as upstream:
+                self.assertEqual(router.dispatch_chat_completion(body)["aspace_routing"]["provider"], "b")
+                self.assertEqual(router.dispatch_chat_completion(body)["error"]["code"], "inference_unavailable")
+                self.assertEqual(upstream.call_count, 2)
+            with ledger._connect() as db:
+                self.assertEqual([tuple(r) for r in db.execute(
+                    "select provider_id,used_today,consecutive_failures from provider_health order by provider_id")],
+                    [("a", 1, 1), ("b", 1, 0)])
 
     def test_queue_claims_are_unique_and_committed_before_http_response(self):
         class TestServer(ThreadingHTTPServer):

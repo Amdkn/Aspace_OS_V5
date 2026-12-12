@@ -91,20 +91,26 @@ class ElephantStateLedger:
                     (pid, tier, ep, lim),
                 )
 
-    def select_healthy_provider(self, prefer_tier: int = 1) -> dict[str, Any] | None:
-        now = time.time()
+    def reserve_provider_attempt(
+        self, prefer_tier: int = 1, excluded: set[str] | None = None
+    ) -> dict[str, Any] | None:
+        """Debit one attempt before I/O, including failures of uncertain upstream effect."""
+        excluded_ids = sorted(excluded or ())
+        filter_sql = (" AND provider_id NOT IN (" + ",".join("?" for _ in excluded_ids)
+                      + ")") if excluded_ids else ""
         with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT * FROM provider_health
-                WHERE cooldown_until <= ? AND used_today < daily_limit
-                ORDER BY ABS(tier - ?) ASC, consecutive_failures ASC, last_latency_ms ASC
-                """,
-                (now, prefer_tier),
-            ).fetchall()
-            if not rows:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM provider_health WHERE cooldown_until <= ? "
+                "AND used_today < daily_limit" + filter_sql
+                + " ORDER BY ABS(tier - ?), consecutive_failures, last_latency_ms, provider_id LIMIT 1",
+                [time.time(), *excluded_ids, prefer_tier],
+            ).fetchone()
+            if row is None:
                 return None
-            return dict(rows[0])
+            conn.execute("UPDATE provider_health SET used_today = used_today + 1 WHERE provider_id = ?",
+                         (row["provider_id"],))
+            return dict(row)
 
     def record_outcome(self, provider_id: str, success: bool, latency_ms: float) -> None:
         now = time.time()
@@ -113,8 +119,7 @@ class ElephantStateLedger:
                 conn.execute(
                     """
                     UPDATE provider_health
-                    SET used_today = used_today + 1,
-                        consecutive_failures = 0,
+                    SET consecutive_failures = 0,
                         cooldown_until = 0.0,
                         last_latency_ms = ?
                     WHERE provider_id = ?
@@ -241,18 +246,16 @@ class GoldfishInferenceRouter:
         prefer_tier = 0 if "local" in model_requested or "reflex" in model_requested else 1
         tried: set[str] = set()
 
+        req_body = json.dumps({**payload, "messages": messages}).encode("utf-8")
         for _ in range(3):
-            provider = self.ledger.select_healthy_provider(prefer_tier=prefer_tier)
+            provider = self.ledger.reserve_provider_attempt(prefer_tier=prefer_tier, excluded=tried)
             if provider is None:
                 break
             pid = provider["provider_id"]
-            if pid in tried:
-                break
             tried.add(pid)
 
             t0 = time.time()
             try:
-                req_body = json.dumps({**payload, "messages": messages}).encode("utf-8")
                 req = urllib.request.Request(
                     provider["endpoint"],
                     data=req_body,
