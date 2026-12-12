@@ -4,7 +4,15 @@
 
 Commencer par [AGENTS.md](AGENTS.md), l’[index OKF](00_Memoire/bundle/index.md), l’[ADR-005](00_Memoire/bundle/concepts/adr-005-continuite-v5-sobriete.md) et le [Workgraph](00_Memoire/WORKGRAPH-MUSE.md). Vérifier les références actuelles et les propriétaires avant toute reprise.
 
-## État vérifié
+## Reprise H0 — vérifiée le 12 décembre 2026 (UTC)
+
+Base relue : [`bfc82ce`](https://github.com/Amdkn/Aspace_OS_V5/commit/bfc82ce007c103874d2733b42c13cf77950a4efb). La tête programme reste [`cacf6e8`](https://github.com/Amdkn/Aspace_OS_V5/commit/cacf6e8af15fd4ce363fd1064e4c32ae8ef5c772) (PR #115). Le commit suivant ne modifie que le miroir Workgraph.
+
+- **Mesure H0.** Sur la journée complète du 11 décembre en heure de New York, GitHub liste **8 exécutions** rattachées à des commits qui ne modifient que `00_Memoire/WORKGRAPH-MUSE.md` (diff au premier parent). Le découpage UTC du même 11 décembre en donne **15** : ces fenêtres ne sont pas interchangeables. Ce relevé isole le coût des écritures Pulse ; il ne couvre pas tous les déclenchements possibles hors code et ne clôture pas H0.
+- Les exécutions de ces écritures sont classées `dynamic` / « Push on master », et non Edge ou Pages (exemples : [dernier run local du 11](https://github.com/Amdkn/Aspace_OS_V5/actions/runs/48916624740), [run précédent](https://github.com/Amdkn/Aspace_OS_V5/actions/runs/48902338916)). Ne pas attribuer ce bruit à une régression des filtres de chemins.
+- Le prochain contrôle doit distinguer runs planifiés, contrôles dynamiques et CI réellement déclenchée par les changements. Vérifier aussi l’absence d’écritures sans changement d’état, séparément du plafond. Conserver le registre d’événements et ne pas affaiblir les contrôles obligatoires.
+
+## État vérifié (6 décembre, historique)
 
 - **H0 / Signal CI :** [#87](https://github.com/Amdkn/Aspace_OS_V5/pull/87) est fusionnée. La modification du journal seule à [`e12e901`](https://github.com/Amdkn/Aspace_OS_V5/commit/e12e90112b137a30663c95e5d2000730c2d2f2d2) a déclenché [un seul workflow](https://github.com/Amdkn/Aspace_OS_V5/actions/runs/47602649535), sans Edge ni Pages. Un événement n’établit pas le seuil journalier H0.
 - **Continuité :** [#88](https://github.com/Amdkn/Aspace_OS_V5/pull/88) a inscrit la ratification D2/D3 de l’ADR. Les [dix checks](https://github.com/Amdkn/Aspace_OS_V5/commit/998d33acffdebed3c762afe007a192c0c43fa390/checks) observés sur cette fusion ont réussi. Le comportement de Muse sur la durée reste à vérifier séparément.
