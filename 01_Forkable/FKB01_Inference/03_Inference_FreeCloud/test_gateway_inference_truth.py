@@ -17,7 +17,7 @@ def completion(content):
 
 
 class InferenceTruth(unittest.TestCase):
-    def request(self, upstream):
+    def request(self, upstream, payload=None, expect_calls=1):
         ledger = Mock()
         ledger.select_healthy_provider.return_value = {
             "provider_id": "fixture", "endpoint": "http://127.0.0.1:1/test"}
@@ -35,7 +35,8 @@ class InferenceTruth(unittest.TestCase):
                     client = http.client.HTTPConnection(*server.server_address, timeout=3)
                     try:
                         client.request("POST", "/v1/chat/completions", json.dumps(
-                            {"messages": [{"role": "user", "content": "synthetic"}]}))
+                            {"messages": [{"role": "user", "content": "synthetic"}]}
+                            if payload is None else payload))
                         response = client.getresponse()
                         result = response.status, json.load(response)
                     finally:
@@ -43,15 +44,37 @@ class InferenceTruth(unittest.TestCase):
                 finally:
                     server.shutdown()
                     thread.join()
-        self.assertEqual(source.call_count, 1)
-        return *result, ledger.record_outcome.call_args.args[1]
+        self.assertEqual(source.call_count, expect_calls)
+        return (*result, ledger.record_outcome.call_args.args[1]
+                if ledger.record_outcome.called else None, source)
+
+    def test_fiber_envelope_preserves_prompt_without_forwarding_lease(self):
+        payload = {"model": "test-model", "messages": [{"role": "user", "content": "hello"}]}
+        envelope = {"request_id": "local-1", "fiber_id": "fiber:a0:test",
+                    "operation": "chat", "lease_token": "synthetic-lease", "payload": payload}
+        status, _, _, source = self.request(completion("fixture"), envelope)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(source.call_args.args[0].data), payload)
+
+    def test_non_chat_or_malformed_fiber_envelope_never_calls_provider(self):
+        for operation, payload in (("dispatch", {"messages": []}), ("chat", {}),
+                                   ("chat", {"messages": ["not a message"]})):
+            with self.subTest(operation=operation, payload=payload):
+                status, body, outcome, _ = self.request(
+                    completion("fixture"), {"fiber_id": "test", "operation": operation,
+                                             "lease_token": "fixture", "payload": payload},
+                    expect_calls=0,
+                )
+                self.assertEqual(status, 400)
+                self.assertEqual(body["error"]["code"], "invalid_chat_envelope")
+                self.assertIsNone(outcome)
 
     def test_outage_invalid_and_legacy_fail_closed(self):
         legacy = completion("queued")
         legacy["aspace_routing"] = {"provider": "a0_egm_autonomous_fallback"}
         for v in (TimeoutError(), {}, [], legacy, completion(" "), {"error": "upstream unavailable"}):
             with self.subTest(value=v):
-                status, body, upstream_ok = self.request(v)
+                status, body, upstream_ok, _ = self.request(v)
                 self.assertEqual(status, 503)
                 self.assertEqual(body["error"]["code"], "inference_unavailable")
                 self.assertNotIn("choices", body)
@@ -74,7 +97,7 @@ class InferenceTruth(unittest.TestCase):
         self.assertNotIn("choices", body)
 
     def test_provider_response_preserved(self):
-        status, body, upstream_ok = self.request(completion("fixture completion"))
+        status, body, upstream_ok, _ = self.request(completion("fixture completion"))
         self.assertEqual(status, 200)
         self.assertEqual(body["choices"], completion("fixture completion")["choices"])
         self.assertEqual(body["aspace_routing"]["mode"], "EGM_LIVE")
@@ -83,7 +106,7 @@ class InferenceTruth(unittest.TestCase):
     def test_structured_tool_call_is_a_completion_without_executing_it(self):
         sample = completion(None)
         sample["choices"][0]["message"]["tool_calls"] = [{"id": "fixture", "type": "function"}]
-        status, body, upstream_ok = self.request(sample)
+        status, body, upstream_ok, _ = self.request(sample)
         self.assertEqual(status, 200)
         self.assertEqual(body["choices"], sample["choices"])
         self.assertTrue(upstream_ok)

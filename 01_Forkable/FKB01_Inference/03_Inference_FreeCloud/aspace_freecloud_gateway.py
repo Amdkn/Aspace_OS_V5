@@ -343,6 +343,16 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
         payload = json.loads(raw_body) if raw_body else {}
 
         if self.path == "/v1/chat/completions":
+            # Fiber sends a transport envelope; only the nested inference input
+            # belongs upstream. Routing and lease metadata stay on loopback.
+            if isinstance(payload, dict) and ("fiber_id" in payload or "lease_token" in payload):
+                request = payload.get("payload")
+                messages = request.get("messages") if isinstance(request, dict) else None
+                if (payload.get("operation") != "chat" or not isinstance(messages, list)
+                    or not all(isinstance(message, dict) for message in messages)):
+                    self._send_json(400, {"error": {"code": "invalid_chat_envelope"}})
+                    return
+                payload = request
             result = ROUTER.dispatch_chat_completion(payload)
             self._send_json(503 if "error" in result else 200, result)
             return
