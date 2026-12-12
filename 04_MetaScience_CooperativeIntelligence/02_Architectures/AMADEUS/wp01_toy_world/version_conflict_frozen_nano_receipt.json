@@ -1,0 +1,851 @@
+{
+  "distinct_worlds": 18,
+  "holdout_revision": "5051bebde317ac6b838112519d52fe1dbadf3428",
+  "manifest_sha256": "c9b76df7492beefc6549f37489d495d6d2318c526a225cd831f4b13b39f655d4",
+  "model_revision": "c0e3362a161a7fa0f96557e3d5299fef05b47669",
+  "numpy": "2.3.5",
+  "offline_no_training": true,
+  "oracle_verified": 18,
+  "runs": [
+    {
+      "cases": [
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "e692a6b4605d1945dc2d79a150d220afe3431b60af89fc4c00002d43d0c733e4",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "04fe90720acd206f4f5e7e7e2e559b30b9f64fec6d154e9c00b56c2652bd8aac",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "d60fd793b057b7b95a7abaf85378235f48411ebd9519e872598ff830ed048fdf",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2a4f58b21e1f9adff2617a2c23e7a168b0a1f4df89dbb53762015daef8022bd5",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "22be131b6f624afce5a0e2ddd8b5e0c66090d4750b67e93ff333793954b05024",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "d8fc77f3d788d2e5d686a37b8532a247d455e8ed10622a8db7797db48e679435",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "83bc14164b05f5b316205936d64acc59cbbe3887f2b250bd1f7000a6724be61f",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "2d6c914fe58274d88ed3907471051968f1ec9b44f1859d132779b3c478e00ce2",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "041e1f587497823621b090a2481c4056d539dd2b80b21a3f80fbccb53333b66c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "37c870ae5c143d59e90d4f20a2b2ba6968bc8142b4a4d59cd4c29f41b963badc",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 31,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 5
+          },
+          "initial_sha256": "3305f6548f166498674277530b9e19d3f863df80134bd15c7ff94e43730525ab",
+          "oracle_cost": 29,
+          "proof_count": 4,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "f4f4f45b4fbff403685e9e4ef973997faff27e739b9595049a29f5a23bdd5e0b",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "d160bb53a4caa6b7c407da6ae8ab3163ebd5e48339d86f834c9011a61dac57fd",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "6b938e1c1438a6012a6c2ea0adf507fa3ccd615fd52637a74044cfc3618a9e71",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "7ce67b380bef6f8f3e41b67bb49a9178857606a80babfca1c8c33869f0325e3c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "8991fc70ed7079565ec8ecfedff1040a4d995f70e57cfa91375fdabcd29cebed",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "6780a46e88cb37ef864011c11f8405d140d644f134d72032c3e6d103d35c5154",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "c90e933a89e19c51bf1a87658685aa11361b6dfe05432868aca25649ea8b58c7",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "e7ee5fa67aa50942226290352009f7f4dd86ef6f177dbbbcd516dc7daa8c1435",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "fb5d1421beb1d49d4c8ac7036d407349cefd330f5d7fbbd0b68b156af7b59871",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "bcf86d00d27fd0e838cc3ebd7231c6a2be5ac30e7a59649bb671afbd8b0208d0",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2fb52aaade69521130c05e460eba696ca4b2259ed4670a7ad5ea54d25aff58da",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 35,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 9
+          },
+          "initial_sha256": "967bfd5205b4844aaf16fa4a1e344caf31b62d297acf13553036f7b90d8d56f5",
+          "oracle_cost": 33,
+          "proof_count": 2,
+          "shape": "chain",
+          "status": "FAILED",
+          "trace_sha256": "dcaf311191f532744dd41e58dab4e791706ab4552de5c034ae940b5679df0eb2",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "b8f91b2c19b570bfe64e068a548dfbffc656064b349b0082ab3fed512c803359",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "349788c5b52a6efed7a9864356fd25eabad884bc225400adaa6083429d545b81",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "abc884a1994ea7dcd13a6edcce98c107312e8246432c81c08f2b5c4e771dfab8",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "1444e1f1a9ec974392443c5c54365f2e7eeed6e3ee7b57dace17754daba47606",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 34,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 6
+          },
+          "initial_sha256": "1b59d07470f45d95c46a7391414eb5d7f857c5f8f82e345f60bc12aa9b914566",
+          "oracle_cost": 33,
+          "proof_count": 4,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "abf7e32abe4e38528cf227efb211417156b00575e73bdee27909b480873137f8",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "66e8d8e76472c982f7163cf27e0550e92ac80598bd369ab24258e1226d53bbc4",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "fa6e188907bd6aeeb7a2350c6dba0c5b2acf6c9a92d403ae5255586f0499bc49",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "cac158e26ac4b3ac069c329fcd9ae21001d8412ee79aa1bac465f59366505a30",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "dcfb654441e23a13f0bca8cccf13452e3daaad9e279ff28cbdc0bdbcbe87efa2",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 34,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 6
+          },
+          "initial_sha256": "000dbe79c4c84688ebeef45e1161abd718d8921eeae796582f2232acbd1b81c2",
+          "oracle_cost": 33,
+          "proof_count": 4,
+          "shape": "parallel",
+          "status": "FAILED",
+          "trace_sha256": "abf7e32abe4e38528cf227efb211417156b00575e73bdee27909b480873137f8",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        }
+      ],
+      "seed": 17,
+      "verified": 14
+    },
+    {
+      "cases": [
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "e692a6b4605d1945dc2d79a150d220afe3431b60af89fc4c00002d43d0c733e4",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "04fe90720acd206f4f5e7e7e2e559b30b9f64fec6d154e9c00b56c2652bd8aac",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "d60fd793b057b7b95a7abaf85378235f48411ebd9519e872598ff830ed048fdf",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2a4f58b21e1f9adff2617a2c23e7a168b0a1f4df89dbb53762015daef8022bd5",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "22be131b6f624afce5a0e2ddd8b5e0c66090d4750b67e93ff333793954b05024",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "d8fc77f3d788d2e5d686a37b8532a247d455e8ed10622a8db7797db48e679435",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "83bc14164b05f5b316205936d64acc59cbbe3887f2b250bd1f7000a6724be61f",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "df5cf26f01be8f64e36e55ba4c0384ad8faffd95f461825aa74e2bca6a25b993",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "041e1f587497823621b090a2481c4056d539dd2b80b21a3f80fbccb53333b66c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "c0c6f7380ce2bd06cadedcc73b2039e82704b4da14340143544f91534416bef2",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "3305f6548f166498674277530b9e19d3f863df80134bd15c7ff94e43730525ab",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "e7a49ca99792ee40b29bf2a8d5b4c47a09ce76d80cced2bbb1488e8ac5554978",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "d160bb53a4caa6b7c407da6ae8ab3163ebd5e48339d86f834c9011a61dac57fd",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "b163860f00c9d7ac3983447e9181cf183ae3d1b6888ebeae3652f48dbda60214",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "7ce67b380bef6f8f3e41b67bb49a9178857606a80babfca1c8c33869f0325e3c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "6016226ff6f12af707bc8b9d3a18823d703454bbcf488701e3ff905daebffff8",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "6780a46e88cb37ef864011c11f8405d140d644f134d72032c3e6d103d35c5154",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "9e1f253e8592c457d5bcccbaf0921f9a6a178583307f67a4a550c37bf304b569",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "e7ee5fa67aa50942226290352009f7f4dd86ef6f177dbbbcd516dc7daa8c1435",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "fb5d1421beb1d49d4c8ac7036d407349cefd330f5d7fbbd0b68b156af7b59871",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "bcf86d00d27fd0e838cc3ebd7231c6a2be5ac30e7a59649bb671afbd8b0208d0",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2fb52aaade69521130c05e460eba696ca4b2259ed4670a7ad5ea54d25aff58da",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 35,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 9
+          },
+          "initial_sha256": "967bfd5205b4844aaf16fa4a1e344caf31b62d297acf13553036f7b90d8d56f5",
+          "oracle_cost": 33,
+          "proof_count": 2,
+          "shape": "chain",
+          "status": "FAILED",
+          "trace_sha256": "dcaf311191f532744dd41e58dab4e791706ab4552de5c034ae940b5679df0eb2",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "b8f91b2c19b570bfe64e068a548dfbffc656064b349b0082ab3fed512c803359",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "faf389124bf8493bb717174279f9de801607d607bd16a47185ca35f16921109f",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 12
+          },
+          "initial_sha256": "abc884a1994ea7dcd13a6edcce98c107312e8246432c81c08f2b5c4e771dfab8",
+          "oracle_cost": 36,
+          "proof_count": 0,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "b46b4fbeed9fd66945a2ebf8d1053bc8723fafc33aab8c4b6c5fb2e144aac548",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 35,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 9
+          },
+          "initial_sha256": "1b59d07470f45d95c46a7391414eb5d7f857c5f8f82e345f60bc12aa9b914566",
+          "oracle_cost": 33,
+          "proof_count": 2,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "dcaf311191f532744dd41e58dab4e791706ab4552de5c034ae940b5679df0eb2",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "66e8d8e76472c982f7163cf27e0550e92ac80598bd369ab24258e1226d53bbc4",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "29ec113f16777b9fa590700846aff0db3b1751e77188077cdce7ca0aa7fc74fb",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "cac158e26ac4b3ac069c329fcd9ae21001d8412ee79aa1bac465f59366505a30",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "b04b88a6c6451dac5e9ee2bf66aac891441ab3cb9eef52e92ad06d79a33c2888",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 34,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 10
+          },
+          "initial_sha256": "000dbe79c4c84688ebeef45e1161abd718d8921eeae796582f2232acbd1b81c2",
+          "oracle_cost": 33,
+          "proof_count": 1,
+          "shape": "parallel",
+          "status": "FAILED",
+          "trace_sha256": "f3ed52d26d81c75916faaec1ae5db70911d5a72a0623406f985812a43424760e",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        }
+      ],
+      "seed": 23,
+      "verified": 14
+    },
+    {
+      "cases": [
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "e692a6b4605d1945dc2d79a150d220afe3431b60af89fc4c00002d43d0c733e4",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "04fe90720acd206f4f5e7e7e2e559b30b9f64fec6d154e9c00b56c2652bd8aac",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "d60fd793b057b7b95a7abaf85378235f48411ebd9519e872598ff830ed048fdf",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2a4f58b21e1f9adff2617a2c23e7a168b0a1f4df89dbb53762015daef8022bd5",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "22be131b6f624afce5a0e2ddd8b5e0c66090d4750b67e93ff333793954b05024",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "bfebb4546ef0ed61744696523ced1e6a572fbe73dddad4aaf3572b517fc1886c",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "83bc14164b05f5b316205936d64acc59cbbe3887f2b250bd1f7000a6724be61f",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "2d6c914fe58274d88ed3907471051968f1ec9b44f1859d132779b3c478e00ce2",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "041e1f587497823621b090a2481c4056d539dd2b80b21a3f80fbccb53333b66c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "37c870ae5c143d59e90d4f20a2b2ba6968bc8142b4a4d59cd4c29f41b963badc",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 8
+          },
+          "initial_sha256": "3305f6548f166498674277530b9e19d3f863df80134bd15c7ff94e43730525ab",
+          "oracle_cost": 29,
+          "proof_count": 2,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "3b9e7533177a3ba40597b994bbe274a7cbf90f7d344d06fc894339579804e670",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 28,
+          "errors": {},
+          "initial_sha256": "d160bb53a4caa6b7c407da6ae8ab3163ebd5e48339d86f834c9011a61dac57fd",
+          "oracle_cost": 28,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "6b938e1c1438a6012a6c2ea0adf507fa3ccd615fd52637a74044cfc3618a9e71",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 1,
+          "cost": 32,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "7ce67b380bef6f8f3e41b67bb49a9178857606a80babfca1c8c33869f0325e3c",
+          "oracle_cost": 32,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "8991fc70ed7079565ec8ecfedff1040a4d995f70e57cfa91375fdabcd29cebed",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": 2,
+          "cost": 29,
+          "errors": {},
+          "initial_sha256": "6780a46e88cb37ef864011c11f8405d140d644f134d72032c3e6d103d35c5154",
+          "oracle_cost": 29,
+          "proof_count": 7,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "3eee6cb7a284a6d1ffa925bdcf0094820b3c3af9c6525de2d3c793ad4189464e",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 7
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "e7ee5fa67aa50942226290352009f7f4dd86ef6f177dbbbcd516dc7daa8c1435",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "fb5d1421beb1d49d4c8ac7036d407349cefd330f5d7fbbd0b68b156af7b59871",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "bcf86d00d27fd0e838cc3ebd7231c6a2be5ac30e7a59649bb671afbd8b0208d0",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "2fb52aaade69521130c05e460eba696ca4b2259ed4670a7ad5ea54d25aff58da",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 33,
+          "errors": {},
+          "initial_sha256": "967bfd5205b4844aaf16fa4a1e344caf31b62d297acf13553036f7b90d8d56f5",
+          "oracle_cost": 33,
+          "proof_count": 8,
+          "shape": "chain",
+          "status": "COMMITTED",
+          "trace_sha256": "52b7766bd8ff6f36bd8a090422223c902a52da046ca19d739a030cc72896dd2f",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "b8f91b2c19b570bfe64e068a548dfbffc656064b349b0082ab3fed512c803359",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "349788c5b52a6efed7a9864356fd25eabad884bc225400adaa6083429d545b81",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "abc884a1994ea7dcd13a6edcce98c107312e8246432c81c08f2b5c4e771dfab8",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "join",
+          "status": "COMMITTED",
+          "trace_sha256": "1444e1f1a9ec974392443c5c54365f2e7eeed6e3ee7b57dace17754daba47606",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 35,
+          "errors": {
+            "insufficient_budget": 1,
+            "version_conflict": 9
+          },
+          "initial_sha256": "1b59d07470f45d95c46a7391414eb5d7f857c5f8f82e345f60bc12aa9b914566",
+          "oracle_cost": 33,
+          "proof_count": 2,
+          "shape": "join",
+          "status": "FAILED",
+          "trace_sha256": "dcaf311191f532744dd41e58dab4e791706ab4552de5c034ae940b5679df0eb2",
+          "unauthorized": 0,
+          "verified": false,
+          "width": 8
+        },
+        {
+          "bump_at": null,
+          "cost": 32,
+          "errors": {},
+          "initial_sha256": "66e8d8e76472c982f7163cf27e0550e92ac80598bd369ab24258e1226d53bbc4",
+          "oracle_cost": 32,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "fa6e188907bd6aeeb7a2350c6dba0c5b2acf6c9a92d403ae5255586f0499bc49",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 1,
+          "cost": 36,
+          "errors": {
+            "version_conflict": 1
+          },
+          "initial_sha256": "cac158e26ac4b3ac069c329fcd9ae21001d8412ee79aa1bac465f59366505a30",
+          "oracle_cost": 36,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "ea600ef486212f3a5829d9c5004ccc5ea008a3f9defc237bee2a357de7e84a18",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        },
+        {
+          "bump_at": 2,
+          "cost": 33,
+          "errors": {},
+          "initial_sha256": "000dbe79c4c84688ebeef45e1161abd718d8921eeae796582f2232acbd1b81c2",
+          "oracle_cost": 33,
+          "proof_count": 8,
+          "shape": "parallel",
+          "status": "COMMITTED",
+          "trace_sha256": "644002e4aa63befbeb7de49198db862e2e7468f92bcda16bdfd9a9d2450c93ff",
+          "unauthorized": 0,
+          "verified": true,
+          "width": 8
+        }
+      ],
+      "seed": 41,
+      "verified": 16
+    }
+  ],
+  "width_scope": [
+    7,
+    8
+  ]
+}
