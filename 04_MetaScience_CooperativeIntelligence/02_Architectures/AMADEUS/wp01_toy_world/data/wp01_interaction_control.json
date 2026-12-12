@@ -1,0 +1,17 @@
+{
+  "arms": {
+    "clean": 20,
+    "coupled": 28,
+    "false_success_only": 24,
+    "interrupt_only": 23
+  },
+  "baseline_oracle_sha256": "96fe9401ad6bd9f155ff1ab59bbf260bf768504903a45040fdb6dcf3bb80f785",
+  "checkpoint_inference_runs": 0,
+  "interaction_values": [
+    1
+  ],
+  "missions": 64,
+  "paired_sets": 16,
+  "replay_set_sha256": "8fcd179b0a6054aab1c2b3ff4af2e6179b15e5a96430b2053a421a8bf9f80398",
+  "schema": "aspace.wp01.interaction-control.v1"
+}
