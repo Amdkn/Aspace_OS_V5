@@ -145,6 +145,28 @@ class TestBusinessSnapshot(unittest.TestCase):
         self.assertEqual(rejected.returncode, 2)
         self.assertEqual(rejected.stdout, "")
 
+    def test_selected_rock_keeps_all_eight_domains_and_distinguishes_links(self):
+        data = fixture()
+        data["rock"] = {"id": "rock-current", "title": "Raise renewal"}
+        data["reports"] = [report(0, sprint={"id": "s-1", "rock_id": "rock-current"}),
+                           report(1, sprint={"id": "s-2", "rock_id": "rock-prior"}),
+                           report(2)]
+        result = build(data)
+        projection = result["rock_alignment"]
+        self.assertEqual(projection["rock"], data["rock"])
+        self.assertEqual([row["alignment"] for row in projection["domains"]],
+                         ["linked", "different_rock", "unlinked"] + ["unreported"] * 5)
+        self.assertEqual(projection["domains"][1]["sprint"]["id"], "s-2")
+        self.assertEqual(result["domains"][0]["state"], "active")
+        data["reports"].reverse()
+        self.assertEqual(build(data), result)
+
+    def test_no_sprint_without_explicit_rock_and_no_implicit_legacy_link(self):
+        self.assertNotIn("rock_alignment", build(fixture()))
+        bad = report(0, sprint={"id": "s-1", "rock_id": "rock-current"})
+        with self.assertRaisesRegex(ValueError, "explicit B1 rock"):
+            build(dict(fixture(), reports=[bad]))
+
     def test_catalog_mode_is_explicitly_ld01_governance(self):
         content = "\n".join(f"- `B2.{i}_Role{i}` (example)" for i in range(1, 9))
         self.assertEqual(len(ld01_roles(content)), 8)

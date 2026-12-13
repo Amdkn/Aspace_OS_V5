@@ -2,7 +2,8 @@
 
 JSON stdin → JSON stdout. Expected keys: business_id, domains (8 objects
 with id/label), reports (objects with business_id, domain_id, state and
-optional evidence, decision, depends_on). This projection does not verify
+optional evidence, decision, depends_on and sprint {id, rock_id}). An
+optional rock {id, title} selects the B1 mandate to reconcile. This projection does not verify
 evidence URLs, mutate source records, or claim a live integration.
 """
 import argparse
@@ -78,13 +79,37 @@ def arbitration_view(rows, dependency):
             "missing_report_reach": describe(missing)}
 
 
+def rock_alignment(rock, rows, sprints):
+    """Keep visibility on all domains without crediting an outdated sprint."""
+    return {
+        "rock": rock,
+        "domains": [
+            {
+                "domain_id": row["id"],
+                "sprint": sprints.get(row["id"]),
+                "alignment": (
+                    "unreported" if row["state"] == "unreported"
+                    else "unlinked" if row["id"] not in sprints
+                    else "linked" if sprints[row["id"]]["rock_id"] == rock["id"]
+                    else "different_rock"
+                ),
+            }
+            for row in rows
+        ],
+    }
+
+
 def build(payload):
     business = ident(payload["business_id"], "business_id")
     domains = payload["domains"]
     reports = payload["reports"]
     if not isinstance(domains, list) or len(domains) != 8 or not isinstance(reports, list):
         raise ValueError("expected eight business domains and a list of reports")
+    rock = payload.get("rock")
+    if rock is not None:
+        rock = {key: ident(rock[key], f"rock {key}") for key in ("id", "title")}
     by_domain = {}
+    sprints = {}
     for entry in domains:
         domain = ident(entry["id"], "domain id")
         if domain in by_domain:
@@ -112,10 +137,16 @@ def build(payload):
             raise ValueError(f"invalid dependencies: {domain}")
         updates = {key: (ident(report[key], key) if report.get(key) is not None else None)
                    for key in ("evidence", "decision")}
+        sprint = report.get("sprint")
+        if sprint is not None:
+            if rock is None:
+                raise ValueError("sprint requires an explicit B1 rock")
+            sprints[domain] = {key: ident(sprint[key], f"sprint {key}")
+                               for key in ("id", "rock_id")}
         by_domain[domain].update(state=state, depends_on=sorted(deps), **updates)
     rows = list(by_domain.values())
     dependency = dependency_view(rows)
-    return {
+    result = {
         "business_id": business, "mode": "snapshot_only", "domains": rows,
         "reported_count": len(reports),
         "dependency_view": dependency,
@@ -124,6 +155,10 @@ def build(payload):
         "decisions_for_b1": [{"domain_id": r["id"], "decision": r["decision"]}
                             for r in rows if r["decision"] is not None],
     }
+
+    if rock is not None:
+        result["rock_alignment"] = rock_alignment(rock, rows, sprints)
+    return result
 
 
 def ld01_roles(markdown):
