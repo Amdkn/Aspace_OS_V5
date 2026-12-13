@@ -1,0 +1,127 @@
+{
+  "equal_regime_share": true,
+  "manifest_sha256": "5253e83fbbcbafbb0214c272043fa08d834e0aa7903710964b59482c87c7168e",
+  "results": {
+    "8": {
+      "strict_adaptive_stream_wins": {
+        "constant_prior": 8,
+        "fixed_sentinel": 6,
+        "frozen_history": 8,
+        "reserve": 16
+      },
+      "totals": {
+        "adaptive": {
+          "cost": 70482,
+          "exploration_fees": 53,
+          "inspections": 7139,
+          "verified": 9216
+        },
+        "constant_prior": {
+          "cost": 70494,
+          "exploration_fees": 0,
+          "inspections": 7388,
+          "verified": 9216
+        },
+        "fixed_sentinel": {
+          "cost": 70508,
+          "exploration_fees": 183,
+          "inspections": 7025,
+          "verified": 9216
+        },
+        "frozen_history": {
+          "cost": 70527,
+          "exploration_fees": 0,
+          "inspections": 3533,
+          "verified": 9216
+        },
+        "reserve": {
+          "cost": 73728,
+          "exploration_fees": 0,
+          "inspections": 0,
+          "verified": 9216
+        }
+      }
+    },
+    "24": {
+      "strict_adaptive_stream_wins": {
+        "constant_prior": 9,
+        "fixed_sentinel": 10,
+        "frozen_history": 8,
+        "reserve": 16
+      },
+      "totals": {
+        "adaptive": {
+          "cost": 70402,
+          "exploration_fees": 57,
+          "inspections": 7102,
+          "verified": 9216
+        },
+        "constant_prior": {
+          "cost": 70494,
+          "exploration_fees": 0,
+          "inspections": 7388,
+          "verified": 9216
+        },
+        "fixed_sentinel": {
+          "cost": 70422,
+          "exploration_fees": 170,
+          "inspections": 7025,
+          "verified": 9216
+        },
+        "frozen_history": {
+          "cost": 70527,
+          "exploration_fees": 0,
+          "inspections": 3533,
+          "verified": 9216
+        },
+        "reserve": {
+          "cost": 73728,
+          "exploration_fees": 0,
+          "inspections": 0,
+          "verified": 9216
+        }
+      }
+    },
+    "192": {
+      "strict_adaptive_stream_wins": {
+        "constant_prior": 15,
+        "fixed_sentinel": 7,
+        "frozen_history": 16,
+        "reserve": 16
+      },
+      "totals": {
+        "adaptive": {
+          "cost": 69513,
+          "exploration_fees": 260,
+          "inspections": 6257,
+          "verified": 9216
+        },
+        "constant_prior": {
+          "cost": 70494,
+          "exploration_fees": 0,
+          "inspections": 7388,
+          "verified": 9216
+        },
+        "fixed_sentinel": {
+          "cost": 69479,
+          "exploration_fees": 570,
+          "inspections": 6303,
+          "verified": 9216
+        },
+        "frozen_history": {
+          "cost": 70527,
+          "exploration_fees": 0,
+          "inspections": 3533,
+          "verified": 9216
+        },
+        "reserve": {
+          "cost": 73728,
+          "exploration_fees": 0,
+          "inspections": 0,
+          "verified": 9216
+        }
+      }
+    }
+  },
+  "streams": 16
+}
