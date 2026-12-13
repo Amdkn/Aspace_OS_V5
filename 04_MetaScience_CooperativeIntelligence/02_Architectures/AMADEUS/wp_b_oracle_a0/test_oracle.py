@@ -189,6 +189,42 @@ class TestPredict(unittest.TestCase):
             self.assertEqual(e["threshold"], "inf")
             self.assertNotIn("nano_2x32", e["models"])
 
+    def test_eight_sessions_over_three_weeks_do_not_enable_nano(self):
+        days = ["2026-11-09", "2026-11-11", "2026-11-13", "2026-11-17",
+                "2026-11-19", "2026-11-21", "2026-11-23", "2026-11-25"]
+        labels = [{**r, "week": days[self.weeks.index(r["week"])]}
+                  for r in self.labels if r["week"] in self.weeks[:8]]
+        sug = P.predict_week(SCHEMA, labels, "2026-11-30", self.provider())
+        self.assertEqual(sug["n_history_sessions"], 8)
+        self.assertEqual(sug["n_history_weeks"], 3)
+        self.assertEqual(sug["status"], "insufficient_data")
+        self.assertTrue(all(e["abstain"] and "nano_2x32" not in e["models"]
+                            for e in sug["estimates"]))
+
+    def test_week_split_and_evaluation_exclude_target_week_labels(self):
+        import datetime as dt
+        base = dt.date(2026, 9, 7)
+        pairs = [[(base + dt.timedelta(weeks=w, days=d)).isoformat() for d in (0, 2)]
+                 for w in range(9)]
+        seeds = {w: [r for r in self.labels if r["week"] == w] for w in self.weeks[:9]}
+        labels = [{**r, "week": day} for pair, w in zip(pairs, self.weeks)
+                  for day in pair for r in seeds[w]]
+        prediction = P.predict_week(SCHEMA, labels, pairs[8][1], self.provider())
+        split = prediction["split"]
+        self.assertEqual(prediction["n_history_sessions"], 17)
+        self.assertEqual(prediction["n_history_weeks"], 8)
+        self.assertEqual(split["train_week_starts"], [pair[0] for pair in pairs[:6]])
+        self.assertEqual(split["calibration_week_starts"], [pair[0] for pair in pairs[6:8]])
+        self.assertEqual(set(split["calibration_weeks"]), set(sum(pairs[6:8], [])))
+        mutated = [{**r, "label": {**r["label"], "target": 1 - r["label"]["target"]}}
+                   if r["week"] == pairs[8][0] and r["label"]["target"] in (0, 1)
+                   else r for r in labels]
+        def target_rows(data):
+            return [r for r in E.walk_forward(SCHEMA, data, self.provider())
+                    if r["week"] == pairs[8][1]]
+        self.assertTrue(target_rows(labels))
+        self.assertEqual(target_rows(labels), target_rows(mutated))
+
     def test_enough_weeks_trains_nano_and_valid_estimates(self):
         t = self.weeks[10]
         sug = P.predict_week(SCHEMA, self.labels, t, self.provider())

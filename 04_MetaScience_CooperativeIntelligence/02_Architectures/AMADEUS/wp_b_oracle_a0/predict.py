@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""AMADEUS WP-B -- "Amadeus suggests, A0 confirms": weekly DecisionEstimates.
+"""AMADEUS WP-B -- "Amadeus suggests, A0 confirms": DecisionEstimates.
+
+Stored dates are local Oracle session dates in New York. Distinct Monday-to-Sunday
+weeks, completed before the target week, determine Nano eligibility and splits.
+Session-level baselines retain all observations before the target session.
 
 Before the Sunday uplink of week t (a date YYYY-MM-DD), produce one
 DecisionEstimate (AMD-S06) per Oracle A0 question from context available
@@ -83,6 +87,23 @@ def by_week(labels):
 
 def history(weeks_map, t):
     return sorted(w for w in weeks_map if w < t)
+
+
+def local_week_start(session):
+    """Monday for an already-local New York civil date (not a UTC timestamp)."""
+    day = dt.date.fromisoformat(session)
+    return (day - dt.timedelta(days=day.weekday())).isoformat()
+
+
+def completed_week_groups(sessions, target):
+    """Group session dates without pooling labels or rewriting any receipt."""
+    groups = {}
+    boundary = local_week_start(target)
+    for session in sorted(sessions):
+        bucket = local_week_start(session)
+        if bucket < boundary:
+            groups.setdefault(bucket, []).append(session)
+    return groups
 
 
 def normalise(p):
@@ -220,7 +241,7 @@ class Featuriser:
         self.mean = self.std = None
 
     def raw(self, weeks_map, t, ctx):
-        prev = history(weeks_map, t)
+        prev = history(weeks_map, local_week_start(t))
         lag = weeks_map[prev[-1]] if prev else {}
         lag_vec, lag_missing = [], []
         for c in self.codes:
@@ -295,12 +316,16 @@ def predict_week(schema, labels, t, ctx_of, *, min_weeks=MIN_WEEKS):
     weeks_map = by_week(labels)
     hist = history(weeks_map, t)
     weeks_map = {w: weeks_map[w] for w in hist}  # nothing about weeks >= t survives
-    n = len(hist)
+    groups = completed_week_groups(hist, t)
+    buckets = list(groups)
+    n = len(buckets)
     enough = n >= min_weeks
-    n_cal = max(2, n // 4) if enough else 0
-    train_w, cal_w = hist[:n - n_cal], hist[n - n_cal:]
+    n_cal = min(max(2, n // 4), n - 1) if enough and n else 0
+    train_buckets, cal_buckets = (buckets[:-n_cal], buckets[-n_cal:]) if n_cal else (buckets, [])
+    train_w = [w for bucket in train_buckets for w in groups[bucket]]
+    cal_w = [w for bucket in cal_buckets for w in groups[bucket]]
     nano = None
-    if enough:
+    if enough and cal_w:
         nano = train_nano(schema, weeks_map, train_w, ctx_of)
     sv = state_version(weeks_map, hist, t)
     ctx_t = ctx_of(t)
@@ -327,7 +352,7 @@ def predict_week(schema, labels, t, ctx_of, *, min_weeks=MIN_WEEKS):
             if cal_rows:
                 cal_p = {}
                 for name, fn in BASELINES.items():  # walk-forward inside the history
-                    cal_p[name] = [fn(weeks_map, history(weeks_map, w), code, k) for w in cal_rows]
+                    cal_p[name] = [fn(weeks_map, history(weeks_map, local_week_start(w)), code, k) for w in cal_rows]
                 if nano:
                     cal_p["nano_2x32"] = [nano_probs(nano, cal_logits[(w, code)], code, k) for w in cal_rows]
                 tgt = [weeks_map[w][code] for w in cal_rows]
@@ -358,8 +383,10 @@ def predict_week(schema, labels, t, ctx_of, *, min_weeks=MIN_WEEKS):
     return {
         "schema": SUGGESTION_SCHEMA, "week": t, "state_version": sv,
         "status": "ok" if enough else "insufficient_data",
-        "n_history_weeks": n, "min_weeks": min_weeks,
-        "split": {"train_weeks": train_w if enough else hist, "calibration_weeks": cal_w},
+        "n_history_weeks": n, "n_history_sessions": len(hist), "min_weeks": min_weeks,
+        # Keep the legacy date arrays while also exposing unambiguous week boundaries.
+        "split": {"train_weeks": train_w, "calibration_weeks": cal_w,
+                  "train_week_starts": train_buckets, "calibration_week_starts": cal_buckets},
         "context": ctx_t,
         "nano": ({"revision": nano["revision"], "temperature": nano["temperature"],
                   "n_train_rows": nano["n_train_rows"], "final_train_loss": nano["loss_last"]}

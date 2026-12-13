@@ -43,8 +43,12 @@ def walk_forward(schema, labels, ctx_of, min_weeks=P.MIN_WEEKS):
     weeks_map = P.by_week(labels)
     weeks = sorted(weeks_map)
     rows = []  # one per (week, question, model)
-    for t in weeks[1:]:
-        sug = P.predict_week(schema, labels, t, ctx_of, min_weeks=min_weeks)
+    for t in weeks:
+        start = P.local_week_start(t)
+        prior = [r for r in labels if r["week"] < start]
+        if not prior:
+            continue
+        sug = P.predict_week(schema, prior, t, ctx_of, min_weeks=min_weeks)
         for e in sug["estimates"]:
             if e["code"] not in weeks_map[t]:
                 continue
@@ -103,15 +107,17 @@ def summarise(schema, rows, synthetic, min_weeks, check=True):
                 out["champion_counts"] = {c: sum(1 for r in rs if r["champion"] == c) for c in P.MODEL_ORDER}
         per_q[code] = out
     weeks = sorted({r["week"] for r in rows})
+    week_starts = sorted({P.local_week_start(t) for t in weeks})
     return {"schema": RESULTS_SCHEMA, "synthetic": synthetic,
             "data_note": ("SYNTHETIC test fixture only -- says nothing about A0" if synthetic
                           else "real Oracle A0 labels"),
-            "protocol": {"walk_forward": "train on weeks < t, predict week t", "min_weeks": min_weeks,
+            "protocol": {"walk_forward": "prior completed New York weeks only; predict each session in held-out week", "min_weeks": min_weeks,
                          "calibration": "last max(2, n//4) history weeks", "abstention":
                          "WP-A2 frozen rule, cost 1 error / 0.25 A0 referral",
                          "metrics": "mirror of system_one/decision_eval.mjs, ECE 10 fixed bins"},
-            "n_eval_weeks": len(weeks), "eval_weeks": [weeks[0], weeks[-1]] if weeks else None,
-            "n_weeks_with_nano": len({r["week"] for r in rows if r["model"] == "nano_2x32"}),
+            "n_eval_weeks": len(week_starts), "eval_weeks": [weeks[0], weeks[-1]] if weeks else None,
+            "n_eval_sessions": len(weeks),
+            "n_weeks_with_nano": len({P.local_week_start(r["week"]) for r in rows if r["model"] == "nano_2x32"}),
             "questions": per_q,
             "decision_eval_crosscheck": crosscheck(row_sets) if (check and row_sets) else {"status": "SKIPPED"},
             "promotion": "none (G2 + enough weeks + A0 order required)"}
@@ -147,8 +153,9 @@ def main(argv=None):
     else:
         labels = [r for r in IO.load_labels(args.labels) if not r.get("synthetic")]
         provider = P.ContextProvider(P.load_context_log(), use_git=not args.no_git)
-        if len({r["week"] for r in labels}) < 2:
-            print(json.dumps({"status": "no_real_weeks", "real_weeks": len({r["week"] for r in labels}),
+        real_weeks = len({P.local_week_start(r["week"]) for r in labels})
+        if real_weeks < 2:
+            print(json.dumps({"status": "no_real_weeks", "real_weeks": real_weeks,
                               "message": "0 ou 1 semaine réelle : rien à évaluer. "
                                          "Lancer --synthetic pour vérifier la tuyauterie."}, ensure_ascii=False))
             return 0
