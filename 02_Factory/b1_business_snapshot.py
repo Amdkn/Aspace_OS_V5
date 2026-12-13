@@ -2,7 +2,8 @@
 
 JSON stdin → JSON stdout. Expected keys: business_id, domains (8 objects
 with id/label), reports (objects with business_id, domain_id, state and
-optional evidence, decision, depends_on and sprint {id, rock_id}). An
+optional evidence, decision, depends_on and sprint {id, rock_id}). Optional
+charters carry draft source references separately from delivery reports. An
 optional rock {id, title} selects the B1 mandate to reconcile. This projection does not verify
 evidence URLs, mutate source records, or claim a live integration.
 """
@@ -99,6 +100,30 @@ def rock_alignment(rock, rows, sprints):
     }
 
 
+def draft_charter_view(business, domains, entries):
+    """Keep design sources visible without making staff or delivery claims."""
+    if not isinstance(entries, list) or len(entries) > len(domains):
+        raise ValueError("charters must be a bounded list")
+    indexed = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.get("business_id") != business:
+            raise ValueError("charter from another business")
+        domain = ident(entry.get("domain_id"), "charter domain_id")
+        if domain not in domains or domain in indexed or entry.get("status") != "draft":
+            raise ValueError("unknown, duplicate or non-draft charter")
+        indexed[domain] = ident(entry.get("source_ref"), "charter source_ref")
+    return {
+        "basis": "declared_draft_charters_only",
+        "source_verified_by_snapshot": False,
+        "draft_count": len(indexed),
+        "domains": [{
+            "domain_id": domain,
+            "status": "draft" if domain in indexed else "not_supplied",
+            "source_ref": indexed.get(domain),
+        } for domain in domains],
+    }
+
+
 def build(payload):
     business = ident(payload["business_id"], "business_id")
     domains = payload["domains"]
@@ -158,6 +183,8 @@ def build(payload):
 
     if rock is not None:
         result["rock_alignment"] = rock_alignment(rock, rows, sprints)
+    if "charters" in payload:
+        result["charter_view"] = draft_charter_view(business, by_domain, payload["charters"])
     return result
 
 
