@@ -34,16 +34,18 @@ def bank(key):
             yield phase, World(HistoryQuote(history, fee, slots), healthy, rng.randrange(5) != 0)
 
 
-def evaluate(key, missions, mode):
+def evaluate(key, missions, mode, *, evidence_draws=None):
     monitor = Monitor(mode) if mode in {"adaptive", "fixed_sentinel"} else None
     rng = random.Random(f"{VERSION}:evidence:{key}")
     totals = {phase: Counter() for phase in PHASES}
     events = []
-    for phase, case in missions:
+    if evidence_draws is None:
+        evidence_draws = (rng.randrange(8) for _ in range(len(missions)))
+    for (phase, case), draw in zip(missions, evidence_draws, strict=True):
         raw = case.quote
         quote = Quote("cool" if temporal(raw) else "warm", raw.fee, raw.slots == 2)
         state = monitor.state if monitor else None
-        inspect, sentinel, rate, economic = decide(quote, mode, monitor, rng.randrange(8))
+        inspect, sentinel, rate, economic = decide(quote, mode, monitor, draw)
         cost, verified, receipt = dispatch(case, lambda _: inspect)
         if not verified or sentinel and not inspect:
             raise AssertionError("uncertified route or unpaid sentinel")
