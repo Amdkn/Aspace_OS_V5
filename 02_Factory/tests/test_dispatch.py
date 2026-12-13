@@ -116,6 +116,26 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(list(job.iterdir()), [])
         self.assertFalse((self.repo / ".gitignore").exists())
 
+    def test_inspect_wid_reconciles_completed_partial_and_missing_without_running(self):
+        def inspect(wid):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(dispatch.main(["--inspect-wid", wid], jobs_dir=self.jobs), 0)
+            return json.loads(out.getvalue())
+
+        self.assertEqual(inspect("missing")["reservation"], "not_observed")
+        self.assertFalse(self.jobs.exists())
+        (self.jobs / "incomplete").mkdir(parents=True)
+        self.assertEqual(inspect("incomplete")["agents"], [])
+        self.assertEqual(inspect("incomplete")["reservation"], "observed")
+        self.run_d(["fake"], {"fake": self.ex()}, wid="prior")
+        directory = self.jobs / "prior" / "fake"
+        before = {p.name: p.read_bytes() for p in directory.iterdir()}
+        result = inspect("prior")
+        self.assertEqual(result["agents"], [{
+            "agent": "fake", "receipt_present": True, "result_present": True}])
+        self.assertFalse(result["verified"])
+        self.assertEqual({p.name: p.read_bytes() for p in directory.iterdir()}, before)
+
     def test_bundle_readback_rejects_corruption_and_never_reexecutes_checks(self):
         out = self.run_d(["fake"], {"fake": self.ex()})
         jd = Path(out["results"][0]["job_dir"])

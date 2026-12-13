@@ -275,15 +275,38 @@ def new_wid():
     return "dsp-" + datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
 
 
+def validate_wid(wid):
+    if not isinstance(wid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", wid):
+        raise ValueError("identifiant de dispatch invalide")
+    return wid
+
+
+def inspect_dispatch(wid, jobs_dir):
+    """Observe evidence presence after interruption, without replay or proof claims."""
+    root = Path(jobs_dir) / validate_wid(wid)
+    if root.is_symlink() or (root.exists() and not root.is_dir()):
+        raise ValueError("dossier de dispatch non valide")
+    if not root.exists():
+        return {"wid": wid, "reservation": "not_observed", "agents": [], "verified": False}
+
+    def present(path):
+        return not path.is_symlink() and path.is_file()
+
+    agents = [
+        {"agent": entry.name, "receipt_present": present(entry / "receipt.json"),
+         "result_present": present(entry / "result.json")}
+        for entry in sorted(root.iterdir()) if not entry.is_symlink() and entry.is_dir()
+    ]
+    return {"wid": wid, "reservation": "observed", "agents": agents, "verified": False}
+
+
 def run_dispatch(agents, task, verify, repo, base="HEAD", timeout=None, keep_worktree=False,
                  dry_run=False, executors=None, jobs_dir=None, db_path=None, wid=None):
     repo = Path(repo).resolve()
     executors = executors if executors is not None else load_executors()
     jobs_dir = Path(jobs_dir) if jobs_dir else FACTORY / "jobs"
     db_path = db_path if db_path is not None else FACTORY / "factory.sqlite"
-    wid = new_wid() if wid is None else wid
-    if not isinstance(wid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", wid):
-        raise ValueError("identifiant de dispatch invalide")
+    wid = validate_wid(new_wid() if wid is None else wid)
     if len(agents) != len(set(agents)):
         raise ValueError("un agent ne peut être déclaré deux fois dans le même dispatch")
     unknown = [a for a in agents if a not in executors]
@@ -340,8 +363,8 @@ def run_dispatch(agents, task, verify, repo, base="HEAD", timeout=None, keep_wor
 
 def main(argv=None, **kw):
     ap = argparse.ArgumentParser(description="Dispatcher réel : agents CLI en worktrees isolés + vérifications indépendantes.")
-    ap.add_argument("--agent", action="append", required=True, help="exécuteur de config.json (répétable)")
-    ap.add_argument("--task", required=True, help="mandat transmis à l'agent")
+    ap.add_argument("--agent", action="append", help="exécuteur de config.json (répétable)")
+    ap.add_argument("--task", help="mandat transmis à l'agent")
     ap.add_argument("--verify", action="append", default=[], help="commande de vérification (répétable, obligatoire)")
     ap.add_argument("--repo", default=str(REPO_ROOT))
     ap.add_argument("--base", default="HEAD")
@@ -349,7 +372,19 @@ def main(argv=None, **kw):
     ap.add_argument("--timeout", type=float, default=None, help=f"secondes (défaut: timeout_s de l'exécuteur, sinon {DEFAULT_TIMEOUT})")
     ap.add_argument("--keep-worktree", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--inspect-wid", help="lire une réservation et ses fichiers, sans relancer")
     a = ap.parse_args(argv)
+    if a.inspect_wid is not None:
+        if a.agent or a.task is not None or a.verify or a.wid is not None or a.dry_run:
+            ap.error("--inspect-wid ne se combine pas avec un lancement")
+        try:
+            state = inspect_dispatch(a.inspect_wid, kw.get("jobs_dir") or FACTORY / "jobs")
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+        print(json.dumps(state, sort_keys=True))
+        return 0
+    if not a.agent or a.task is None:
+        ap.error("--agent et --task sont requis pour lancer")
     if not a.verify and not a.dry_run:
         print("Refus : aucun --verify. Sans vérification indépendante, rien ne peut être « verified ».", file=sys.stderr)
         return 2
