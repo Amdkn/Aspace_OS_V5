@@ -1,0 +1,226 @@
+{
+  "admitted": 18,
+  "baseline_cost": 1443,
+  "declined": 18,
+  "gated_cost": 744,
+  "manifest_sha256": "612cf21a91200d6e70d607f6365717c7038af4294ab04c0e735641f16d571dd1",
+  "results": [
+    {
+      "baseline_cost": 32,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "9fadd510bc005fe20d3d1fe46074a32fed179b8918e8c5aef54c1fd70ff4609a"
+    },
+    {
+      "baseline_cost": 35,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "a4aa202edaf795d7d36624893f50e358ba16d1f8c87e46a07420dff7db647109"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "d84c03ecc67b0ba53a825548e040606fb1719affa5c7b004e2e949c73eb34f3a"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "854dc364e7f118bf57d584af7479bafddfdc493b810c6d2808fe42af4b035cad"
+    },
+    {
+      "baseline_cost": 32,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "1eda01117a02ab5f5516a9188e6598b03b5179273a9326794f7fe8d9a7d6cb2e"
+    },
+    {
+      "baseline_cost": 35,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "a00c1ebb3fb72b99e47207ff03ffb7a05e87e7962147902b4cc34af6ce475dbd"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "ad2583414426d543d7c32421019988eaacac736efd0405d4711bef02adb25a45"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "b742272f35df4a3ca3e2a80aadd2d2d4b6e2311a073ddebf489d8ba1a8e1f94a"
+    },
+    {
+      "baseline_cost": 32,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "8048bb091299237abc138ff91bda3af14d62b848f8f22f5556a556286cd450c7"
+    },
+    {
+      "baseline_cost": 35,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "24afa0b5d97c82c1b6596e6c792e522935c60b183c6ba66a252b0048bd0df54f"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "839523f7a8f7645422246e58133c1626497d4ccc88a67b7e9646dfead2d47720"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 36,
+      "initial_sha256": "9a8350afcff7d939cf3a95bc1630717c99d155b1809d46e07f4eebbe1996f892"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "74e3e8eea8cee514f45c1ba567d974597a39371fad0faa0d7a2a4ec023dd628c"
+    },
+    {
+      "baseline_cost": 39,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "6abefa0b2b818b4000f6e46100fb9cc64711546adc59e6e0b0dbdaad1bb0f23c"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "134126e717f69c244a634e6be38d500c89e4a13de3dc2b14b4b39af3e8d9b6d0"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "d7343899d408ba3c9ced63a7eee066573228deff7cf6e2961318c2d737977a72"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "7d80339160263171397a9c183e782cd3a19571958cca342c04dc01f0f7e3940e"
+    },
+    {
+      "baseline_cost": 39,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "a1aff5d59a38eef7da9043255eaf52e4c8ef6f2871ca92966381e1d55c75e892"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "078877c8854c48e1a94c667a12fc5eb49be24bab29322d7f84efe0f4f8468de6"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "6b554e858ec0db994d366709fd7ef10a6cdc3614ce88a84a8d70d2c184d6534d"
+    },
+    {
+      "baseline_cost": 36,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "142d129c26aa9ddd854d9adb25bd75cd32ed37987fb98effa68fc9723cbbfd7e"
+    },
+    {
+      "baseline_cost": 39,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "c5f7f28cba840bfd09449a36a93b767791dc8d9e209b562123d2b35e95b1f939"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "67bea9f2631d01446a2836fa45be826b8b86894816e85fa4bd6af4fed41e13f2"
+    },
+    {
+      "baseline_cost": 40,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 40,
+      "initial_sha256": "61c810f7d1a7a22fdbbd88fd26253030f8ef249a9edefb74ea534ec146ce4c46"
+    },
+    {
+      "baseline_cost": 44,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "3ae6603320002b3475c4b919bad7321369dc28c2e8d1e32b2d8069aac977aa2d"
+    },
+    {
+      "baseline_cost": 47,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "7c00f0bf56305583b42ba25d2f374523f6e012bd1511b9447a634b40c9db06c6"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "66793ef7e40315fa54519835208639a13a5136b26b6ab903efe807c4037ba5ee"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "5d45089c2ff65174519b19144d4015a9fff3e6bf43fb667f0792577f80b35fce"
+    },
+    {
+      "baseline_cost": 44,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "f1ffa1b3fb71aee22c23f574eff49c43c8101b47a8eeb16345397075350cc699"
+    },
+    {
+      "baseline_cost": 47,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "ed34e2028ca86fc43a1d185779ca793fd651d8688cb34ab59c8e66bcbf7f22c7"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "721b6c689bb6d8028b6f06c3110be00bf636a3d576ba04867b54fd9141a56d3e"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "7810ea30f79a0aa1ffb68bd284e28fde7e021f14cddafa7a0599666df6c13d11"
+    },
+    {
+      "baseline_cost": 44,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "88bfb8ec7ef316f322a99318c50f4252eb3de4f122ab3b02bf65e0c19c97fc38"
+    },
+    {
+      "baseline_cost": 47,
+      "decision": "DECLINE_INFEASIBLE",
+      "gate_cost": 0,
+      "initial_sha256": "8d4330625efb548799523893602f361fa61475eeeac654ad0c292f7bc6e6bb63"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "a722ad07f9cb98f820bdf1812ba7c0f6a29b0af2f8e9da1d43243901622599a3"
+    },
+    {
+      "baseline_cost": 48,
+      "decision": "ALLOW_NOT_PROVEN",
+      "gate_cost": 48,
+      "initial_sha256": "99635450b51269a34268358a791dabef824f1851ed34d0fd70c83473774ce713"
+    }
+  ],
+  "synthetic_cost_avoided": 699
+}
