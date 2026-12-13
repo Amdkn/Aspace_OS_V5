@@ -206,9 +206,9 @@ def main() -> None:
     parser.add_argument("--event", default="manual_or_ci_trigger")
     parser.add_argument("--vessel", default="ALL_6_VESSELS", choices=VESSEL_CHOICES)
     parser.add_argument("--action", default="sync-cockpit",
-                        choices=(*REPORT_ACTIONS, "ipbd-cycle-preview"), help=(
+                        choices=(*REPORT_ACTIONS, "ipbd-cycle-preview", "curie-plan-preview"), help=(
         "Use ipbd-cycle-preview for an offline full 12WY cycle from explicit JSON "
-        "on stdin. This mode renders to stdout and never dispatches or persists."
+        "on stdin, or curie-plan-preview for a qualitative projection. Both render to stdout."
     ))
     parser.add_argument("--stdout-only", action="store_true",
                         help="Emit a readiness report without writing local state.")
@@ -216,6 +216,18 @@ def main() -> None:
 
     # Parse and render this read-only action before constructing the GWS engine.
     # Resolve the sibling by filename so the Edge runpy wrapper uses the same code.
+    if args.action == "curie-plan-preview":
+        if args.vessel not in ("ALL_6_VESSELS", "23_12WY_SNW"):
+            parser.error("Curie plan preview only supports the 12WY vessel")
+        target = Path(__file__).resolve().with_name("curie_plan_preview.py")
+        try:
+            preview = runpy.run_path(str(target), run_name="aspace_curie_plan")
+            result = preview["read_plan"](sys.stdin.buffer)
+        except (OSError, ValueError, RecursionError):
+            parser.error("Curie plan preview rejected the input")
+        sys.stdout.buffer.write((json.dumps(result, ensure_ascii=False) + "\n").encode("utf-8"))
+        return
+
     if args.action == "ipbd-cycle-preview":
         if args.vessel != "ALL_6_VESSELS":
             parser.error("cycle preview must cover all Life OS domains")
