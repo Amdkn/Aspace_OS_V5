@@ -22,6 +22,7 @@ from typing import Any
 WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 DB_PATH = WORKSPACE_ROOT / "00_Memoire" / "egm_missions.db"
 PORT = int(os.environ.get("ASPACE_GATEWAY_PORT", "31415"))
+MAX_UPSTREAM_COMPLETION_BYTES = 4 * 1024 * 1024
 
 
 # ============================================================================
@@ -91,20 +92,26 @@ class ElephantStateLedger:
                     (pid, tier, ep, lim),
                 )
 
-    def select_healthy_provider(self, prefer_tier: int = 1) -> dict[str, Any]:
-        now = time.time()
+    def reserve_provider_attempt(
+        self, prefer_tier: int = 1, excluded: set[str] | None = None
+    ) -> dict[str, Any] | None:
+        """Debit one attempt before I/O, including failures of uncertain upstream effect."""
+        excluded_ids = sorted(excluded or ())
+        filter_sql = (" AND provider_id NOT IN (" + ",".join("?" for _ in excluded_ids)
+                      + ")") if excluded_ids else ""
         with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT * FROM provider_health
-                WHERE cooldown_until <= ? AND used_today < daily_limit
-                ORDER BY ABS(tier - ?) ASC, consecutive_failures ASC, last_latency_ms ASC
-                """,
-                (now, prefer_tier),
-            ).fetchall()
-            if not rows:
-                return {"provider_id": "freellmapi", "endpoint": "http://127.0.0.1:31416/v1/chat/completions"}
-            return dict(rows[0])
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM provider_health WHERE cooldown_until <= ? "
+                "AND used_today < daily_limit" + filter_sql
+                + " ORDER BY ABS(tier - ?), consecutive_failures, last_latency_ms, provider_id LIMIT 1",
+                [time.time(), *excluded_ids, prefer_tier],
+            ).fetchone()
+            if row is None:
+                return None
+            conn.execute("UPDATE provider_health SET used_today = used_today + 1 WHERE provider_id = ?",
+                         (row["provider_id"],))
+            return dict(row)
 
     def record_outcome(self, provider_id: str, success: bool, latency_ms: float) -> None:
         now = time.time()
@@ -113,8 +120,7 @@ class ElephantStateLedger:
                 conn.execute(
                     """
                     UPDATE provider_health
-                    SET used_today = used_today + 1,
-                        consecutive_failures = 0,
+                    SET consecutive_failures = 0,
                         cooldown_until = 0.0,
                         last_latency_ms = ?
                     WHERE provider_id = ?
@@ -131,6 +137,22 @@ class ElephantStateLedger:
                     """,
                     (now, provider_id),
                 )
+
+    def claim_next_mission(self) -> dict[str, Any] | None:
+        """Reserve one queue row and commit before exposing it to a consumer."""
+        with self._connect() as conn:
+            # A short write transaction serializes selection and transition.
+            # Do not hold the transaction open while replying over HTTP.
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM goldfish_missions WHERE status='QUEUED' "
+                "ORDER BY created_at ASC, mission_id ASC LIMIT 1"
+            ).fetchone()
+            if row is None:
+                return None
+            conn.execute("UPDATE goldfish_missions SET status='DISPATCHED' WHERE mission_id=?",
+                         (row["mission_id"],))
+            return {**dict(row), "status": "DISPATCHED"}
 
     def enqueue_submodule_evolution_missions(self) -> int:
         """
@@ -225,16 +247,16 @@ class GoldfishInferenceRouter:
         prefer_tier = 0 if "local" in model_requested or "reflex" in model_requested else 1
         tried: set[str] = set()
 
+        req_body = json.dumps({**payload, "messages": messages}).encode("utf-8")
         for _ in range(3):
-            provider = self.ledger.select_healthy_provider(prefer_tier=prefer_tier)
-            pid = provider["provider_id"]
-            if pid in tried:
+            provider = self.ledger.reserve_provider_attempt(prefer_tier=prefer_tier, excluded=tried)
+            if provider is None:
                 break
+            pid = provider["provider_id"]
             tried.add(pid)
 
             t0 = time.time()
             try:
-                req_body = json.dumps({**payload, "messages": messages}).encode("utf-8")
                 req = urllib.request.Request(
                     provider["endpoint"],
                     data=req_body,
@@ -242,7 +264,12 @@ class GoldfishInferenceRouter:
                     method="POST",
                 )
                 with urllib.request.urlopen(req, timeout=2) as resp:
-                    raw = json.loads(resp.read().decode("utf-8"))
+                    body = resp.read(MAX_UPSTREAM_COMPLETION_BYTES + 1)
+                    if len(body) > MAX_UPSTREAM_COMPLETION_BYTES:
+                        raise ValueError("Upstream completion exceeded the gateway byte limit")
+                    raw = json.loads(body.decode("utf-8"))
+                    if not self._is_completion(raw):
+                        raise ValueError("Upstream did not return an inference completion")
                     latency = (time.time() - t0) * 1000.0
                     self.ledger.record_outcome(pid, True, latency)
                     raw["aspace_routing"] = {"provider": pid, "latency_ms": round(latency, 1), "mode": "EGM_LIVE"}
@@ -251,30 +278,52 @@ class GoldfishInferenceRouter:
                 latency = (time.time() - t0) * 1000.0
                 self.ledger.record_outcome(pid, False, latency)
 
-        last_user = next((m.get("content", "") for m in reversed(messages) if m.get("role") == "user"), "")
         return {
-            "id": f"chatcmpl-egm-{int(time.time())}",
-            "object": "chat.completion",
-            "created": int(time.time()),
-            "model": model_requested,
-            "aspace_routing": {
-                "provider": "a0_egm_autonomous_fallback",
-                "status": "READY_FOR_SUBMODULE_DAEMONS",
-            },
-            "choices": [
-                {
-                    "index": 0,
-                    "message": {
-                        "role": "assistant",
-                        "content": (
-                            f"[A0-EGM-GATEWAY :31415 ACTIF] Requête reçue ({len(str(last_user))} car.). "
-                            f"File EGM synchronisée sur 00_Memoire/egm_missions.db."
-                        ),
-                    },
-                    "finish_reason": "stop",
-                }
-            ],
+            "error": {
+                "message": "No inference provider returned an inference completion.",
+                "type": "service_unavailable",
+                "code": "inference_unavailable",
+            }
         }
+
+    @staticmethod
+    def _is_completion(raw: Any) -> bool:
+        if not isinstance(raw, dict) or "error" in raw or raw.get("object") != "chat.completion":
+            return False
+        routing = raw.get("aspace_routing")
+        if isinstance(routing, dict) and (
+            routing.get("provider") == "a0_egm_autonomous_fallback"
+            or routing.get("status") == "READY_FOR_SUBMODULE_DAEMONS"
+        ):
+            return False
+        choices = raw.get("choices")
+        if not isinstance(choices, list) or not choices:
+            return False
+        for choice in choices:
+            message = choice.get("message") if isinstance(choice, dict) else None
+            if not isinstance(message, dict) or message.get("role") != "assistant":
+                return False
+            content = message.get("content")
+            calls = message.get("tool_calls")
+            if calls is not None and (
+                not isinstance(calls, list)
+                or not all(GoldfishInferenceRouter._is_function_call(call) for call in calls)
+            ):
+                return False
+            if not (isinstance(content, str) and content.strip()) and not calls:
+                return False
+        return True
+
+    @staticmethod
+    def _is_function_call(call: Any) -> bool:
+        if not isinstance(call, dict) or call.get("type") != "function":
+            return False
+        call_id, function = call.get("id"), call.get("function")
+        if not isinstance(call_id, str) or not call_id.strip() or not isinstance(function, dict):
+            return False
+        name, arguments = function.get("name"), function.get("arguments")
+        # Validate the envelope only; arguments are opaque and never executed here.
+        return isinstance(name, str) and bool(name.strip()) and isinstance(arguments, str)
 
 
 # ============================================================================
@@ -313,27 +362,45 @@ class AspaceGatewayHandler(BaseHTTPRequestHandler):
             return
 
         if self.path == "/v1/egm/next-mission":
-            with LEDGER._connect() as conn:
-                row = conn.execute(
-                    "SELECT * FROM goldfish_missions WHERE status='QUEUED' ORDER BY created_at ASC LIMIT 1"
-                ).fetchone()
-                if not row:
-                    self._send_json(200, {"mission": None})
-                    return
-                conn.execute("UPDATE goldfish_missions SET status='DISPATCHED' WHERE mission_id=?", (row["mission_id"],))
-                self._send_json(200, {"mission": dict(row)})
+            self._send_json(200, {"mission": LEDGER.claim_next_mission()})
             return
 
         self._send_json(404, {"error": "Not found"})
 
     def do_POST(self) -> None:
-        length = int(self.headers.get("Content-Length", "0"))
-        raw_body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
-        payload = json.loads(raw_body) if raw_body else {}
-
         if self.path == "/v1/chat/completions":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 0:
+                    raise ValueError("negative body length")
+                if length > 1024 * 1024:
+                    self._send_json(413, {"error": {"code": "chat_body_too_large"}})
+                    return
+                raw_body = self.rfile.read(length)
+                if len(raw_body) != length:
+                    raise ValueError("truncated body")
+                payload = json.loads(raw_body)
+                if not isinstance(payload, dict):
+                    raise ValueError("chat body must be an object")
+            except (ValueError, UnicodeError):
+                self._send_json(400, {"error": {"code": "invalid_chat_request"}})
+                return
+            # Fiber sends a transport envelope; only the nested inference input
+            # belongs upstream. Routing and lease metadata stay on loopback.
+            if isinstance(payload, dict) and ("fiber_id" in payload or "lease_token" in payload):
+                request = payload.get("payload")
+                messages = request.get("messages") if isinstance(request, dict) else None
+                if (payload.get("operation") != "chat" or not isinstance(messages, list)
+                    or not all(isinstance(message, dict) for message in messages)):
+                    self._send_json(400, {"error": {"code": "invalid_chat_envelope"}})
+                    return
+                payload = request
+            messages = payload.get("messages")
+            if not isinstance(messages, list) or not all(isinstance(message, dict) for message in messages):
+                self._send_json(400, {"error": {"code": "invalid_chat_request"}})
+                return
             result = ROUTER.dispatch_chat_completion(payload)
-            self._send_json(200, result)
+            self._send_json(503 if "error" in result else 200, result)
             return
 
         if self.path == "/v1/egm/seed-missions":
@@ -354,7 +421,17 @@ def run_gateway_server() -> None:
 
 if __name__ == "__main__":
     import sys
-    if "--self-test" in sys.argv:
+    if sys.argv[1:] == ["--seed-only"]:
+        added = LEDGER.enqueue_submodule_evolution_missions()
+        with LEDGER._connect() as conn:
+            total = conn.execute("SELECT COUNT(*) AS c FROM goldfish_missions").fetchone()["c"]
+        print(json.dumps({
+            "seeded_missions": added,
+            "total_missions_in_db": total,
+            "scope": "queue-seed-only",
+            "inference_attempted": False,
+        }))
+    elif "--self-test" in sys.argv:
         added = LEDGER.enqueue_submodule_evolution_missions()
         with LEDGER._connect() as conn:
             total_missions = conn.execute("SELECT COUNT(*) AS c FROM goldfish_missions").fetchone()["c"]
