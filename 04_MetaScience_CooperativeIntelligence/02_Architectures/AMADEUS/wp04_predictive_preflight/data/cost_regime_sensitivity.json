@@ -1,0 +1,55 @@
+{
+  "comparisons": {
+    "constant_prior": {
+      "inverted_share_interval": [
+        "0",
+        "177/235"
+      ],
+      "mean_extra_cost_per_mission_by_phase": {
+        "aligned": "-137/768",
+        "inverted": "29/512",
+        "recovered": "-257/1536"
+      }
+    },
+    "fixed_sentinel": {
+      "inverted_share_interval": [
+        "0",
+        "64/95"
+      ],
+      "mean_extra_cost_per_mission_by_phase": {
+        "aligned": "-25/1024",
+        "inverted": "31/3072",
+        "recovered": "-53/3072"
+      }
+    },
+    "frozen_history": {
+      "inverted_share_interval": [
+        "362/1493",
+        "1"
+      ],
+      "mean_extra_cost_per_mission_by_phase": {
+        "aligned": "43/192",
+        "inverted": "-377/512",
+        "recovered": "95/384"
+      }
+    },
+    "reserve": {
+      "inverted_share_interval": [
+        "0",
+        "1"
+      ],
+      "mean_extra_cost_per_mission_by_phase": {
+        "aligned": "-439/768",
+        "inverted": "-449/1536",
+        "recovered": "-1639/3072"
+      }
+    }
+  },
+  "interpretation": "adaptive is no more expensive within each inclusive interval",
+  "joint_inverted_share_interval": [
+    "362/1493",
+    "64/95"
+  ],
+  "scope": "archived_synthetic_phase_reweighting_equal_aligned_recovered",
+  "source_sha256": "d72d3552f28d48a03da1335e96882946db056b2e907519700263babafc0e7a11"
+}
