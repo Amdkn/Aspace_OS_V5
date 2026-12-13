@@ -30,6 +30,7 @@ jobs:
 
       - name: Seed & Audit EGM Missions + RigInfinity Deterministic State
         run: |
-          python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --self-test
+          python3 -m unittest discover -s 01_Forkable/FKB01_Inference/03_Inference_FreeCloud -p test_gateway_inference_truth.py
+          python3 01_Forkable/FKB01_Inference/03_Inference_FreeCloud/aspace_freecloud_gateway.py --seed-only
           python3 01_Forkable/FKB00_Runtime/00_A0_Core/a0_holon_swarm_runtime.py
           python3 02_Factory/01_Kernel_Gates/daemon_supervisor_cordis.py --self-test

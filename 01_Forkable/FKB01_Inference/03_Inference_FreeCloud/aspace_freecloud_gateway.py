@@ -421,7 +421,17 @@ def run_gateway_server() -> None:
 
 if __name__ == "__main__":
     import sys
-    if "--self-test" in sys.argv:
+    if sys.argv[1:] == ["--seed-only"]:
+        added = LEDGER.enqueue_submodule_evolution_missions()
+        with LEDGER._connect() as conn:
+            total = conn.execute("SELECT COUNT(*) AS c FROM goldfish_missions").fetchone()["c"]
+        print(json.dumps({
+            "seeded_missions": added,
+            "total_missions_in_db": total,
+            "scope": "queue-seed-only",
+            "inference_attempted": False,
+        }))
+    elif "--self-test" in sys.argv:
         added = LEDGER.enqueue_submodule_evolution_missions()
         with LEDGER._connect() as conn:
             total_missions = conn.execute("SELECT COUNT(*) AS c FROM goldfish_missions").fetchone()["c"]
