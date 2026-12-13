@@ -22,6 +22,7 @@ from typing import Any
 WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
 DB_PATH = WORKSPACE_ROOT / "00_Memoire" / "egm_missions.db"
 PORT = int(os.environ.get("ASPACE_GATEWAY_PORT", "31415"))
+MAX_UPSTREAM_COMPLETION_BYTES = 4 * 1024 * 1024
 
 
 # ============================================================================
@@ -263,7 +264,10 @@ class GoldfishInferenceRouter:
                     method="POST",
                 )
                 with urllib.request.urlopen(req, timeout=2) as resp:
-                    raw = json.loads(resp.read().decode("utf-8"))
+                    body = resp.read(MAX_UPSTREAM_COMPLETION_BYTES + 1)
+                    if len(body) > MAX_UPSTREAM_COMPLETION_BYTES:
+                        raise ValueError("Upstream completion exceeded the gateway byte limit")
+                    raw = json.loads(body.decode("utf-8"))
                     if not self._is_completion(raw):
                         raise ValueError("Upstream did not return an inference completion")
                     latency = (time.time() - t0) * 1000.0

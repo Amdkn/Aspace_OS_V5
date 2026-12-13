@@ -28,7 +28,7 @@ class InferenceTruth(unittest.TestCase):
         if isinstance(upstream, Exception):
             source.side_effect = upstream
         else:
-            source.return_value.__enter__.return_value.read.return_value = json.dumps(upstream).encode()
+            source.return_value.__enter__.return_value.read.return_value = json.dumps(upstream, ensure_ascii=False).encode()
         with patch.object(g, "ROUTER", router), patch.object(g.urllib.request, "urlopen", source):
             with ThreadingHTTPServer(("127.0.0.1", 0), g.AspaceGatewayHandler) as server:
                 thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)
@@ -120,6 +120,25 @@ class InferenceTruth(unittest.TestCase):
         self.assertEqual(body["choices"], completion("fixture completion")["choices"])
         self.assertEqual(body["aspace_routing"]["mode"], "EGM_LIVE")
         self.assertTrue(upstream_ok)
+
+    def test_upstream_completion_byte_limit(self):
+        limit = 256
+        for extra, expected in ((0, 200), (1, 503)):
+            with self.subTest(extra=extra):
+                # Non-ASCII content exercises byte length rather than character count.
+                text = "café"
+                remaining = limit + extra - len(json.dumps(completion(text), ensure_ascii=False).encode())
+                sample = completion(text + " " * remaining)
+                with patch.object(g, "MAX_UPSTREAM_COMPLETION_BYTES", limit):
+                    status, body, upstream_ok, source = self.request(sample)
+                source.return_value.__enter__.return_value.read.assert_called_once_with(limit + 1)
+                self.assertEqual(status, expected)
+                self.assertEqual(upstream_ok, extra == 0)
+                if extra:
+                    self.assertNotIn("choices", body)
+                    self.assertEqual(body["error"]["code"], "inference_unavailable")
+                else:
+                    self.assertEqual(body["choices"], sample["choices"])
 
     def test_structured_tool_call_is_a_completion_without_executing_it(self):
         sample = completion(None)
