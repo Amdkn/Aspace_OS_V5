@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 import sqlite3
@@ -11,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import dispatch  # noqa: E402
 import receipt  # noqa: E402
+import verify_dispatch_bundle  # noqa: E402
 
 FAKE = "import sys,pathlib,time\nwt=pathlib.Path(sys.argv[1])\nmode=sys.argv[2]\n" \
        "if mode=='sleep':\n    time.sleep(60)\n" \
@@ -73,6 +75,28 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("verdict=verified", row[1])
         self.assertEqual(row[2], r["worktree"])
         self.assertIn(".worktrees/", (self.repo / ".gitignore").read_text())
+
+    def test_bundle_readback_rejects_corruption_and_never_reexecutes_checks(self):
+        out = self.run_d(["fake"], {"fake": self.ex()})
+        jd = Path(out["results"][0]["job_dir"])
+        saved = hashlib.sha256((jd / "receipt.json").read_bytes()).hexdigest()
+        cli = Path(verify_dispatch_bundle.__file__)
+        cmd = [sys.executable, str(cli), str(jd), "--expected-receipt-sha256", saved]
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        answer = json.loads(result.stdout)
+        self.assertEqual(answer["check_logs_verified"], 1)
+        self.assertEqual(answer["commands_executed"], 0)
+        for name in ("diff.patch", "check-1.log", "receipt.json"):
+            p = jd / name
+            original = p.read_bytes()
+            p.write_bytes(original + b"x")
+            bad = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(bad.returncode, 2, bad.stdout)
+            self.assertEqual(bad.stdout, "")
+            p.write_bytes(original)
+        (jd / "check-1.log").unlink()
+        with self.assertRaisesRegex(ValueError, "regular file required"):
+            verify_dispatch_bundle.verify(jd, saved)
 
     def test_untracked_new_file_in_diff(self):
         (self.fake.parent / "new.py").write_text(
