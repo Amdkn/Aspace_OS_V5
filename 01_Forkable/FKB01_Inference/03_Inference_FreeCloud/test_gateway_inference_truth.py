@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 import http.client
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import threading
@@ -16,6 +18,42 @@ import aspace_freecloud_gateway as g
 def completion(content):
     return {"object": "chat.completion", "choices": [
         {"message": {"role": "assistant", "content": content}}]}
+
+
+class ScheduledSeed(unittest.TestCase):
+    def test_seed_only_survives_a_fresh_process_without_inference(self):
+        launcher = """
+import runpy
+import sys
+from unittest.mock import patch
+gateway = sys.argv[1]
+sys.argv = [gateway, "--seed-only"]
+with patch("urllib.request.urlopen", side_effect=AssertionError("upstream call")) as provider:
+    with patch("http.server.ThreadingHTTPServer", side_effect=AssertionError("HTTP listener")) as listener:
+        runpy.run_path(gateway, run_name="__main__")
+        provider.assert_not_called()
+        listener.assert_not_called()
+"""
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            gateway = root / "fixture" / "inference" / "gateway" / Path(g.__file__).name
+            gateway.parent.mkdir(parents=True)
+            gateway.write_bytes(Path(g.__file__).read_bytes())
+            (root / ".gitmodules").write_text(
+                '[submodule "fixture"]\n  path = fixture/component\n',
+                encoding="utf-8",
+            )
+            for expected in (1, 0):
+                result = subprocess.run(
+                    [sys.executable, "-I", "-c", launcher, str(gateway)],
+                    check=True, capture_output=True, text=True, timeout=10,
+                )
+                self.assertEqual(json.loads(result.stdout), {
+                    "seeded_missions": expected,
+                    "total_missions_in_db": 1,
+                    "scope": "queue-seed-only",
+                    "inference_attempted": False,
+                })
 
 
 class InferenceTruth(unittest.TestCase):
