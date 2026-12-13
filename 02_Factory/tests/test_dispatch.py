@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 import contextlib
 import hashlib
 import io
@@ -75,6 +76,45 @@ class DispatchTests(unittest.TestCase):
         self.assertIn("verdict=verified", row[1])
         self.assertEqual(row[2], r["worktree"])
         self.assertIn(".worktrees/", (self.repo / ".gitignore").read_text())
+
+    def test_same_workflow_id_is_reserved_once_under_concurrency(self):
+        with sqlite3.connect(self.db) as db:
+            db.executescript(DDL)
+        wid = "same-workflow"
+        ex = {"fake": self.ex()}
+
+        def submit(_):
+            try:
+                return self.run_d(["fake"], ex, wid=wid)
+            except ValueError as exc:
+                self.assertIn("déjà réservé", str(exc))
+                return None
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            outputs = [r for r in pool.map(submit, range(4)) if r is not None]
+        self.assertEqual(len(outputs), 1)
+        self.assertEqual(outputs[0]["acceptable"], ["fake"])
+        paths = list((self.jobs / wid / "fake").glob("*"))
+        before = {p.name: p.read_bytes() for p in paths}
+        self.assertIn("receipt.json", before)
+        self.assertIsNone(submit(4))
+        self.assertEqual({p.name: p.read_bytes() for p in paths}, before)
+        with sqlite3.connect(self.db) as db:
+            self.assertEqual(db.execute("SELECT status, attempts FROM durable_steps WHERE wid=?", (wid,)
+                                        ).fetchall(), [("done", 1)])
+
+    def test_partial_claim_is_not_replayed_and_dry_run_does_not_reserve(self):
+        ex = {"fake": self.ex()}
+        wid = "partial-run"
+        dry = self.run_d(["fake"], ex, wid=wid, dry_run=True)
+        self.assertTrue(dry["dry_run"])
+        job = self.jobs / wid
+        self.assertFalse(job.exists())
+        job.mkdir(parents=True)  # Reserved, interrupted before any evidence.
+        with self.assertRaisesRegex(ValueError, "déjà réservé"):
+            self.run_d(["fake"], ex, wid=wid)
+        self.assertEqual(list(job.iterdir()), [])
+        self.assertFalse((self.repo / ".gitignore").exists())
 
     def test_bundle_readback_rejects_corruption_and_never_reexecutes_checks(self):
         out = self.run_d(["fake"], {"fake": self.ex()})

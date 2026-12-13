@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import signal
 import sqlite3
@@ -280,7 +281,11 @@ def run_dispatch(agents, task, verify, repo, base="HEAD", timeout=None, keep_wor
     executors = executors if executors is not None else load_executors()
     jobs_dir = Path(jobs_dir) if jobs_dir else FACTORY / "jobs"
     db_path = db_path if db_path is not None else FACTORY / "factory.sqlite"
-    wid = wid or new_wid()
+    wid = new_wid() if wid is None else wid
+    if not isinstance(wid, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", wid):
+        raise ValueError("identifiant de dispatch invalide")
+    if len(agents) != len(set(agents)):
+        raise ValueError("un agent ne peut être déclaré deux fois dans le même dispatch")
     unknown = [a for a in agents if a not in executors]
     if unknown:
         raise ValueError("agent(s) sans exécuteur dans config.json: " + ", ".join(unknown))
@@ -293,6 +298,12 @@ def run_dispatch(agents, task, verify, repo, base="HEAD", timeout=None, keep_wor
     if dry_run:
         return {"dry_run": True, "wid": wid, "plan": plan, "created": False}
     base_sha = git(repo, "rev-parse", "--verify", base + "^{commit}").stdout.strip()
+    # The job directory is the claim. Keep it after any partial failure: a
+    # restart must reconcile the prior dispatch, not overwrite its evidence.
+    try:
+        (jobs_dir / wid).mkdir(parents=True, exist_ok=False)
+    except FileExistsError as exc:
+        raise ValueError(f"dispatch {wid} déjà réservé ; vérifier l'exécution existante") from exc
     ensure_gitignore(repo)
     ledger = Ledger(db_path, wid, task)
     jobs = []
@@ -334,6 +345,7 @@ def main(argv=None, **kw):
     ap.add_argument("--verify", action="append", default=[], help="commande de vérification (répétable, obligatoire)")
     ap.add_argument("--repo", default=str(REPO_ROOT))
     ap.add_argument("--base", default="HEAD")
+    ap.add_argument("--wid", help="identifiant stable de reprise ; ne rejoue pas un dispatch réservé")
     ap.add_argument("--timeout", type=float, default=None, help=f"secondes (défaut: timeout_s de l'exécuteur, sinon {DEFAULT_TIMEOUT})")
     ap.add_argument("--keep-worktree", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -342,6 +354,8 @@ def main(argv=None, **kw):
         print("Refus : aucun --verify. Sans vérification indépendante, rien ne peut être « verified ».", file=sys.stderr)
         return 2
     try:
+        if a.wid is not None:
+            kw["wid"] = a.wid
         out = run_dispatch(a.agent, a.task, a.verify, a.repo, a.base, a.timeout, a.keep_worktree, a.dry_run, **kw)
     except (ValueError, RuntimeError) as e:
         print(f"Erreur : {e}", file=sys.stderr)
