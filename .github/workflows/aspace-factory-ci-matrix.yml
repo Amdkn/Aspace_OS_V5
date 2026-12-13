@@ -47,6 +47,12 @@ jobs:
             python3 02_Factory/04_Security_OWASP_RigInfinity/reviewer_security_harness.py --self-test
           fi
 
+      - name: Verify Factory dispatch and receipt contracts offline
+        if: matrix.category == '01_Kernel_Gates'
+        run: |
+          python3 -m unittest discover -s 02_Factory/tests -p test_dispatch.py
+          python3 -m unittest discover -s 02_Factory/tests -p test_receipt.py
+
       - name: Verify Néo synthetic replay
         if: matrix.category == '01_Kernel_Gates'
         working-directory: 04_MetaScience_CooperativeIntelligence/02_Architectures/AMADEUS/neo_replay
