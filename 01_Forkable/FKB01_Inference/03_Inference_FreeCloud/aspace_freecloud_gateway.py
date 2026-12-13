@@ -304,11 +304,26 @@ class GoldfishInferenceRouter:
             if not isinstance(message, dict) or message.get("role") != "assistant":
                 return False
             content = message.get("content")
-            if not (isinstance(content, str) and content.strip()) and not (
-                isinstance(message.get("tool_calls"), list) and message["tool_calls"]
+            calls = message.get("tool_calls")
+            if calls is not None and (
+                not isinstance(calls, list)
+                or not all(GoldfishInferenceRouter._is_function_call(call) for call in calls)
             ):
                 return False
+            if not (isinstance(content, str) and content.strip()) and not calls:
+                return False
         return True
+
+    @staticmethod
+    def _is_function_call(call: Any) -> bool:
+        if not isinstance(call, dict) or call.get("type") != "function":
+            return False
+        call_id, function = call.get("id"), call.get("function")
+        if not isinstance(call_id, str) or not call_id.strip() or not isinstance(function, dict):
+            return False
+        name, arguments = function.get("name"), function.get("arguments")
+        # Validate the envelope only; arguments are opaque and never executed here.
+        return isinstance(name, str) and bool(name.strip()) and isinstance(arguments, str)
 
 
 # ============================================================================

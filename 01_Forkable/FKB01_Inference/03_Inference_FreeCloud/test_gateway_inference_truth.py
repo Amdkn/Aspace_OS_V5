@@ -142,11 +142,30 @@ class InferenceTruth(unittest.TestCase):
 
     def test_structured_tool_call_is_a_completion_without_executing_it(self):
         sample = completion(None)
-        sample["choices"][0]["message"]["tool_calls"] = [{"id": "fixture", "type": "function"}]
+        sample["choices"][0]["message"]["tool_calls"] = [
+            {"id": "fixture", "type": "function", "function": {"name": "lookup", "arguments": "{}"}}
+        ]
         status, body, upstream_ok, _ = self.request(sample)
         self.assertEqual(status, 200)
         self.assertEqual(body["choices"], sample["choices"])
         self.assertTrue(upstream_ok)
+
+    def test_invalid_tool_call_envelope_is_not_an_upstream_success(self):
+        malformed = [
+            [None],
+            [{"id": "fixture", "type": "function"}],
+            [{"id": " ", "type": "function", "function": {"name": "lookup", "arguments": "{}"}}],
+            [{"id": "fixture", "type": "function", "function": {"name": " ", "arguments": "{}"}}],
+            [{"id": "fixture", "type": "function", "function": {"name": "lookup", "arguments": {}}}],
+        ]
+        for calls in malformed:
+            with self.subTest(calls=calls):
+                sample = completion(None)
+                sample["choices"][0]["message"]["tool_calls"] = calls
+                status, body, upstream_ok, _ = self.request(sample)
+                self.assertEqual(status, 503)
+                self.assertEqual(body["error"]["code"], "inference_unavailable")
+                self.assertFalse(upstream_ok)
 
     def test_provider_budget_is_reserved_before_each_concurrent_attempt(self):
         with TemporaryDirectory() as directory:
