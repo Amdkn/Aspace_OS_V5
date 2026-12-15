@@ -43,10 +43,27 @@ def load_archive(path, digest):
     return rows
 
 
+# Reporting threshold only; exact differences remain visible.
+NUMERIC_REPORT_TOLERANCE = 1e-6
+
+
 def compare(previous, current):
     old_questions = {k[:2] for k in previous}
     new_questions = {k[:2] for k in current}
     shared = previous.keys() & current.keys()
+    numeric_only = 0
+    max_delta = 0.0
+    changed = sum(previous[key] != current[key] for key in shared)
+    for key in shared:
+        old_decision, old_abstained, old_p = previous[key]
+        new_decision, new_abstained, new_p = current[key]
+        if old_p.keys() != new_p.keys():
+            continue
+        delta = max((abs(old_p[k] - new_p[k]) for k in old_p), default=0.0)
+        max_delta = max(max_delta, delta)
+        if (0 < delta <= NUMERIC_REPORT_TOLERANCE
+                and old_decision == new_decision and old_abstained == new_abstained):
+            numeric_only += 1
     return {
         "schema": "aspace.wp_c.overlap.v1",
         "previous_questions": len(old_questions),
@@ -55,7 +72,11 @@ def compare(previous, current):
         "retired_questions": len(old_questions - new_questions),
         "shared_estimates": len(shared),
         "new_estimate_keys": len(current.keys() - previous.keys()),
-        "changed_shared_estimates": sum(previous[key] != current[key] for key in shared),
+        "changed_shared_estimates": changed,
+        "within_tolerance_probability_only_estimates": numeric_only,
+        "other_changed_shared_estimates": changed - numeric_only,
+        "max_comparable_probability_delta": max_delta,
+        "probability_reporting_tolerance": NUMERIC_REPORT_TOLERANCE,
         "label_accuracy_evaluated": False,
     }
 

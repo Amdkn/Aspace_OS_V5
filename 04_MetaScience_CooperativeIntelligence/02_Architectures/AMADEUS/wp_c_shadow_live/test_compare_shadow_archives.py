@@ -32,6 +32,27 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(z["shared_estimates"], 2)
             self.assertEqual(z["changed_shared_estimates"], 1)
 
+    def test_small_probability_differences_never_hide_decision_or_support_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = Path(d, "a.zip"), Path(d, "b.zip")
+            def distribution(p, label="no"):
+                return [{"id": "yes", "p": p}, {"id": label, "p": 1 - p}]
+
+            names = ("small", "decision", "support", "large", "equal")
+            old = [row(question_id=n, distribution=distribution(.75)) for n in names]
+            new = [
+                row(question_id="small", distribution=distribution(.7500004)),
+                row(question_id="decision", distribution=distribution(.7500004), abstained=True),
+                row(question_id="support", distribution=distribution(.75, "later")),
+                row(question_id="large", distribution=distribution(.750002)),
+                row(question_id="equal", distribution=distribution(.75)),
+            ]
+            result = compare(load_archive(a, self.write(a, old)), load_archive(b, self.write(b, new)))
+            self.assertEqual(result["changed_shared_estimates"], 4)
+            self.assertEqual(result["within_tolerance_probability_only_estimates"], 1)
+            self.assertEqual(result["other_changed_shared_estimates"], 3)
+            self.assertAlmostEqual(result["max_comparable_probability_delta"], .000002)
+
     def test_digest_and_duplicate_identity_are_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             a = Path(d, "a.zip")
