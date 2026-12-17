@@ -378,6 +378,7 @@ def build_server():
             "payload": {"argv": argv, "cwd": work_dir},
             "risk_class": "consequential",
             "scope": _proc_scope(),
+            "precondition": {"run_nonce": op_id},
         })
         sid = (started.get("result") or {}).get("session_id")
         if not sid:
