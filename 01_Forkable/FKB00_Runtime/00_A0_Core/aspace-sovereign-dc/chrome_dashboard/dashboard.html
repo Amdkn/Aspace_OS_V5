@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>A'Space Sovereign DC — AMF Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AMF</div>
+      <div>
+        <h1>A'Space Sovereign DC</h1>
+        <span>Machine Fabric Dashboard · Remplaçant souverain de DC Remote</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-refresh" title="Rafraîchir">↻</button>
+      <button id="btn-popout" title="Ouvrir en onglet plein écran">⤢</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-tab="devices">Devices</button>
+    <button data-tab="connectors">Where you use it</button>
+    <button data-tab="usage">Usage (∞)</button>
+    <button data-tab="receipts">Receipts</button>
+  </nav>
+
+  <main>
+    <div id="error-banner" class="card" style="display:none; border-color: var(--red);">
+      <strong style="color:var(--red);">Relais AMF local injoignable (127.0.0.1:54300)</strong>
+      <p class="muted" style="margin-top:4px;">Vérifie que <code>launch-relay.cmd</code> et <code>dc.ps1 status</code> tournent sur Amd-PC.</p>
+    </div>
+
+    <!-- DEVICES TAB -->
+    <section id="tab-devices" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Your Sovereign Device</span>
+          <span id="sup-meta" class="muted">PID —</span>
+        </div>
+        <div class="device-row">
+          <div class="device-name">
+            <span id="dev-dot" class="dot"></span>
+            <span id="dev-name">Amd-PC</span>
+          </div>
+          <span id="dev-badge" class="badge amber">Checking...</span>
+        </div>
+        <div class="muted" style="margin-top:6px;">
+          Gateway dynamique : <code id="gw-url">—</code> · Root : <code id="allowed-root">—</code>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat">
+          <div class="label">Tool calls (mois)</div>
+          <div class="value" id="stat-month">—</div>
+          <div class="sub">Quota : ∞ (Souverain)</div>
+        </div>
+        <div class="stat">
+          <div class="label">Succès / Replays</div>
+          <div class="value" id="stat-rate">—</div>
+          <div class="sub" id="stat-replays">0 replays</div>
+        </div>
+        <div class="stat">
+          <div class="label">Browser Worker</div>
+          <div class="value" id="stat-worker">—</div>
+          <div class="sub">M1 Native Host</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Runtime Services (5 composants)</span></div>
+        <div id="service-list" class="service-list"></div>
+      </div>
+    </section>
+
+    <!-- CONNECTORS TAB -->
+    <section id="tab-connectors" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Endpoint MCP Agnostique (Tailscale Funnel)</span>
+          <span id="tunnel-badge" class="badge amber">Non publié</span>
+        </div>
+        <div class="muted">URL à coller dans ChatGPT, Claude, Gemini ou Muse (Custom MCP Connector) :</div>
+        <div class="codebox">
+          <span id="mcp-endpoint">http://127.0.0.1:54300/mcp</span>
+          <button id="btn-copy-url" class="primary">Copier URL</button>
+        </div>
+        <div class="muted" style="margin-top:8px;">Header d'authentification (<code>Authorization: Bearer ...</code>) :</div>
+        <div class="codebox">
+          <span id="mcp-token">••••••••••••••••</span>
+          <div style="display:flex; gap:4px;">
+            <button id="btn-copy-token">Copier</button>
+            <button id="btn-rotate-token" class="danger" title="Révoquer et régénérer">Rotate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Where you use it (Clients Agnostiques)</span></div>
+        <div class="connector">
+          <div><strong>ChatGPT</strong><small>Apps / Connectors → Custom MCP (Streamable HTTP + Bearer)</small></div>
+          <button class="copy-client-url" data-client="ChatGPT">Copier config</button>
+        </div>
+        <div class="connector">
+          <div><strong>Claude</strong><small>Settings → Connectors → Add custom connector (URL + Bearer)</small></div>
+          <button class="copy-client-url" data-client="Claude">Copier config</button>
+        </div>
+        <div class="connector">
+          <div><strong>Gemini</strong><small>Connectors → + Custom → Streamable HTTP + Bearer</small></div>
+          <button class="copy-client-url" data-client="Gemini">Copier config</button>
+        </div>
+        <div class="connector">
+          <div><strong>Muse / Agents Locaux</strong><small>Loopback <code>http://127.0.0.1:54300/mcp</code> ou bridge stdio V5</small></div>
+          <button class="copy-client-url" data-client="Muse">Copier config</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- USAGE TAB -->
+    <section id="tab-usage" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Gateway Usage Ledger (Illimité vs 10k DC Remote)</span>
+          <span id="usage-total" class="muted">0 calls</span>
+        </div>
+        <table class="table">
+          <thead><tr><th>Tool / Action</th><th>State</th><th>ms</th><th>Replay</th></tr></thead>
+          <tbody id="usage-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RECEIPTS TAB -->
+    <section id="tab-receipts" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Durable M0 Receipts (SQLite WAL)</span></div>
+        <table class="table">
+          <thead><tr><th>Operation ID</th><th>Action</th><th>State</th><th>Policy</th></tr></thead>
+          <tbody id="receipts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copié !</div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
