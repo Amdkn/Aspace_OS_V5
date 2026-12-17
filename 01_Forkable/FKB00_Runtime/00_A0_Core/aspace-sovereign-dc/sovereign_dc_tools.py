@@ -87,45 +87,34 @@ def _sha256_file(path: Path) -> str | None:
     return h.hexdigest()
 
 
+def _j(obj: Any) -> str:
+    return json.dumps(obj, ensure_ascii=False)
+
+
 def build_server():
     os.environ["FASTMCP_CHECK_FOR_UPDATES"] = "off"
     from fastmcp import FastMCP
 
     mcp = FastMCP("aspace-sovereign-dc")
-    _orig_tool = mcp.tool
 
-    def _str_tool(*t_args, **t_kwargs):
-        def _dec(fn):
-            import functools, inspect
-            @functools.wraps(fn)
-            async def _wrapped(*a, **kw) -> str:
-                res = await fn(*a, **kw)
-                return res if isinstance(res, str) else json.dumps(res, ensure_ascii=False)
-            sig = inspect.signature(fn).replace(return_annotation=str)
-            _wrapped.__signature__ = sig
-            _wrapped.__annotations__ = dict(getattr(fn, "__annotations__", {}), **{"return": str})
-            return _orig_tool(*t_args, **t_kwargs)(_wrapped)
-        return _dec
-
-    mcp.tool = _str_tool
 
     # =========================================================================
     # CORE 6 CANONICAL AMF TOOLS (100% backward compatible with V3/V5)
     # =========================================================================
     @mcp.tool(annotations=RO)
-    async def amf_presence() -> dict:
+    async def amf_presence() -> str:
         """Report AMF daemon presence and active workers."""
-        return await amf_forward("amf_presence", {})
+        return _j(await amf_forward("amf_presence", {}))
 
     @mcp.tool(annotations=RO)
-    async def amf_health() -> dict:
+    async def amf_health() -> str:
         """Report aggregate health of filesystem, process, and browser backends."""
-        return await amf_forward("amf_health", {})
+        return _j(await amf_forward("amf_health", {}))
 
     @mcp.tool(annotations=RO)
-    async def amf_capabilities() -> dict:
+    async def amf_capabilities() -> str:
         """List all AMF capabilities and action contracts."""
-        return await amf_forward("amf_capabilities", {})
+        return _j(await amf_forward("amf_capabilities", {}))
 
     @mcp.tool(annotations=WR)
     async def amf_execute(
@@ -136,11 +125,11 @@ def build_server():
         risk_class: str = "consequential",
         scope: str = "default",
         precondition: dict | None = None,
-    ) -> dict:
+    ) -> str:
         """Execute a raw AMF operation with durable receipts and replay semantics."""
         if not operation_id.strip():
             raise ValueError("operation_id required")
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": capability,
             "action": action,
             "operation_id": operation_id,
@@ -148,23 +137,23 @@ def build_server():
             "risk_class": risk_class,
             "scope": scope,
             "precondition": precondition,
-        })
+        }))
 
     @mcp.tool(annotations=RO)
-    async def amf_get_receipt(operation_id: str) -> dict:
+    async def amf_get_receipt(operation_id: str) -> str:
         """Retrieve a durable M0 filesystem receipt by operation_id."""
-        return await amf_forward("amf_get_receipt", {"operation_id": operation_id})
+        return _j(await amf_forward("amf_get_receipt", {"operation_id": operation_id}))
 
     @mcp.tool(annotations=RO)
-    async def amf_usage(limit: int = 100) -> dict:
+    async def amf_usage(limit: int = 100) -> str:
         """Query the AMF gateway usage ledger."""
-        return await amf_forward("amf_usage", {"limit": limit})
+        return _j(await amf_forward("amf_usage", {"limit": limit}))
 
     # =========================================================================
     # PACK 1 — FILESYSTEM PRO (Desktop Commander parity + AMF durable receipts)
     # =========================================================================
     @mcp.tool(annotations=RO)
-    async def fs_read_file(path: str, start_line: int = 0, end_line: int = 0) -> dict:
+    async def fs_read_file(path: str, start_line: int = 0, end_line: int = 0) -> str:
         """Read a UTF-8 text file inside allowed_root via AMF M0, with optional 1-based line slicing (0 = full)."""
         target = _resolve_bounded(path)
         op_id = f"fs-read-{uuid.uuid4().hex[:16]}"
@@ -183,16 +172,16 @@ def build_server():
             s = max(1, start_line) - 1
             e = end_line if end_line > 0 else total_lines
             text = "\n".join(lines[s:e])
-        return {
+        return _j({
             "path": str(target),
             "total_lines": total_lines,
             "content": text,
             "effect_digest": rec.get("effect_digest"),
             "operation_id": op_id,
-        }
+        })
 
     @mcp.tool(annotations=RO)
-    async def fs_read_multiple_files(paths: list[str], max_chars_per_file: int = 20000) -> dict:
+    async def fs_read_multiple_files(paths: list[str], max_chars_per_file: int = 20000) -> str:
         """Read multiple files in a single bounded call (max 20 files)."""
         results = []
         for raw in paths[:20]:
@@ -208,10 +197,10 @@ def build_server():
                 })
             except Exception as exc:
                 results.append({"path": raw, "ok": False, "error": str(exc)})
-        return {"count": len(results), "files": results}
+        return _j({"count": len(results), "files": results})
 
     @mcp.tool(annotations=RO)
-    async def fs_list_directory(path: str, max_entries: int = 200) -> dict:
+    async def fs_list_directory(path: str, max_entries: int = 200) -> str:
         """List files and subdirectories inside allowed_root."""
         target = _resolve_bounded(path)
         if not target.is_dir():
@@ -230,26 +219,26 @@ def build_server():
                 })
             except OSError:
                 entries.append({"name": entry.name, "type": "unknown"})
-        return {"path": str(target), "count": len(entries), "entries": entries}
+        return _j({"path": str(target), "count": len(entries), "entries": entries})
 
     @mcp.tool(annotations=RO)
-    async def fs_get_file_info(path: str) -> dict:
+    async def fs_get_file_info(path: str) -> str:
         """Return metadata (size, type, timestamps, SHA-256) for a file or directory."""
         target = _resolve_bounded(path)
         if not target.exists():
-            return {"path": str(target), "exists": False}
+            return _j({"path": str(target), "exists": False})
         st = target.stat()
-        return {
+        return _j({
             "path": str(target),
             "exists": True,
             "type": "dir" if target.is_dir() else "file",
             "size": st.st_size,
             "modified": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(),
             "sha256": _sha256_file(target) if target.is_file() and st.st_size <= 50_000_000 else None,
-        }
+        })
 
     @mcp.tool(annotations=RO)
-    async def fs_search_files(root_path: str, pattern: str, max_results: int = 100) -> dict:
+    async def fs_search_files(root_path: str, pattern: str, max_results: int = 100) -> str:
         """Find files matching a glob/substring pattern inside allowed_root."""
         base = _resolve_bounded(root_path)
         pat_low = pattern.lower()
@@ -262,11 +251,11 @@ def build_server():
                 if (use_glob and fnmatch.fnmatch(fn.lower(), pat_low)) or (not use_glob and pat_low in fn.lower()):
                     matches.append(str(Path(dirpath) / fn))
                     if len(matches) >= max_results:
-                        return {"root": str(base), "pattern": pattern, "truncated": True, "matches": matches}
-        return {"root": str(base), "pattern": pattern, "truncated": False, "matches": matches}
+                        return _j({"root": str(base), "pattern": pattern, "truncated": True, "matches": matches})
+        return _j({"root": str(base), "pattern": pattern, "truncated": False, "matches": matches})
 
     @mcp.tool(annotations=RO)
-    async def fs_search_content(root_path: str, query: str, glob: str = "", max_results: int = 50) -> dict:
+    async def fs_search_content(root_path: str, query: str, glob: str = "", max_results: int = 50) -> str:
         """Search text/regex inside files under root_path (uses ripgrep if available)."""
         base = _resolve_bounded(root_path)
         rg = shutil.which("rg")
@@ -277,7 +266,7 @@ def build_server():
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=15,
                                   creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
             lines = [ln for ln in proc.stdout.splitlines() if ln][:max_results]
-            return {"engine": "ripgrep", "root": str(base), "query": query, "count": len(lines), "matches": lines}
+            return _j({"engine": "ripgrep", "root": str(base), "query": query, "count": len(lines), "matches": lines})
 
         rx = re.compile(query, re.IGNORECASE)
         skip_dirs = {".git", "node_modules", ".venv", "__pycache__"}
@@ -295,27 +284,27 @@ def build_server():
                         if rx.search(line):
                             hits.append(f"{fp}:{idx}:{line[:200]}")
                             if len(hits) >= max_results:
-                                return {"engine": "python", "root": str(base), "query": query, "truncated": True, "matches": hits}
+                                return _j({"engine": "python", "root": str(base), "query": query, "truncated": True, "matches": hits})
                 except OSError:
                     continue
-        return {"engine": "python", "root": str(base), "query": query, "truncated": False, "matches": hits}
+        return _j({"engine": "python", "root": str(base), "query": query, "truncated": False, "matches": hits})
 
     @mcp.tool(annotations=WR_IDEM)
-    async def fs_write_file(path: str, content: str, operation_id: str = "") -> dict:
+    async def fs_write_file(path: str, content: str, operation_id: str = "") -> str:
         """Write a text file via AMF M0 (durable receipt, SHA-256 digest, rollback supported)."""
         target = _resolve_bounded(path)
         op_id = operation_id or f"fs-write-{uuid.uuid4().hex[:16]}"
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.fs.write",
             "action": "write_text",
             "operation_id": op_id,
             "payload": {"path": str(target), "text": content},
             "risk_class": "reversible_write",
             "scope": _fs_scope(),
-        })
+        }))
 
     @mcp.tool(annotations=WR_IDEM)
-    async def fs_edit_block(path: str, old_text: str, new_text: str, operation_id: str = "") -> dict:
+    async def fs_edit_block(path: str, old_text: str, new_text: str, operation_id: str = "") -> str:
         """Surgical search-and-replace edit routed through AMF M0 (produces durable receipt + rollback)."""
         target = _resolve_bounded(path)
         if not target.is_file():
@@ -328,24 +317,24 @@ def build_server():
             raise ValueError(f"old_text matched {count} times; provide more surrounding context for a unique match")
         updated = current.replace(old_text, new_text, 1)
         op_id = operation_id or f"fs-edit-{uuid.uuid4().hex[:16]}"
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.fs.write",
             "action": "write_text",
             "operation_id": op_id,
             "payload": {"path": str(target), "text": updated},
             "risk_class": "reversible_write",
             "scope": _fs_scope(),
-        })
+        }))
 
     @mcp.tool(annotations=WR)
-    async def fs_create_directory(path: str) -> dict:
+    async def fs_create_directory(path: str) -> str:
         """Create a directory (and parents) inside allowed_root."""
         target = _resolve_bounded(path)
         target.mkdir(parents=True, exist_ok=True)
-        return {"ok": True, "path": str(target)}
+        return _j({"ok": True, "path": str(target)})
 
     @mcp.tool(annotations=WR)
-    async def fs_move_file(source: str, destination: str) -> dict:
+    async def fs_move_file(source: str, destination: str) -> str:
         """Move or rename a file/directory within allowed_root."""
         src = _resolve_bounded(source)
         dst = _resolve_bounded(destination)
@@ -353,20 +342,20 @@ def build_server():
             raise FileNotFoundError(f"Source not found: {src}")
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(src), str(dst))
-        return {"ok": True, "source": str(src), "destination": str(dst)}
+        return _j({"ok": True, "source": str(src), "destination": str(dst)})
 
     @mcp.tool(annotations=WR)
-    async def fs_rollback(original_operation_id: str) -> dict:
+    async def fs_rollback(original_operation_id: str) -> str:
         """Compensate/rollback a previous AMF M0 filesystem mutation using its durable plan."""
         op_id = f"fs-rollback-{uuid.uuid4().hex[:16]}"
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.fs.write",
             "action": "compensate",
             "operation_id": op_id,
             "payload": {"original_operation_id": original_operation_id},
             "risk_class": "reversible_write",
             "scope": _fs_scope(),
-        })
+        }))
 
     # =========================================================================
     # PACK 2 — PROCESS & SHELL PRO (via AMF Process Broker allowlist)
@@ -378,7 +367,7 @@ def build_server():
         shell: str = "powershell",
         timeout_sec: int = 12,
         operation_id: str = "",
-    ) -> dict:
+    ) -> str:
         """Run a command via AMF Process Broker (powershell or cmd), wait up to timeout_sec, return output."""
         work_dir = str(_resolve_bounded(cwd)) if cwd else str(_allowed_root())
         if shell.lower() == "cmd":
@@ -398,7 +387,7 @@ def build_server():
         })
         sid = (started.get("result") or {}).get("session_id")
         if not sid:
-            return started
+            return _j(started)
 
         # Poll process.read until exited or timeout
         last_read: dict[str, Any] = {}
@@ -425,57 +414,57 @@ def build_server():
             "risk_class": "read",
             "scope": _proc_scope(),
         })
-        return {
+        return _j({
             "operation_id": op_id,
             "session_id": sid,
             "pid": (started.get("result") or {}).get("pid"),
             "running": res.get("running"),
             "stdout": res.get("text", ""),
             "stderr": (err_read.get("result") or {}).get("text", ""),
-        }
+        })
 
     @mcp.tool(annotations=RO)
-    async def proc_read_output(session_id: str) -> dict:
+    async def proc_read_output(session_id: str) -> str:
         """Read stdout/stderr and running status of an AMF process session."""
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.process.read",
             "action": "read",
             "operation_id": f"proc-read-{uuid.uuid4().hex[:16]}",
             "payload": {"session_id": session_id},
             "risk_class": "read",
             "scope": _proc_scope(),
-        })
+        }))
 
     @mcp.tool(annotations=WR)
-    async def proc_send_input(session_id: str, text: str) -> dict:
+    async def proc_send_input(session_id: str, text: str) -> str:
         """Send stdin text to a running AMF process session."""
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.process.interact",
             "action": "write_stdin",
             "operation_id": f"proc-stdin-{uuid.uuid4().hex[:16]}",
             "payload": {"session_id": session_id, "text": text},
             "risk_class": "consequential",
             "scope": _proc_scope(),
-        })
+        }))
 
     @mcp.tool(annotations=WR)
-    async def proc_stop(session_id: str) -> dict:
+    async def proc_stop(session_id: str) -> str:
         """Stop a running AMF process session."""
-        return await amf_forward("amf_execute", {
+        return _j(await amf_forward("amf_execute", {
             "capability": "machine.process.stop",
             "action": "stop",
             "operation_id": f"proc-stop-{uuid.uuid4().hex[:16]}",
             "payload": {"session_id": session_id},
             "risk_class": "consequential",
             "scope": _proc_scope(),
-        })
+        }))
 
     @mcp.tool(annotations=RO)
-    async def proc_list_sessions(limit: int = 25) -> dict:
+    async def proc_list_sessions(limit: int = 25) -> str:
         """List recent/active AMF process sessions from process.sqlite3 (read-only)."""
         db = DATA_DIR / "process.sqlite3"
         if not db.exists():
-            return {"sessions": []}
+            return _j({"sessions": []})
         con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=2.0)
         con.row_factory = sqlite3.Row
         try:
@@ -484,12 +473,12 @@ def build_server():
                 "FROM process_session ORDER BY started_at DESC LIMIT ?",
                 (limit,),
             ).fetchall()
-            return {"count": len(rows), "sessions": [dict(r) for r in rows]}
+            return _j({"count": len(rows), "sessions": [dict(r) for r in rows]})
         finally:
             con.close()
 
     @mcp.tool(annotations=RO)
-    async def proc_list_running(name_filter: str = "", limit: int = 40) -> dict:
+    async def proc_list_running(name_filter: str = "", limit: int = 40) -> str:
         """List running Windows processes (read-only, optional name substring filter)."""
         ps = "Get-Process | Select-Object Id,ProcessName,@{N='MB';E={[math]::Round($_.WorkingSet64/1MB,1)}} | ConvertTo-Json -Compress"
         proc = subprocess.run(
@@ -503,41 +492,41 @@ def build_server():
         if name_filter:
             nf = name_filter.lower()
             items = [x for x in items if nf in str(x.get("ProcessName", "")).lower()]
-        return {"count": len(items[:limit]), "processes": items[:limit]}
+        return _j({"count": len(items[:limit]), "processes": items[:limit]})
 
     # =========================================================================
     # PACK 3 — BROWSER M1 STATUS & PENDING QUEUE
     # =========================================================================
     @mcp.tool(annotations=RO)
-    async def browser_status() -> dict:
+    async def browser_status() -> str:
         """Return live M1 Chrome Native Messaging worker health, fencing token, and capabilities."""
         m = json.loads(MANIFEST_PATH.read_text(encoding="utf-8-sig"))
         url = (m.get("health_urls") or {}).get("browser")
         if not url:
-            return {"state": "UNAVAILABLE"}
+            return _j({"state": "UNAVAILABLE"})
         async with httpx.AsyncClient(trust_env=False, timeout=3.0) as c:
             r = await c.get(url)
-            return r.json()
+            return _j(r.json())
 
     @mcp.tool(annotations=RO)
-    async def browser_pending_tasks() -> dict:
+    async def browser_pending_tasks() -> str:
         """Inspect pending browser tasks queued in the M1 session daemon."""
         m = json.loads(MANIFEST_PATH.read_text(encoding="utf-8-sig"))
         port = (m.get("ports") or {}).get("session")
         if not port:
-            return {"pending": []}
+            return _j({"pending": []})
         async with httpx.AsyncClient(trust_env=False, timeout=3.0) as c:
             r = await c.get(f"http://127.0.0.1:{port}/browser/pending")
-            return r.json()
+            return _j(r.json())
 
     # =========================================================================
     # PACK 4 — ADR 0012 / WORKGRAPH V6 RECEIPTS
     # =========================================================================
     @mcp.tool(annotations=RO)
-    async def amf_receipts_adr0012(limit: int = 15) -> dict:
+    async def amf_receipts_adr0012(limit: int = 15) -> str:
         """Return recent M0 durable receipts projected into the ADR 0012 / WorkGraph V6 schema."""
         recs = project_m0_receipts(limit=limit)
-        return {"schema": "aspace.adr0012.receipt.v1", "count": len(recs), "receipts": recs}
+        return _j({"schema": "aspace.adr0012.receipt.v1", "count": len(recs), "receipts": recs})
 
     return mcp
 
