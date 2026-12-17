@@ -57,6 +57,7 @@ OAUTH_DB_PATH = DATA_DIR / "relay_oauth.sqlite3"
 RELAY_CONFIG_PATH = RUN_DIR / "relay_config.json"
 EXTENSION_ORIGIN = "chrome-extension://occamkcdejbkfmobilobgcloapndicjk"
 TUNNEL_HEALTH_URL = "http://127.0.0.1:54301/readyz"
+TOOLS_FACADE_URL = "http://127.0.0.1:54302/mcp"
 
 SCOPES_SUPPORTED = [
     "amf:read",
@@ -377,8 +378,17 @@ def required_scope_for_mcp_body(body: bytes) -> str | None:
         return "amf:read"
     params = msg.get("params") or {}
     tool = params.get("name")
-    if tool in ("amf_presence", "amf_health", "amf_capabilities", "amf_get_receipt", "amf_usage"):
+    if tool in ("amf_presence", "amf_health", "amf_capabilities", "amf_get_receipt", "amf_usage",
+                "amf_receipts_adr0012", "browser_status", "browser_pending_tasks",
+                "proc_list_sessions", "proc_list_running", "proc_read_output"):
         return "amf:read"
+    if tool in ("fs_read_file", "fs_read_multiple_files", "fs_list_directory",
+                "fs_get_file_info", "fs_search_files", "fs_search_content"):
+        return "amf:fs.read"
+    if tool in ("fs_write_file", "fs_edit_block", "fs_create_directory", "fs_move_file", "fs_rollback"):
+        return "amf:fs.write"
+    if tool in ("proc_run_command", "proc_send_input", "proc_stop"):
+        return "amf:process"
     if tool == "amf_execute":
         cap = (params.get("arguments") or {}).get("capability", "")
         if cap == "machine.fs.read":
@@ -699,7 +709,13 @@ def create_app(
             )
 
         try:
-            upstream_base = gateway_url(manifest_path)
+            # Prefer the typed Packs 1-4 MCP facade when running; fallback to raw V3 gateway.
+            upstream_base = TOOLS_FACADE_URL
+            try:
+                with socket.create_connection(("127.0.0.1", 54302), timeout=0.25):
+                    pass
+            except OSError:
+                upstream_base = gateway_url(manifest_path)
         except Exception as exc:
             return JSONResponse({"error": "AMF_UNAVAILABLE", "detail": str(exc)}, status_code=503)
 
