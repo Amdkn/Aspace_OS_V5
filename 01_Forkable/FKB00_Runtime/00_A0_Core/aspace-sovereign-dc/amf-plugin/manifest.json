@@ -1,0 +1,33 @@
+{
+  "schema": "aspace.amf.plugin.v1",
+  "name": "aspace-sovereign-dc",
+  "version": "1.1.0",
+  "description": "A'Space Sovereign Desktop Commander (AMF V3 + V5 Relay + OpenAI Secure MCP Tunnel).",
+  "source_commit_v3": "207c788513a09c20be2f6cf753777823acfb5072",
+  "tunnel_client_version": "v0.0.23",
+  "auth": {
+    "protocol": "oauth2.1",
+    "pkce": "S256",
+    "dcr": true,
+    "prmd_path": "/.well-known/oauth-protected-resource",
+    "scopes": [
+      "amf:read",
+      "amf:fs.read",
+      "amf:fs.write",
+      "amf:process"
+    ]
+  },
+  "chatgpt_profile_defaults": {
+    "granted_scopes": ["amf:read", "amf:fs.read", "amf:fs.write"],
+    "sandbox_root_hint": "~/.aspace/dc-sandbox",
+    "preserve_client_confirmations": true
+  },
+  "receipt_contract": {
+    "schema": "aspace.adr0012.receipt.v1",
+    "source_ledger": "m0.sqlite3",
+    "competing_ledger": false
+  },
+  "skills": [
+    "skills/sovereign-dc-ops/SKILL.md"
+  ]
+}

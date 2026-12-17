@@ -100,7 +100,8 @@ function render(d) {
   for (const r of (d.receipts || [])) {
     const tr = document.createElement("tr");
     const shortId = (r.operation_id || "").slice(0, 22);
-    tr.innerHTML = `<td title="${r.operation_id}">${shortId}</td><td>${r.action}</td><td><span class="badge ${badgeClass(r.state)}">${r.state}</span></td><td>${r.policy_decision}</td>`;
+    const dec = (r.policy && r.policy.decision) || r.policy_decision || "—";
+    tr.innerHTML = `<td title="${r.operation_id}">${shortId}</td><td>${r.action}</td><td><span class="badge ${badgeClass(r.state)}">${r.state}</span></td><td>${dec}</td>`;
     rtb.appendChild(tr);
   }
 }
