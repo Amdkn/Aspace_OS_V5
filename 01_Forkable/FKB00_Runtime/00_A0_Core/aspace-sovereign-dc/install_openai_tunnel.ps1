@@ -105,6 +105,8 @@ admin_ui:
 log:
   level: info
   format: json
+harpoon:
+  allow_plaintext_http: true
 mcp:
   server_urls:
     - channel: main

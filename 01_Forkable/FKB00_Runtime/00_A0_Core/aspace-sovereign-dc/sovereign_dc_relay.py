@@ -745,6 +745,7 @@ def create_app(
     app = Starlette(routes=[
         Route("/health", health_endpoint, methods=["GET"]),
         Route("/.well-known/oauth-protected-resource", prmd_endpoint, methods=["GET"]),
+        Route("/.well-known/oauth-protected-resource/mcp", prmd_endpoint, methods=["GET"]),
         Route("/.well-known/oauth-authorization-server", as_metadata_endpoint, methods=["GET"]),
         Route("/oauth/register", register_endpoint, methods=["POST"]),
         Route("/oauth/authorize", authorize_get, methods=["GET"]),

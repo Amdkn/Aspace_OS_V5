@@ -77,7 +77,7 @@ def main() -> None:
         try:
             creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
             child = subprocess.Popen(
-                [str(BIN_PATH), "run", "--config", str(CONFIG_PATH)],
+                [str(BIN_PATH), "run", "--config", str(CONFIG_PATH), "--harpoon.allow-plaintext-http"],
                 stdout=out_fh,
                 stderr=subprocess.STDOUT,
                 creationflags=creationflags,
