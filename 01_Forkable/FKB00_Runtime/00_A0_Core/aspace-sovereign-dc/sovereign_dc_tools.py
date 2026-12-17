@@ -92,6 +92,22 @@ def build_server():
     from fastmcp import FastMCP
 
     mcp = FastMCP("aspace-sovereign-dc")
+    _orig_tool = mcp.tool
+
+    def _str_tool(*t_args, **t_kwargs):
+        def _dec(fn):
+            import functools, inspect
+            @functools.wraps(fn)
+            async def _wrapped(*a, **kw) -> str:
+                res = await fn(*a, **kw)
+                return res if isinstance(res, str) else json.dumps(res, ensure_ascii=False)
+            sig = inspect.signature(fn).replace(return_annotation=str)
+            _wrapped.__signature__ = sig
+            _wrapped.__annotations__ = dict(getattr(fn, "__annotations__", {}), **{"return": str})
+            return _orig_tool(*t_args, **t_kwargs)(_wrapped)
+        return _dec
+
+    mcp.tool = _str_tool
 
     # =========================================================================
     # CORE 6 CANONICAL AMF TOOLS (100% backward compatible with V3/V5)
