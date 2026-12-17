@@ -400,13 +400,21 @@ def build_server():
             if not res.get("running", False):
                 break
         res = last_read.get("result") or {}
+        err_read = await amf_forward("amf_execute", {
+            "capability": "machine.process.read",
+            "action": "read",
+            "operation_id": f"proc-err-{uuid.uuid4().hex[:12]}",
+            "payload": {"session_id": sid, "stream": "stderr"},
+            "risk_class": "read",
+            "scope": _proc_scope(),
+        })
         return {
             "operation_id": op_id,
             "session_id": sid,
             "pid": (started.get("result") or {}).get("pid"),
             "running": res.get("running"),
-            "stdout": res.get("stdout", ""),
-            "stderr": res.get("stderr", ""),
+            "stdout": res.get("text", ""),
+            "stderr": (err_read.get("result") or {}).get("text", ""),
         }
 
     @mcp.tool(annotations=RO)
