@@ -74,3 +74,8 @@ and daemon sockets are never automatically replaced. Stop/disable with
 Agent session automatic toolset selection, normal Chrome extension activation,
 and an independent external remote client are still separate gates. No new SSH
 credentials, firewall changes or public tunnel were created.
+
+## 2026-12-17 GENESIS restoration
+
+See GENESIS_RESTORATION.md: runtime ONLINE, independent second client 7/7, receipts durable across 2 restarts, PS 5.1 and browser-worker truthfulness patches via restore_windows.ps1. Normal Chrome, remote client and cold reboot remain open gates.
+

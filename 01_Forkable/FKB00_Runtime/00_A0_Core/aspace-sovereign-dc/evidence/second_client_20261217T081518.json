@@ -1,0 +1,47 @@
+{
+  "run": "20261217T081518",
+  "client": "second_client_live/streamable-http",
+  "G1_handshake": {
+    "server": "aspace-dc-sovereign",
+    "tools": [
+      "amf_capabilities",
+      "amf_execute",
+      "amf_get_receipt",
+      "amf_health",
+      "amf_presence",
+      "amf_usage"
+    ]
+  },
+  "G2_write": {
+    "operation_id": "genesis-7d4d6e0c63524efb8dc1266e27ef6788-write",
+    "state": "SUCCEEDED",
+    "digest": "e9b277434dbcc2e566305b2624cf2d74c1e92d3c3855825526b346ea8a000d4a"
+  },
+  "G3_replay": {
+    "state": "SUCCEEDED",
+    "mtime_unchanged": true,
+    "replayed_flag": true
+  },
+  "G4_conflict": {
+    "refused": true,
+    "response": {
+      "detail": "genesis-7d4d6e0c63524efb8dc1266e27ef6788-write",
+      "error": "OPERATION_ID_FINGERPRINT_CONFLICT",
+      "http_status": 409
+    }
+  },
+  "G5_receipt": {
+    "state": "SUCCEEDED",
+    "fingerprint_match": true
+  },
+  "G6_read": {
+    "state": "SUCCEEDED"
+  },
+  "G7_process": {
+    "state": "SUCCEEDED",
+    "pid": 24500,
+    "replay_same_pid": true,
+    "stdout_ok": true
+  },
+  "verdict": "SECOND_CLIENT_LIVE_PASS"
+}
