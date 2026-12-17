@@ -148,8 +148,8 @@ def build_server():
     # PACK 1 — FILESYSTEM PRO (Desktop Commander parity + AMF durable receipts)
     # =========================================================================
     @mcp.tool(annotations=RO)
-    async def fs_read_file(path: str, start_line: int | None = None, end_line: int | None = None) -> dict:
-        """Read a UTF-8 text file inside allowed_root via AMF M0, with optional 1-based line slicing."""
+    async def fs_read_file(path: str, start_line: int = 0, end_line: int = 0) -> dict:
+        """Read a UTF-8 text file inside allowed_root via AMF M0, with optional 1-based line slicing (0 = full)."""
         target = _resolve_bounded(path)
         op_id = f"fs-read-{uuid.uuid4().hex[:16]}"
         rec = await amf_forward("amf_execute", {
@@ -163,9 +163,9 @@ def build_server():
         text = (rec.get("result") or {}).get("text", "")
         lines = text.splitlines()
         total_lines = len(lines)
-        if start_line is not None or end_line is not None:
-            s = max(1, start_line or 1) - 1
-            e = end_line if end_line is not None else total_lines
+        if start_line > 0 or end_line > 0:
+            s = max(1, start_line) - 1
+            e = end_line if end_line > 0 else total_lines
             text = "\n".join(lines[s:e])
         return {
             "path": str(target),
@@ -250,7 +250,7 @@ def build_server():
         return {"root": str(base), "pattern": pattern, "truncated": False, "matches": matches}
 
     @mcp.tool(annotations=RO)
-    async def fs_search_content(root_path: str, query: str, glob: str | None = None, max_results: int = 50) -> dict:
+    async def fs_search_content(root_path: str, query: str, glob: str = "", max_results: int = 50) -> dict:
         """Search text/regex inside files under root_path (uses ripgrep if available)."""
         base = _resolve_bounded(root_path)
         rg = shutil.which("rg")
@@ -285,7 +285,7 @@ def build_server():
         return {"engine": "python", "root": str(base), "query": query, "truncated": False, "matches": hits}
 
     @mcp.tool(annotations=WR_IDEM)
-    async def fs_write_file(path: str, content: str, operation_id: str | None = None) -> dict:
+    async def fs_write_file(path: str, content: str, operation_id: str = "") -> dict:
         """Write a text file via AMF M0 (durable receipt, SHA-256 digest, rollback supported)."""
         target = _resolve_bounded(path)
         op_id = operation_id or f"fs-write-{uuid.uuid4().hex[:16]}"
@@ -299,7 +299,7 @@ def build_server():
         })
 
     @mcp.tool(annotations=WR_IDEM)
-    async def fs_edit_block(path: str, old_text: str, new_text: str, operation_id: str | None = None) -> dict:
+    async def fs_edit_block(path: str, old_text: str, new_text: str, operation_id: str = "") -> dict:
         """Surgical search-and-replace edit routed through AMF M0 (produces durable receipt + rollback)."""
         target = _resolve_bounded(path)
         if not target.is_file():
@@ -358,10 +358,10 @@ def build_server():
     @mcp.tool(annotations=WR)
     async def proc_run_command(
         command: str,
-        cwd: str | None = None,
+        cwd: str = "",
         shell: str = "powershell",
         timeout_sec: int = 12,
-        operation_id: str | None = None,
+        operation_id: str = "",
     ) -> dict:
         """Run a command via AMF Process Broker (powershell or cmd), wait up to timeout_sec, return output."""
         work_dir = str(_resolve_bounded(cwd)) if cwd else str(_allowed_root())
