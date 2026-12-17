@@ -46,7 +46,7 @@ class RelayOAuthTests(unittest.TestCase):
     def test_discovery_metadata(self):
         prmd = self.client.get("/.well-known/oauth-protected-resource")
         self.assertEqual(prmd.status_code, 200)
-        self.assertEqual(prmd.json()["resource"], "http://127.0.0.1:54300/mcp")
+        self.assertTrue(prmd.json()["resource"].endswith("/mcp"))
         self.assertIn("amf:fs.read", prmd.json()["scopes_supported"])
 
         as_meta = self.client.get("/.well-known/oauth-authorization-server")

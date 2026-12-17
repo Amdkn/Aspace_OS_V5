@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import hashlib
 import hmac
 import html
@@ -128,8 +129,9 @@ class OAuthStore:
         return con
 
     def _init_db(self) -> None:
-        with self._con() as con:
-            con.executescript("""
+        with contextlib.closing(self._con()) as con:
+            with con:
+                con.executescript("""
                 CREATE TABLE IF NOT EXISTS oauth_clients (
                     client_id TEXT PRIMARY KEY,
                     client_name TEXT NOT NULL,
@@ -166,11 +168,12 @@ class OAuthStore:
     def register_client(self, client_name: str, redirect_uris: list[str], scope: str) -> dict[str, Any]:
         cid = "amf_client_" + secrets.token_urlsafe(16)
         now = int(time.time())
-        with self._con() as con:
-            con.execute(
-                "INSERT INTO oauth_clients(client_id, client_name, redirect_uris, scope, created_at) VALUES(?,?,?,?,?)",
-                (cid, client_name, json.dumps(redirect_uris), scope, now),
-            )
+        with contextlib.closing(self._con()) as con:
+            with con:
+                con.execute(
+                    "INSERT INTO oauth_clients(client_id, client_name, redirect_uris, scope, created_at) VALUES(?,?,?,?,?)",
+                    (cid, client_name, json.dumps(redirect_uris), scope, now),
+                )
         return {
             "client_id": cid,
             "client_name": client_name,
@@ -183,7 +186,7 @@ class OAuthStore:
         }
 
     def get_client(self, client_id: str) -> dict[str, Any] | None:
-        with self._con() as con:
+        with contextlib.closing(self._con()) as con:
             row = con.execute("SELECT * FROM oauth_clients WHERE client_id=?", (client_id,)).fetchone()
         if not row:
             return None
@@ -194,26 +197,28 @@ class OAuthStore:
     def create_code(self, client_id: str, redirect_uri: str, scope: str, resource: str, code_challenge: str) -> str:
         code = "ac_" + secrets.token_urlsafe(32)
         exp = int(time.time()) + AUTH_CODE_TTL_SEC
-        with self._con() as con:
-            con.execute(
-                "INSERT INTO oauth_codes(code, client_id, redirect_uri, scope, resource, code_challenge, expires_at) VALUES(?,?,?,?,?,?,?)",
-                (code, client_id, redirect_uri, scope, resource, code_challenge, exp),
-            )
+        with contextlib.closing(self._con()) as con:
+            with con:
+                con.execute(
+                    "INSERT INTO oauth_codes(code, client_id, redirect_uri, scope, resource, code_challenge, expires_at) VALUES(?,?,?,?,?,?,?)",
+                    (code, client_id, redirect_uri, scope, resource, code_challenge, exp),
+                )
         return code
 
     def consume_code(self, code: str, client_id: str, redirect_uri: str, code_verifier: str) -> dict[str, Any] | None:
         now = int(time.time())
-        with self._con() as con:
-            row = con.execute("SELECT * FROM oauth_codes WHERE code=?", (code,)).fetchone()
-            if not row or row["used"] or row["expires_at"] < now:
-                return None
-            if row["client_id"] != client_id or row["redirect_uri"] != redirect_uri:
-                return None
-            computed = _b64u(hashlib.sha256(code_verifier.encode("ascii")).digest())
-            if not hmac.compare_digest(computed, row["code_challenge"]):
-                return None
-            con.execute("UPDATE oauth_codes SET used=1 WHERE code=?", (code,))
-            return dict(row)
+        with contextlib.closing(self._con()) as con:
+            with con:
+                row = con.execute("SELECT * FROM oauth_codes WHERE code=?", (code,)).fetchone()
+                if not row or row["used"] or row["expires_at"] < now:
+                    return None
+                if row["client_id"] != client_id or row["redirect_uri"] != redirect_uri:
+                    return None
+                computed = _b64u(hashlib.sha256(code_verifier.encode("ascii")).digest())
+                if not hmac.compare_digest(computed, row["code_challenge"]):
+                    return None
+                con.execute("UPDATE oauth_codes SET used=1 WHERE code=?", (code,))
+                return dict(row)
 
     def sign_access_token(self, client_id: str, scope: str, audience: str, ttl: int = ACCESS_TOKEN_TTL_SEC) -> tuple[str, str, int]:
         now = int(time.time())
@@ -253,7 +258,7 @@ class OAuthStore:
         jti = claims.get("jti")
         if not jti:
             return None
-        with self._con() as con:
+        with contextlib.closing(self._con()) as con:
             revoked = con.execute("SELECT 1 FROM oauth_revoked_jti WHERE jti=?", (jti,)).fetchone()
         if revoked:
             return None
@@ -264,27 +269,29 @@ class OAuthStore:
         th = hashlib.sha256(raw.encode("ascii")).hexdigest()
         fam = family_id or ("fam_" + secrets.token_urlsafe(12))
         exp = int(time.time()) + REFRESH_TOKEN_TTL_SEC
-        with self._con() as con:
-            con.execute(
-                "INSERT INTO oauth_refresh_tokens(token_hash, family_id, client_id, scope, resource, expires_at) VALUES(?,?,?,?,?,?)",
-                (th, fam, client_id, scope, resource, exp),
-            )
+        with contextlib.closing(self._con()) as con:
+            with con:
+                con.execute(
+                    "INSERT INTO oauth_refresh_tokens(token_hash, family_id, client_id, scope, resource, expires_at) VALUES(?,?,?,?,?,?)",
+                    (th, fam, client_id, scope, resource, exp),
+                )
         return raw
 
     def rotate_refresh_token(self, raw_token: str, client_id: str) -> tuple[dict[str, Any], str] | None:
         th = hashlib.sha256(raw_token.encode("ascii")).hexdigest()
         now = int(time.time())
-        with self._con() as con:
-            row = con.execute("SELECT * FROM oauth_refresh_tokens WHERE token_hash=?", (th,)).fetchone()
-            if not row or row["client_id"] != client_id:
-                return None
-            if row["revoked"]:
-                # Reuse detection: revoke entire token family.
-                con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE family_id=?", (row["family_id"],))
-                return None
-            if row["expires_at"] <= now:
-                return None
-            con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE token_hash=?", (th,))
+        with contextlib.closing(self._con()) as con:
+            with con:
+                row = con.execute("SELECT * FROM oauth_refresh_tokens WHERE token_hash=?", (th,)).fetchone()
+                if not row or row["client_id"] != client_id:
+                    return None
+                if row["revoked"]:
+                    # Reuse detection: revoke entire token family.
+                    con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE family_id=?", (row["family_id"],))
+                    return None
+                if row["expires_at"] <= now:
+                    return None
+                con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE token_hash=?", (th,))
         new_rt = self.issue_refresh_token(row["client_id"], row["scope"], row["resource"], family_id=row["family_id"])
         return dict(row), new_rt
 
@@ -292,19 +299,21 @@ class OAuthStore:
         now = int(time.time())
         if raw_token.startswith("rt_"):
             th = hashlib.sha256(raw_token.encode("ascii")).hexdigest()
-            with self._con() as con:
-                row = con.execute("SELECT family_id FROM oauth_refresh_tokens WHERE token_hash=?", (th,)).fetchone()
-                if row:
-                    con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE family_id=?", (row["family_id"],))
-                    return True
+            with contextlib.closing(self._con()) as con:
+                with con:
+                    row = con.execute("SELECT family_id FROM oauth_refresh_tokens WHERE token_hash=?", (th,)).fetchone()
+                    if row:
+                        con.execute("UPDATE oauth_refresh_tokens SET revoked=1 WHERE family_id=?", (row["family_id"],))
+                        return True
             return False
         claims = self.verify_access_token(raw_token, expected_audiences)
         if claims and claims.get("jti"):
-            with self._con() as con:
-                con.execute(
-                    "INSERT OR REPLACE INTO oauth_revoked_jti(jti, revoked_at, expires_at) VALUES(?,?,?)",
-                    (claims["jti"], now, int(claims.get("exp", now + 3600))),
-                )
+            with contextlib.closing(self._con()) as con:
+                with con:
+                    con.execute(
+                        "INSERT OR REPLACE INTO oauth_revoked_jti(jti, revoked_at, expires_at) VALUES(?,?,?)",
+                        (claims["jti"], now, int(claims.get("exp", now + 3600))),
+                    )
             return True
         return False
 
