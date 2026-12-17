@@ -366,7 +366,8 @@ def build_server():
         """Run a command via AMF Process Broker (powershell or cmd), wait up to timeout_sec, return output."""
         work_dir = str(_resolve_bounded(cwd)) if cwd else str(_allowed_root())
         if shell.lower() == "cmd":
-            argv = [r"C:\WINDOWS\system32\cmd.exe", "/c", command]
+            import shlex
+            argv = [r"C:\WINDOWS\system32\cmd.exe", "/c"] + shlex.split(command, posix=False)
         else:
             argv = [r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command]
         op_id = operation_id or f"proc-run-{uuid.uuid4().hex[:16]}"
