@@ -1,0 +1,8 @@
+# Existing AMF Windows user installation, Python 3.14. Separate from the stdio bridge.
+mcp==1.26.0
+fastmcp==2.14.4
+httpx==0.28.1
+uvicorn==0.40.0
+psutil==7.2.2
+starlette==0.52.1
+python-multipart==0.0.22

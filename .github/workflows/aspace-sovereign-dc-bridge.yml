@@ -37,3 +37,18 @@ jobs:
           assert len(server['args']) == 1
           assert Path(server['args'][0]).is_file()
           PY
+
+  recovery-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check supervisor policy and OAuth continuity offline
+        working-directory: 01_Forkable/FKB00_Runtime/00_A0_Core/aspace-sovereign-dc
+        run: |
+          python -m pip install -r requirements-recovery.txt
+          python -m unittest -v test_amf_recovery test_sovereign_dc_relay_oauth
