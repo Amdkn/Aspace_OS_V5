@@ -61,3 +61,4 @@ okf_version: "0.2"
 - [ADR-007 — AMADEUS = Néo + Morpheus](concepts/adr-007-amadeus-neo-morpheus.md) — 2026-12-10 : NCM abandonné, Trinity reste le coordinateur dans Fugu, pas de Matrix ; Néo (SSM déterministe) et Morpheus (JEPA, données Or) à développer.
 - [Passage de relais session cloud → locale (2026-12-07)](concepts/handoff-session-locale-2026-12-07.md) — à lire en premier : défiance fondée envers Anthropic (faits sourcés), travers de Claude et règles anti-travers, état exact Marketplace/Amadeus et ouverts.
 - [Stratégie V5 — Le Juge Souverain](concepts/strategie-v5-juge-souverain.md) — thèse : encoder le jugement de A0 dans Amadeus (System 1 local calibré) qui trie le flux des 3 OS ; continuité Amadeus-nano WP-A..D ; cadence 12WY S10–S12 ; accès Amd-PC souverain.
+- [Reprise AMF sous Windows](concepts/reprise-amf-windows.md) — relance autonome, vérification depuis ChatGPT et maintenance.

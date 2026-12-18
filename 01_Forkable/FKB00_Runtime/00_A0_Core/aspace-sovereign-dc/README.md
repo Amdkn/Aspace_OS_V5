@@ -74,3 +74,7 @@ and daemon sockets are never automatically replaced. Stop/disable with
 Agent session automatic toolset selection, normal Chrome extension activation,
 and an independent external remote client are still separate gates. No new SSH
 credentials, firewall changes or public tunnel were created.
+
+## Windows connector recovery
+
+See [AMF recovery](AMF_RECOVERY.md) for the interactive user task, OAuth continuity, failure tests, safe maintenance and rollback.

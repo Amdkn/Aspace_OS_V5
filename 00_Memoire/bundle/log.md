@@ -192,3 +192,7 @@ Auto
 * **Note**: 2026-12-10 — ADR-007 (décision propriétaire) : AMADEUS = Néo + Morpheus ; NCM abandonné ; Trinity = coordinateur interne à Fugu ; pas de Matrix. `concepts/adr-007-amadeus-neo-morpheus.md`.
 * **Note**: 2026-12-10 — Factory honnête (PR #108, branche `claude/factory-honnete`) : `factory.ps1` run/chain/send/resume = `queued`/`executed:false` (plus de faux « running »/« delivered ») + `release` et TTL des verrous ; `checks.ps1` lance les tests (étape 8) ; `semantic_gate.py` scanne `01_Forkable` ; `CLAUDE.md`/`GEMINI.md` importent `@AGENTS.md` ; reçu commun `02_Factory/receipt.py`. Reste : exécuter `checks.ps1` sous pwsh (non testé hors Windows) ; brancher un vrai exécuteur `dispatch`.
 * **Note**: 2026-12-10 — Dispatch réel : `02_Factory/dispatch.py` (agents Codex/Gemini en worktrees isolés parallèles, process réel + PID, diff + checks indépendants, reçu validé `receipt.py`, journal `durable_steps` si présent) ; section `executors` de `config.json` ; tests `tests/test_dispatch.py`. Non testé sur les vrais binaires `codex`/`gemini` ni sous Windows.
+
+## 2026-12-17
+
+* **Note**: [Reprise AMF Windows](concepts/reprise-amf-windows.md) — supervision limitée à la session, tests de panne et reconnexion ChatGPT après arrêt complet de la pile. Deux reçus vérifiés. Redémarrage physique à confirmer.
