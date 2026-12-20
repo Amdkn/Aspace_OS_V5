@@ -194,7 +194,13 @@ def build_labels(records, schema, *, as_of, include_health=False, source=None):
                                "field_id": q["field_id"], "export_format": source.get("format"),
                                "export_sha256": source.get("sha256")},
                 "synthetic": bool(source.get("synthetic"))})
-    report = {"weeks": len(weekly), "labels": len(labels), "duplicates": duplicates,
+    # "weeks" historically counted session dates. Keep it for old readers but
+    # report the explicit counts; an imported calendar week need not be complete.
+    session_dates = [dt.date.fromisoformat(v) for v in weekly]
+    calendar_weeks = {d - dt.timedelta(days=d.weekday()) for d in session_dates}
+    report = {"weeks": len(weekly), "distinct_session_dates": len(session_dates),
+              "distinct_ny_calendar_weeks": len(calendar_weeks),
+              "labels": len(labels), "duplicates": duplicates,
               "missing_answers": missing, "health_included": include_health,
               "free_text_dropped": True, "synthetic": bool(source.get("synthetic"))}
     return labels, report

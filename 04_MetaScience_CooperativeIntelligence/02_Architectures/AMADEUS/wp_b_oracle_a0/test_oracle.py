@@ -64,6 +64,18 @@ class TestImporter(unittest.TestCase):
         self.assertEqual(strip(la), strip(lb))
         self.assertEqual(len(la), 3 * 8)  # 3 weeks x 8 non-health questions
 
+    def test_import_report_distinguishes_session_dates_from_calendar_weeks(self):
+        doc, _ = S.generate(n_weeks=3)
+        field = SCHEMA["source"]["week_field"]["field_id"]
+        # Sunday / Monday boundary; Monday and Wednesday share a calendar week.
+        for record, day in zip(doc["records"], ["2026-11-01", "2026-11-02", "2026-11-04"]):
+            record["cellValuesByFieldId"][field] = day
+        labels, report = labels_from(doc)
+        self.assertEqual(report["weeks"], 3)  # legacy consumers
+        self.assertEqual(report["distinct_session_dates"], 3)
+        self.assertEqual(report["distinct_ny_calendar_weeks"], 2)
+        self.assertEqual(len(labels), 24)
+
     def test_plain_string_select_and_rest_shape_accepted(self):
         doc, _ = S.generate(n_weeks=1)
         rec = doc["records"][0]
