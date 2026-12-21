@@ -11,7 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from dataset import SPLIT_RANGES, split_of
+from dataset import SPLIT_RANGES
 from toy_world import FAMILIES, ToyWorld
 
 
@@ -29,8 +29,10 @@ def audit(manifest):
     index = {}
     for split, record in manifest["splits"].items():
         seeds = record["seeds"]
-        if len(set(seeds)) != len(seeds) or any(split_of(s) != split for s in seeds):
-            raise ValueError(f"invalid seeds in {split}")
+        if (not isinstance(seeds, list) or not seeds
+                or any(type(seed) is not int or seed not in SPLIT_RANGES[split] for seed in seeds)
+                or len(set(seeds)) != len(seeds)):
+            raise ValueError(f"{split}: expected a nonempty list of distinct integer seeds in range")
         env = ToyWorld()
         index[split] = {}
         for family in FAMILIES:
